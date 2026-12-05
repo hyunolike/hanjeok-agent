@@ -164,13 +164,13 @@ def create_app(
 
         secret = os.environ.get("GUIDE_INTERNAL_SECRET", "")
         supplied = request.headers.get("authorization", "")
-        if not secret or not hmac.compare_digest(supplied, "Bearer " + secret):
+        if not secret or not hmac.compare_digest(supplied.encode(), ("Bearer " + secret).encode()):
             return _error(401, "unauthorized")
         raw = bytearray()
         async for chunk in request.stream():
-            raw.extend(chunk)
-            if len(raw) > 32768:
+            if len(raw) + len(chunk) > 32768:
                 return _error(413, "invalid_request")
+            raw.extend(chunk)
         today = datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
         try:
             body = RegionBriefRequest.model_validate_json(raw)

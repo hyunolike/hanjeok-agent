@@ -27,6 +27,8 @@ class Model:
         self.ids, self.calls = ids, 0
 
     def decide_region(self, *args, **kwargs):
+        assert "확인한 고점" not in args[1]
+        assert "peak:one" not in args[1]
         self.calls += 1
         return {"selectedIds": self.ids}
 
