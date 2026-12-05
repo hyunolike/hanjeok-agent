@@ -10,6 +10,7 @@ a fixed list of causes with a sentence written for the visitor.
 
 from __future__ import annotations
 
+import hmac
 import json
 import logging
 import os
@@ -17,10 +18,11 @@ import sqlite3
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from threading import Lock
 from typing import Any, Protocol
+from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -153,6 +155,38 @@ def create_app(
         except Exception:
             log.exception("graph unreachable")
             return current, None
+
+    @app.post("/internal/region-brief")
+    async def region_brief(request: Request):
+        from pydantic import ValidationError
+
+        from guide.region_brief import RegionBriefRequest, summarize
+
+        secret = os.environ.get("GUIDE_INTERNAL_SECRET", "")
+        supplied = request.headers.get("authorization", "")
+        if not secret or not hmac.compare_digest(supplied.encode(), ("Bearer " + secret).encode()):
+            return _error(401, "unauthorized")
+        raw = bytearray()
+        async for chunk in request.stream():
+            if len(raw) + len(chunk) > 32768:
+                return _error(413, "invalid_request")
+            raw.extend(chunk)
+        today = datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
+        try:
+            body = RegionBriefRequest.model_validate_json(raw)
+            body.check(today)
+        except (ValidationError, ValueError):
+            return _error(400, "invalid_request")
+        lease = admission.acquire(f"region:{today}:{body.regionCode}")
+        if lease is None:
+            return _error(429, "busy", retry_after_s=60)
+        try:
+            return await complete_in_thread(summarize, state["runtime"].model, body)
+        except Exception:
+            # Never return provider text, source text, secrets or tracebacks.
+            return _error(503, "region_brief_unavailable")
+        finally:
+            lease.release()
 
     @app.post("/guide/ask")
     async def ask(request: Request):

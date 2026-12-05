@@ -138,3 +138,7 @@ class GuideModel:
         if not isinstance(parsed, dict) or result.get("parsing_error") is not None:
             raise ModelFailure("malformed")
         return parsed
+
+    def decide_region(self, system, user, schema, *, timeout):
+        """A single paced attempt; the daily batch owns persisted retry allowance."""
+        return self._decide_once(system, user, schema, timeout=timeout)
