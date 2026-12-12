@@ -1,0 +1,9 @@
+{
+  "GUIDE_STORE": "sqlite",
+  "GUIDE_RESEARCH_RUNTIME": null,
+  "BENCH_ANSWER_MODEL": "nvidia/nemotron-3-ultra-550b-a55b",
+  "GUIDE_MAX_CONCURRENT": "1",
+  "GUIDE_LIVE_MODE": "live",
+  "HANJEOK_BASE_URL": "https://api.hanjeok.com",
+  "NVIDIA_API_KEY_present": true
+}

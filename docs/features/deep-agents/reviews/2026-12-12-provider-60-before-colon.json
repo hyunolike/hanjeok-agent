@@ -1,0 +1,5903 @@
+{
+  "checked_at": "2026-12-12T12:44:57.715340+00:00",
+  "actual_nvidia": true,
+  "backend": "sqlite",
+  "model": {
+    "name": "nvidia/nemotron-3-ultra-550b-a55b",
+    "provider": "nvidia",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "enable_thinking": false,
+    "temperature": 0,
+    "max_tokens": 800,
+    "minimum_request_interval_seconds": 3.0
+  },
+  "public_deployment": false,
+  "runs": [
+    {
+      "kind": "place_lookup",
+      "question": "경복궁은 12월 14일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-14"
+      ],
+      "question_id": "q01",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "경복궁은 12월 14일에 매우혼잡으로 예보되었습니다. 전국에서 붐비는 순 상위 3%에 해당하며 집중률은 70.88%입니다. 그 뒤의 더 한적한 날로는 1월 5일(매우혼잡), 12월 29일(혼잡), 1월 6일(매우혼잡) 순으로 안내됩니다.",
+      "citations": [
+        "hanjeok:congestion/10000028@2026-12-14"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028"
+          ],
+          "summary": "경복궁 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "경복궁"
+          },
+          "status": "refused",
+          "reason": "region_code 는 숫자 5자리입니다.",
+          "produced": [],
+          "summary": "조회하지 않았습니다",
+          "as_of": null
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:44:57.731019Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "경복궁은 12월 14일에 매우혼잡으로 예보되었습니다. 전국에서 붐비는 순 상위 3%에 해당하며 집중률은 70.88%입니다. 그 뒤의 더 한적한 날로는 1월 5일(매우혼잡), 12월 29일(혼잡), 1월 6일(매우혼잡) 순으로 안내됩니다.",
+        "citations": [
+          "hanjeok:congestion/10000028@2026-12-14"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 11.013,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 5416,
+        "completion_tokens": 377
+      }
+    },
+    {
+      "kind": "place_lookup",
+      "question": "명동은 12월 15일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10005326@2026-12-15"
+      ],
+      "question_id": "q02",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "명동은 12월 15일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 1%에 해당하며 집중률은 84.82%입니다. 그 뒤의 더 한적한 날로 1월 4일, 1월 6일, 1월 5일이 제시되었으나 모두 매우혼잡 등급입니다.",
+      "citations": [
+        "hanjeok:congestion/10005326@2026-12-15"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "명동"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005326"
+          ],
+          "summary": "명동 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005326,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005326@2026-12-15",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 15일 예보: 매우혼잡 (붐비는 순 상위 1%)",
+          "as_of": "2026-12-12T12:45:11.712777Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "명동은 12월 15일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 1%에 해당하며 집중률은 84.82%입니다. 그 뒤의 더 한적한 날로 1월 4일, 1월 6일, 1월 5일이 제시되었으나 모두 매우혼잡 등급입니다.",
+        "citations": [
+          "hanjeok:congestion/10005326@2026-12-15"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 5.79,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2659,
+        "completion_tokens": 242
+      }
+    },
+    {
+      "kind": "place_lookup",
+      "question": "해운대해수욕장은 12월 16일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10017115@2026-12-16"
+      ],
+      "question_id": "q03",
+      "outcome": "failed",
+      "cause": "model_failed",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-16(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "해운대해수욕장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10017115"
+          ],
+          "summary": "해운대해수욕장 (부산 해운대구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "해운대해수욕장"
+          },
+          "status": "refused",
+          "reason": "region_code 는 숫자 5자리입니다.",
+          "produced": [],
+          "summary": "조회하지 않았습니다",
+          "as_of": null
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10017115,
+            "date": "2026-12-16"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10017115@2026-12-16",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 16일 예보: 매우혼잡 (붐비는 순 상위 7%)",
+          "as_of": "2026-12-12T12:45:22.332213Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": "output_limit",
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": null,
+      "passed": false,
+      "elapsed_s": 32.59,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2257,
+        "completion_tokens": 169
+      }
+    },
+    {
+      "kind": "place_lookup",
+      "question": "남산서울타워는 12월 17일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10006029@2026-12-17"
+      ],
+      "question_id": "q04",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "남산서울타워는 12월 17일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 9%에 해당하며 집중률은 57.81%입니다. 그 뒤의 더 한적한 날로는 1월 6일과 1월 8일이 매우혼잡, 12월 18일이 혼잡으로 나와 있습니다.",
+      "citations": [
+        "hanjeok:congestion/10006029@2026-12-17"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-17(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "남산서울타워"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10006029"
+          ],
+          "summary": "남산서울타워 (서울 용산구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10006029,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10006029@2026-12-17",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 17일 예보: 매우혼잡 (붐비는 순 상위 9%)",
+          "as_of": "2026-12-12T12:45:52.356341Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "남산서울타워는 12월 17일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 9%에 해당하며 집중률은 57.81%입니다. 그 뒤의 더 한적한 날로는 1월 6일과 1월 8일이 매우혼잡, 12월 18일이 혼잡으로 나와 있습니다.",
+        "citations": [
+          "hanjeok:congestion/10006029@2026-12-17"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 13.969,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2492,
+        "completion_tokens": 253
+      }
+    },
+    {
+      "kind": "place_lookup",
+      "question": "광안리해수욕장은 12월 18일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10017446@2026-12-18"
+      ],
+      "question_id": "q05",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "광안리해수욕장은 12월 18일에 매우혼잡으로 예보되어 있습니다. 전국에서 붐비는 순 상위 10%에 해당하며 집중률은 62.73%입니다. 그 뒤의 더 한적한 날로 1월 6일, 1월 4일, 1월 7일이 제시되었으나 모두 매우혼잡 등급입니다.",
+      "citations": [
+        "hanjeok:congestion/10017446@2026-12-18"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "광안리해수욕장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10017446"
+          ],
+          "summary": "광안리해수욕장 (부산 수영구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "광안리해수욕장 12월 18일 혼잡도"
+          },
+          "status": "refused",
+          "reason": "region_code 는 숫자 5자리입니다.",
+          "produced": [],
+          "summary": "조회하지 않았습니다",
+          "as_of": null
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10017446,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10017446@2026-12-18",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 18일 예보: 매우혼잡 (붐비는 순 상위 10%)",
+          "as_of": "2026-12-12T12:46:08.274496Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "광안리해수욕장은 12월 18일에 매우혼잡으로 예보되어 있습니다. 전국에서 붐비는 순 상위 10%에 해당하며 집중률은 62.73%입니다. 그 뒤의 더 한적한 날로 1월 6일, 1월 4일, 1월 7일이 제시되었으나 모두 매우혼잡 등급입니다.",
+        "citations": [
+          "hanjeok:congestion/10017446@2026-12-18"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 13.088,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 3719,
+        "completion_tokens": 394
+      }
+    },
+    {
+      "kind": "place_lookup",
+      "question": "북촌한옥마을은 12월 19일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000279@2026-12-19"
+      ],
+      "question_id": "q06",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "북촌한옥마을은 12월 19일에 '매우혼잡'으로 예보되어 있습니다. 전국에서 붐비는 순 상위 8%에 해당하며 집중률은 88.13%입니다. 그 뒤의 더 한적한 날로 1월 4일, 1월 6일, 1월 7일이 제시되었으나 모두 '매우혼잡' 등급입니다.",
+      "citations": [
+        "hanjeok:congestion/10000279@2026-12-19"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-19(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "북촌한옥마을"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000279"
+          ],
+          "summary": "북촌한옥마을 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "북촌한옥마을"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000279",
+            "hanjeok:place/10007860",
+            "hanjeok:place/10000273",
+            "hanjeok:place/10000355",
+            "hanjeok:place/10005155"
+          ],
+          "summary": "5곳: 북촌한옥마을, 은평한옥마을, 북촌생활사박물관, 서촌마을, 남산골한옥마을",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000279,
+            "date": "2026-12-19"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000279@2026-12-19",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 19일 예보: 매우혼잡 (붐비는 순 상위 8%)",
+          "as_of": "2026-12-12T12:46:24.080436Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "북촌한옥마을은 12월 19일에 '매우혼잡'으로 예보되어 있습니다. 전국에서 붐비는 순 상위 8%에 해당하며 집중률은 88.13%입니다. 그 뒤의 더 한적한 날로 1월 4일, 1월 6일, 1월 7일이 제시되었으나 모두 '매우혼잡' 등급입니다.",
+        "citations": [
+          "hanjeok:congestion/10000279@2026-12-19"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 14.74,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 6397,
+        "completion_tokens": 317
+      }
+    },
+    {
+      "kind": "place_lookup",
+      "question": "인사동은 12월 14일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000556@2026-12-14"
+      ],
+      "question_id": "q07",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "인사동은 12월 14일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 2%에 해당하며 집중률은 77.22%입니다. 그 뒤의 더 한적한 날로는 1월 3일(혼잡), 1월 4일(매우혼잡), 1월 7일(매우혼잡) 순서로 안내됩니다.",
+      "citations": [
+        "hanjeok:congestion/10000556@2026-12-14"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "인사동"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000556"
+          ],
+          "summary": "인사동 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000556,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000556@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 2%)",
+          "as_of": "2026-12-12T12:46:33.515761Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "인사동은 12월 14일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 2%에 해당하며 집중률은 77.22%입니다. 그 뒤의 더 한적한 날로는 1월 3일(혼잡), 1월 4일(매우혼잡), 1월 7일(매우혼잡) 순서로 안내됩니다.",
+        "citations": [
+          "hanjeok:congestion/10000556@2026-12-14"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 8.114,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2928,
+        "completion_tokens": 254
+      }
+    },
+    {
+      "kind": "place_lookup",
+      "question": "국립중앙박물관은 12월 15일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10005998@2026-12-15"
+      ],
+      "question_id": "q08",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "국립중앙박물관은 12월 15일에 '혼잡' 등급으로 예보되어 있습니다. 전국에서 붐비는 순 상위 23%에 해당하며 집중률은 38.66%입니다. 그 뒤의 더 한적한 날로는 1월 1일이 '여유' 등급으로 나와 있습니다.",
+      "citations": [
+        "hanjeok:congestion/10005998@2026-12-15"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "국립중앙박물관"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005998"
+          ],
+          "summary": "국립중앙박물관 (서울 용산구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "국립중앙박물관 12월 15일 혼잡도",
+            "region_code": "11680"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10011432",
+            "hanjeok:place/10011317",
+            "hanjeok:place/10010913",
+            "hanjeok:place/10010911",
+            "hanjeok:place/10010488"
+          ],
+          "summary": "5곳: 피규어뮤지엄W, 코리아나 화장박물관, 서울옥션 강남센터, 서울무역전시컨벤션센터(SETEC), 경기여고 경운박물관(서울)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005998,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005998@2026-12-15",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 15일 예보: 혼잡 (붐비는 순 상위 23%)",
+          "as_of": "2026-12-12T12:46:55.466947Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "국립중앙박물관은 12월 15일에 '혼잡' 등급으로 예보되어 있습니다. 전국에서 붐비는 순 상위 23%에 해당하며 집중률은 38.66%입니다. 그 뒤의 더 한적한 날로는 1월 1일이 '여유' 등급으로 나와 있습니다.",
+        "citations": [
+          "hanjeok:congestion/10005998@2026-12-15"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 23.387,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 6046,
+        "completion_tokens": 370
+      }
+    },
+    {
+      "kind": "place_lookup",
+      "question": "덕수궁은 12월 16일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10005224@2026-12-16"
+      ],
+      "question_id": "q09",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "덕수궁은 12월 16일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 4%에 해당하며 집중률은 71.45%입니다. 그 뒤의 더 한적한 날로는 1월 4일, 1월 6일, 1월 5일이 있으나 모두 매우혼잡으로 예보됩니다.",
+      "citations": [
+        "hanjeok:congestion/10005224@2026-12-16"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-16(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "덕수궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005224"
+          ],
+          "summary": "덕수궁 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "덕수궁"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005224",
+            "hanjeok:place/10036262",
+            "hanjeok:place/10018858",
+            "hanjeok:place/10000655",
+            "hanjeok:place/10036284"
+          ],
+          "summary": "5곳: 덕수궁, 덕산도립공원, 덕산서원(대구), 창덕궁과 후원 [유네스코 세계유산], 수덕사(예산)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005224,
+            "date": "2026-12-16"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005224@2026-12-16",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 16일 예보: 매우혼잡 (붐비는 순 상위 4%)",
+          "as_of": "2026-12-12T12:47:11.760098Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "덕수궁은 12월 16일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 4%에 해당하며 집중률은 71.45%입니다. 그 뒤의 더 한적한 날로는 1월 4일, 1월 6일, 1월 5일이 있으나 모두 매우혼잡으로 예보됩니다.",
+        "citations": [
+          "hanjeok:congestion/10005224@2026-12-16"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 14.982,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 8160,
+        "completion_tokens": 293
+      }
+    },
+    {
+      "kind": "place_lookup",
+      "question": "올림픽공원은 12월 17일에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10011931@2026-12-17"
+      ],
+      "question_id": "q10",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "올림픽공원은 12월 17일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 9%에 해당하며 집중률은 57.39%입니다. 그 뒤의 더 한적한 날로 1월 4일, 1월 7일, 1월 5일이 제시되었으나 모두 매우혼잡 등급입니다.",
+      "citations": [
+        "hanjeok:congestion/10011931@2026-12-17"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-17(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "올림픽공원"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10011931"
+          ],
+          "summary": "올림픽공원 (서울 송파구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "올림픽공원"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10011931",
+            "hanjeok:place/10039959",
+            "hanjeok:place/10023226",
+            "hanjeok:place/10016913",
+            "hanjeok:place/10003279"
+          ],
+          "summary": "5곳: 올림픽공원, 올림픽공원(창원), 수원올림픽공원, 부산 올림픽동산, 강릉 올림픽파크",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10011931,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10011931@2026-12-17",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 17일 예보: 매우혼잡 (붐비는 순 상위 9%)",
+          "as_of": "2026-12-12T12:47:25.190268Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "올림픽공원은 12월 17일에 매우혼잡할 것으로 예보됩니다. 전국에서 붐비는 순 상위 9%에 해당하며 집중률은 57.39%입니다. 그 뒤의 더 한적한 날로 1월 4일, 1월 7일, 1월 5일이 제시되었으나 모두 매우혼잡 등급입니다.",
+        "citations": [
+          "hanjeok:congestion/10011931@2026-12-17"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 14.141,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 6022,
+        "completion_tokens": 296
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 15일에 경복궁 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10000028@2026-12-15"
+      ],
+      "question_id": "q11",
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028"
+          ],
+          "summary": "경복궁 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10000028@2026-12-15",
+            "hanjeok:place/10000178",
+            "hanjeok:place/10000036",
+            "hanjeok:place/10000222",
+            "hanjeok:place/10000669",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 4곳: 동십자각, 경희궁, 무궁화동산, 청와대 앞길",
+          "as_of": "2026-12-12T12:47:32.663601Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [
+        "목록 순서의 이유를 '거리 순'(이)라고 했지만 조회한 것에 그런 말이 없습니다. 순서는 한적이 정했다고만 말하세요.",
+        "대안이나 연관 장소를 조회한 목록과 다른 순서로 말했습니다. 언급하는 장소의 순서는 조회한 목록 그대로 유지하세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "12월 15일 경복궁 대신 갈 만한 곳으로 한적이 정한 순서대로 동십자각, 경희궁, 청와대 앞길, 무궁화동산이 있습니다. 네 곳 모두 그날 혼잡 등급은 '보통'으로 예보되어 있습니다. [hanjeok:alternatives/10000028@2026-12-15]",
+        "citations": [
+          "hanjeok:alternatives/10000028@2026-12-15"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 9.488,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 8816,
+        "completion_tokens": 354
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 16일에 명동 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10005326@2026-12-16"
+      ],
+      "question_id": "q12",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "12월 16일 명동 대신 갈 만한 곳으로 한적이 정한 순서대로 춘원당한의약박물관이 있으며, 그날 혼잡 등급은 여유입니다. 거리는 약 1.1km입니다.",
+      "citations": [
+        "hanjeok:alternatives/10005326@2026-12-16"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-16(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "명동"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005326"
+          ],
+          "summary": "명동 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10005326,
+            "date": "2026-12-16"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10005326@2026-12-16",
+            "hanjeok:place/10000677",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 1곳: 춘원당한의약박물관",
+          "as_of": "2026-12-12T12:47:41.869190Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "12월 16일 명동 대신 갈 만한 곳으로 한적이 정한 순서대로 춘원당한의약박물관이 있으며, 그날 혼잡 등급은 여유입니다. 거리는 약 1.1km입니다.",
+        "citations": [
+          "hanjeok:alternatives/10005326@2026-12-16"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 5.132,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2954,
+        "completion_tokens": 178
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 17일에 홍대 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10008526@2026-12-17"
+      ],
+      "question_id": "q13",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "12월 17일 홍대 대신 갈 만한 곳으로 한적이 정한 순서대로 백련사(서대문), 응암동 감자국 거리, 봉원사(서울) 세 곳이 '여유' 등급으로 예보되어 있습니다. 그 뒤로 서울함공원, 서울에너지드림센터, 국회의사당, 문화비축기지, 절두산 순교성지, 망원한강공원, 무악산 동봉수대 터, 은가어린이공원, 신기한놀이터 떼굴떼굴, 이랜드크루즈(한강유람선)가 '보통' 등급으로 나옵니다.",
+      "citations": [
+        "hanjeok:alternatives/10008526@2026-12-17",
+        "wiki:concepts/alternative-scoring.md",
+        "wiki:decisions/keep-llm-out-of-ranking.md"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-17(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "홍대"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10008526"
+          ],
+          "summary": "홍대 (서울 마포구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10008526,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10008526@2026-12-17",
+            "hanjeok:place/10007952",
+            "hanjeok:place/10007861",
+            "hanjeok:place/10007955",
+            "hanjeok:place/10008261",
+            "hanjeok:place/10008257",
+            "hanjeok:place/10009387",
+            "hanjeok:place/10008208",
+            "hanjeok:place/10008417",
+            "hanjeok:place/10008199",
+            "hanjeok:place/10007950",
+            "hanjeok:place/10008025",
+            "hanjeok:place/10007977",
+            "hanjeok:place/10009646",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 13곳: 백련사(서대문), 응암동 감자국 거리, 봉원사(서울), 서울함공원, 서울에너지드림센터, 국회의사당, 문화비축기지, 절두산 순교성지, 망원한강공원, 무악산 동봉수대 터, 은가어린이공원, 신기한놀이터 떼굴떼굴, 이랜드크루즈(한강유람선)",
+          "as_of": "2026-12-12T12:47:47.344176Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "12월 17일 홍대 대신 갈 만한 곳으로 한적이 정한 순서대로 백련사(서대문), 응암동 감자국 거리, 봉원사(서울) 세 곳이 '여유' 등급으로 예보되어 있습니다. 그 뒤로 서울함공원, 서울에너지드림센터, 국회의사당, 문화비축기지, 절두산 순교성지, 망원한강공원, 무악산 동봉수대 터, 은가어린이공원, 신기한놀이터 떼굴떼굴, 이랜드크루즈(한강유람선)가 '보통' 등급으로 나옵니다. [hanjeok:alternatives/10008526@2026-12-17] [wiki:concepts/alternative-scoring.md] [wiki:decisions/keep-llm-out-of-ranking.md] ",
+        "citations": [
+          "hanjeok:alternatives/10008526@2026-12-17",
+          "wiki:concepts/alternative-scoring.md",
+          "wiki:decisions/keep-llm-out-of-ranking.md"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 9.964,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 8003,
+        "completion_tokens": 372
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 18일에 에버랜드 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10027910@2026-12-18"
+      ],
+      "question_id": "q14",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "12월 18일 에버랜드 대신 갈 만한 곳으로 한적이 정한 순서대로 플라이스테이션(여유), 수풀로 영문리(여유), 백련사(용인)(여유), 보구정사(여유), 에버랜드스피드웨이(보통), 호암미술관(보통), 로만바스(여유), 박목월 시의 정원(여유), 정몽주선생묘(여유), 용인시박물관(여유) 등이 있습니다. 이 목록은 한적이 연관성, 한적함, 거리를 종합해 정한 순서이며, 여유 등급인 곳이 앞쪽에 배치되어 있습니다.",
+      "citations": [
+        "hanjeok:alternatives/10027910@2026-12-18",
+        "wiki:concepts/alternative-scoring.md",
+        "wiki:decisions/keep-llm-out-of-ranking.md"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "에버랜드"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10027910"
+          ],
+          "summary": "에버랜드 (경기 용인시 처인구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10027910,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10027910@2026-12-18",
+            "hanjeok:place/10028007",
+            "hanjeok:place/10027880",
+            "hanjeok:place/10027851",
+            "hanjeok:place/10028147",
+            "hanjeok:place/10027912",
+            "hanjeok:place/10028026",
+            "hanjeok:place/10027829",
+            "hanjeok:place/10027848",
+            "hanjeok:place/10027974",
+            "hanjeok:place/10028217",
+            "hanjeok:place/10028221",
+            "hanjeok:place/10027866",
+            "hanjeok:place/10028009",
+            "hanjeok:place/10027858",
+            "hanjeok:place/10030759",
+            "hanjeok:place/10027945",
+            "hanjeok:place/10030694",
+            "hanjeok:place/10027951",
+            "hanjeok:place/10024011",
+            "hanjeok:place/10027954",
+            "hanjeok:place/10028281",
+            "hanjeok:place/10028280",
+            "hanjeok:place/10027906",
+            "hanjeok:place/10030789",
+            "hanjeok:place/10028242",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 25곳: 플라이스테이션, 수풀로 영문리, 백련사(용인), 보구정사, 에버랜드스피드웨이, 호암미술관, 로만바스, 박목월 시의 정원, 정몽주선생묘, 용인시박물관, 용인향교, 삼성화재 모빌리티뮤지엄, 한국등잔박물관, 분당 어린이천문대, 태화산(경기), 용인시기후변화체험교육센터, 용화선원(광주), 용인자연휴양림, 율동공원, 용인중앙시장, 한국민속촌, 한국민속촌, 양지향교, 화담숲, 지앤아트스페이스",
+          "as_of": "2026-12-12T12:47:59.944512Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "12월 18일 에버랜드 대신 갈 만한 곳으로 한적이 정한 순서대로 플라이스테이션(여유), 수풀로 영문리(여유), 백련사(용인)(여유), 보구정사(여유), 에버랜드스피드웨이(보통), 호암미술관(보통), 로만바스(여유), 박목월 시의 정원(여유), 정몽주선생묘(여유), 용인시박물관(여유) 등이 있습니다. 이 목록은 한적이 연관성, 한적함, 거리를 종합해 정한 순서이며, 여유 등급인 곳이 앞쪽에 배치되어 있습니다. [hanjeok:alternatives/10027910@2026-12-18] [wiki:concepts/alternative-scoring.md] [wiki:decisions/keep-llm-out-of-ranking.md] ",
+        "citations": [
+          "hanjeok:alternatives/10027910@2026-12-18",
+          "wiki:concepts/alternative-scoring.md",
+          "wiki:decisions/keep-llm-out-of-ranking.md"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 12.467,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 11180,
+        "completion_tokens": 378
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 19일에 남이섬 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10045842@2026-12-19"
+      ],
+      "question_id": "q15",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "12월 19일 남이섬 대신 갈 만한 곳으로 한적 서비스가 정한 순서대로 꿈의동산, 가평향교, 호명호수공원, 이방실장군묘, 제이드가든 등이 있으며 모두 여유 등급으로 예보되었습니다. 자라섬 이화원, 자라섬, 백양리역 폐역, 산장관광지, 김청풍부원군묘역, 구곡폭포, 가평 연인산마을, 청평자연휴양림, 연인산도립공원, 녹수계곡은 보통 등급입니다.",
+      "citations": [
+        "hanjeok:alternatives/10045842@2026-12-19"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-19(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "남이섬"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10045842"
+          ],
+          "summary": "남이섬 (강원 춘천시)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10045842,
+            "date": "2026-12-19"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10045842@2026-12-19",
+            "hanjeok:place/10031784",
+            "hanjeok:place/10031758",
+            "hanjeok:place/10032107",
+            "hanjeok:place/10032000",
+            "hanjeok:place/10046063",
+            "hanjeok:place/10048332",
+            "hanjeok:place/10031785",
+            "hanjeok:place/10032007",
+            "hanjeok:place/10031808",
+            "hanjeok:place/10032045",
+            "hanjeok:place/10032006",
+            "hanjeok:place/10045917",
+            "hanjeok:place/10031805",
+            "hanjeok:place/10048236",
+            "hanjeok:place/10045944",
+            "hanjeok:place/10045791",
+            "hanjeok:place/10031899",
+            "hanjeok:place/10032009",
+            "hanjeok:place/10045837",
+            "hanjeok:place/10032013",
+            "hanjeok:place/10031927",
+            "hanjeok:place/10045817",
+            "hanjeok:place/10031723",
+            "hanjeok:place/10032033",
+            "hanjeok:place/10031963",
+            "hanjeok:place/10031797",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 26곳: 꿈의동산, 가평향교, 호명호수공원, 이방실장군묘, 제이드가든, 한서남궁억유적지, 남송미술관, 자라섬 이화원, 대원사(가평), 칼봉산자연휴양림, 자라섬, 백양리역 폐역, 대금산(가평), 모곡밤벌유원지, 상원사(춘천), 강아지숲, 산장관광지, 자연과별천문대, 김청풍부원군묘역, 잣향기푸른마을, 수덕산, 구곡폭포, 가평 연인산마을, 청평자연휴양림, 연인산도립공원, 녹수계곡",
+          "as_of": "2026-12-12T12:48:09.260495Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [
+        "목록 순서의 이유를 '거리 순'(이)라고 했지만 조회한 것에 그런 말이 없습니다. 순서는 한적이 정했다고만 말하세요."
+      ],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "12월 19일 남이섬 대신 갈 만한 곳으로 한적 서비스가 정한 순서대로 꿈의동산, 가평향교, 호명호수공원, 이방실장군묘, 제이드가든 등이 있으며 모두 여유 등급으로 예보되었습니다. 자라섬 이화원, 자라섬, 백양리역 폐역, 산장관광지, 김청풍부원군묘역, 구곡폭포, 가평 연인산마을, 청평자연휴양림, 연인산도립공원, 녹수계곡은 보통 등급입니다. [hanjeok:alternatives/10045842@2026-12-19]",
+        "citations": [
+          "hanjeok:alternatives/10045842@2026-12-19"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 13.391,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 22369,
+        "completion_tokens": 505
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 15일에 서울숲 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10006599@2026-12-15"
+      ],
+      "question_id": "q16",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "12월 15일 서울숲 대신 갈 만한 곳으로 한적이 정한 순서대로 송은(여유), 신사공원(여유), 키즈오토파크(보통)가 있습니다. 송은과 신사공원은 여유 등급이라 비교적 한적할 것으로 보입니다.",
+      "citations": [
+        "hanjeok:alternatives/10006599@2026-12-15"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "서울숲"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10006599"
+          ],
+          "summary": "서울숲 (서울 성동구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10006599,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10006599@2026-12-15",
+            "hanjeok:place/10010929",
+            "hanjeok:place/10010971",
+            "hanjeok:place/10006983",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 3곳: 송은, 신사공원, 키즈오토파크",
+          "as_of": "2026-12-12T12:48:23.906485Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "12월 15일 서울숲 대신 갈 만한 곳으로 한적이 정한 순서대로 송은(여유), 신사공원(여유), 키즈오토파크(보통)가 있습니다. 송은과 신사공원은 여유 등급이라 비교적 한적할 것으로 보입니다.",
+        "citations": [
+          "hanjeok:alternatives/10006599@2026-12-15"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 6.161,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 3354,
+        "completion_tokens": 205
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 16일에 속초해수욕장 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10047869@2026-12-16"
+      ],
+      "question_id": "q17",
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-16(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "속초해수욕장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10047869"
+          ],
+          "summary": "속초해수욕장 (강원 속초시)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10047869,
+            "date": "2026-12-16"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10047869@2026-12-16",
+            "hanjeok:place/10047775",
+            "hanjeok:place/10047916",
+            "hanjeok:place/10047901",
+            "hanjeok:place/10047809",
+            "hanjeok:place/10047794",
+            "hanjeok:place/10047942",
+            "hanjeok:place/10047917",
+            "hanjeok:place/10047945",
+            "hanjeok:place/10047897",
+            "hanjeok:place/10047899",
+            "hanjeok:place/10047845",
+            "hanjeok:place/10050213",
+            "hanjeok:place/10047927",
+            "hanjeok:place/10047844",
+            "hanjeok:place/10047835",
+            "hanjeok:place/10047773",
+            "hanjeok:place/10047849",
+            "hanjeok:place/10050423",
+            "hanjeok:place/10047972",
+            "hanjeok:place/10050318",
+            "hanjeok:place/10047885",
+            "hanjeok:place/10050463",
+            "hanjeok:place/10047826",
+            "hanjeok:place/10047805",
+            "hanjeok:place/10047817",
+            "hanjeok:place/10050272",
+            "hanjeok:place/10050145",
+            "hanjeok:place/10050201",
+            "hanjeok:place/10050270",
+            "hanjeok:place/10050273",
+            "hanjeok:place/10050269",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 31곳: 대포항 전망대, 외옹치항, 영랑호 설화공원, 보광사(속초), 롯데리조트 속초, 척산족욕공원, 외옹치해변, 청대산, 영금정, 영랑호, 속초 조양동 유적, 켄싱턴해변, 장사항, 속초 엑스포타워, 설악해맞이공원, 대포항, 속초등대전망대, 정암해수욕장, 학무정, 물치해수욕장, 아바이마을, 후진항, 설악산 자생식물원, 발해역사관, 상도문돌담마을, 낙산항, 봉포해변, 천진해변, 낙산사, 낙산해수욕장, 낙산도립공원",
+          "as_of": "2026-12-12T12:48:29.257269Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [
+        "대안이나 연관 장소를 조회한 목록과 다른 순서로 말했습니다. 언급하는 장소의 순서는 조회한 목록 그대로 유지하세요.",
+        "대안이나 연관 장소를 조회한 목록과 다른 순서로 말했습니다. 언급하는 장소의 순서는 조회한 목록 그대로 유지하세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "12월 16일 속초해수욕장 대신 갈 만한 곳으로 한적 서비스가 정한 순서대로 대포항 전망대, 외옹치항, 영랑호 설화공원, 보광사(속초), 롯데리조트 속초, 척산족욕공원, 외옹치해변, 청대산, 영금정, 영랑호 등이 있으며 모두 당일 '여유' 등급으로 예보되어 있습니다.",
+        "citations": [
+          "hanjeok:alternatives/10047869@2026-12-16"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 14.154,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 24508,
+        "completion_tokens": 417
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 17일에 경주 동궁과 월지 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10001408@2026-12-17"
+      ],
+      "question_id": "q18",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "12월 17일 경주 동궁과 월지 대신 갈 만한 곳으로 한적이 정한 순서대로 첫 번째는 경주 신문왕릉(여유), 두 번째는 경주 황룡사지(보통), 세 번째는 보리사(여유)입니다. 이 목록은 연관성, 한적함, 거리를 종합해 정렬된 대안입니다.",
+      "citations": [
+        "hanjeok:alternatives/10001408@2026-12-17",
+        "wiki:concepts/alternative-scoring.md",
+        "wiki:decisions/keep-llm-out-of-ranking.md"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-17(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경주 동궁과 월지"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10001408"
+          ],
+          "summary": "경주 동궁과 월지 (경북 경주시)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10001408,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10001408@2026-12-17",
+            "hanjeok:place/10001433",
+            "hanjeok:place/10001468",
+            "hanjeok:place/10001660",
+            "hanjeok:place/10001409",
+            "hanjeok:place/10001652",
+            "hanjeok:place/10001457",
+            "hanjeok:place/10001391",
+            "hanjeok:place/10001440",
+            "hanjeok:place/10001946",
+            "hanjeok:place/10001676",
+            "hanjeok:place/10001720",
+            "hanjeok:place/10001376",
+            "hanjeok:place/10001445",
+            "hanjeok:place/10001411",
+            "hanjeok:place/10001503",
+            "hanjeok:place/10001697",
+            "hanjeok:place/10001960",
+            "hanjeok:place/10001625",
+            "hanjeok:place/10001458",
+            "hanjeok:place/10001372",
+            "hanjeok:place/10001812",
+            "hanjeok:place/10001547",
+            "hanjeok:place/10001495",
+            "hanjeok:place/10001426",
+            "hanjeok:place/10001394",
+            "hanjeok:place/10001550",
+            "hanjeok:place/10001866",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 27곳: 경주 신문왕릉, 경주 황룡사지, 보리사(경주), 경주 동궁원, 백률사(경주), 경주 진평왕릉, 경주 김유신묘, 경주 오릉, 화랑마을, 분황사, 솔거미술관, 경상북도 산림환경연구원, 경주 월성, 경주 동부 사적지대, 경주읍성, 삼불사, 황성공원, 망월사(경주), 경주 첨성대, 강동 워터파크, 월정교, 금관총, 경주역사유적지구 [유네스코 세계유산], 경주 서출지, 경주 남산, 금장대, 천룡사(경주)",
+          "as_of": "2026-12-12T12:48:44.501346Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "12월 17일 경주 동궁과 월지 대신 갈 만한 곳으로 한적이 정한 순서대로 첫 번째는 경주 신문왕릉(여유), 두 번째는 경주 황룡사지(보통), 세 번째는 보리사(여유)입니다. 이 목록은 연관성, 한적함, 거리를 종합해 정렬된 대안입니다. [hanjeok:alternatives/10001408@2026-12-17] [wiki:concepts/alternative-scoring.md] [wiki:decisions/keep-llm-out-of-ranking.md] ",
+        "citations": [
+          "hanjeok:alternatives/10001408@2026-12-17",
+          "wiki:concepts/alternative-scoring.md",
+          "wiki:decisions/keep-llm-out-of-ranking.md"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 11.474,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 12566,
+        "completion_tokens": 312
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 18일에 광장시장 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10000052@2026-12-18"
+      ],
+      "question_id": "q19",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "12월 18일에 광장시장 대신 갈 만한 곳으로 한적이 정한 순서대로 국립중앙박물관, 산마루 놀이터, 국립어린이과학관, 종이나라박물관이 있습니다. 네 곳 모두 그날 혼잡 등급이 '보통'으로 예보되어 있습니다.",
+      "citations": [
+        "hanjeok:alternatives/10000052@2026-12-18"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "광장시장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000052"
+          ],
+          "summary": "광장시장 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10000052,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10000052@2026-12-18",
+            "hanjeok:place/10005998",
+            "hanjeok:place/10000297",
+            "hanjeok:place/10000071",
+            "hanjeok:place/10005741",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 4곳: 국립중앙박물관, 산마루 놀이터, 국립어린이과학관, 종이나라박물관",
+          "as_of": "2026-12-12T12:48:54.936297Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "12월 18일에 광장시장 대신 갈 만한 곳으로 한적이 정한 순서대로 국립중앙박물관, 산마루 놀이터, 국립어린이과학관, 종이나라박물관이 있습니다. 네 곳 모두 그날 혼잡 등급이 '보통'으로 예보되어 있습니다.",
+        "citations": [
+          "hanjeok:alternatives/10000052@2026-12-18"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 6.054,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 4191,
+        "completion_tokens": 210
+      }
+    },
+    {
+      "kind": "alternatives",
+      "question": "12월 19일에 여의도한강공원 대신 갈 만한 조용한 곳 있어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:alternatives/10009594@2026-12-19"
+      ],
+      "question_id": "q20",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "12월 19일 여의도한강공원 대신 갈 만한 곳으로 한적이 정한 순서대로 노들섬(여유), 반포한강공원(보통), 양화한강공원(보통), 국립중앙박물관(보통)이 있습니다. 노들섬은 여유 등급으로 예보되어 가장 한적한 대안입니다.",
+      "citations": [
+        "hanjeok:alternatives/10009594@2026-12-19"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-19(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "여의도한강공원"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10009594"
+          ],
+          "summary": "여의도한강공원 (서울 영등포구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "alternatives",
+          "inputs": {
+            "place_id": 10009594,
+            "date": "2026-12-19"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:alternatives/10009594@2026-12-19",
+            "hanjeok:place/10006034",
+            "hanjeok:place/10010177",
+            "hanjeok:place/10009579",
+            "hanjeok:place/10005998",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md"
+          ],
+          "summary": "대안 4곳: 노들섬, 반포한강공원, 양화한강공원, 국립중앙박물관",
+          "as_of": "2026-12-12T12:49:00.726241Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "12월 19일 여의도한강공원 대신 갈 만한 곳으로 한적이 정한 순서대로 노들섬(여유), 반포한강공원(보통), 양화한강공원(보통), 국립중앙박물관(보통)이 있습니다. 노들섬은 여유 등급으로 예보되어 가장 한적한 대안입니다.",
+        "citations": [
+          "hanjeok:alternatives/10009594@2026-12-19"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 5.621,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 3928,
+        "completion_tokens": 215
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "명동은 12월 14일과 12월 18일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10005326@2026-12-14",
+        "hanjeok:congestion/10005326@2026-12-18"
+      ],
+      "question_id": "q21",
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14, 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "명동"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005326"
+          ],
+          "summary": "명동 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005326,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005326@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 1%)",
+          "as_of": "2026-12-12T12:49:06.682803Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005326,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005326@2026-12-18",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 18일 예보: 매우혼잡 (붐비는 순 상위 1%)",
+          "as_of": "2026-12-12T12:49:09.195197Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요.",
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "명동 2026-12-14 혼잡 예보: 매우혼잡 [hanjeok:congestion/10005326@2026-12-14]. 명동 2026-12-18 혼잡 예보: 매우혼잡 [hanjeok:congestion/10005326@2026-12-18].",
+        "citations": [
+          "hanjeok:congestion/10005326@2026-12-14",
+          "hanjeok:congestion/10005326@2026-12-18"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 16.049,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 16481,
+        "completion_tokens": 625
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "경복궁은 12월 15일과 12월 19일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-15",
+        "hanjeok:congestion/10000028@2026-12-19"
+      ],
+      "question_id": "q22",
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15, 2026-12-19(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028"
+          ],
+          "summary": "경복궁 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-15",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 15일 예보: 매우혼잡 (붐비는 순 상위 6%)",
+          "as_of": "2026-12-12T12:49:22.936558Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-19"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-19",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 19일 예보: 매우혼잡 (붐비는 순 상위 7%)",
+          "as_of": "2026-12-12T12:49:26.075457Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요.",
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "경복궁 2026-12-15 혼잡 예보: 매우혼잡 [hanjeok:congestion/10000028@2026-12-15]. 경복궁 2026-12-19 혼잡 예보: 매우혼잡 [hanjeok:congestion/10000028@2026-12-19].",
+        "citations": [
+          "hanjeok:congestion/10000028@2026-12-15",
+          "hanjeok:congestion/10000028@2026-12-19"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 15.304,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 20717,
+        "completion_tokens": 635
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "해운대해수욕장은 12월 16일과 12월 20일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10017115@2026-12-16",
+        "hanjeok:congestion/10017115@2026-12-20"
+      ],
+      "question_id": "q23",
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-16, 2026-12-20(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "해운대해수욕장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10017115"
+          ],
+          "summary": "해운대해수욕장 (부산 해운대구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10017115,
+            "date": "2026-12-16"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10017115@2026-12-16",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 16일 예보: 매우혼잡 (붐비는 순 상위 7%)",
+          "as_of": "2026-12-12T12:45:22.332213Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10017115,
+            "date": "2026-12-20"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10017115@2026-12-20",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 20일 예보: 매우혼잡 (붐비는 순 상위 2%)",
+          "as_of": "2026-12-12T12:49:40.054510Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요.",
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "해운대해수욕장 2026-12-16 혼잡 예보: 매우혼잡 [hanjeok:congestion/10017115@2026-12-16]. 해운대해수욕장 2026-12-20 혼잡 예보: 매우혼잡 [hanjeok:congestion/10017115@2026-12-20].",
+        "citations": [
+          "hanjeok:congestion/10017115@2026-12-16",
+          "hanjeok:congestion/10017115@2026-12-20"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 21.785,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 16575,
+        "completion_tokens": 672
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "인사동은 12월 17일과 12월 18일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000556@2026-12-17",
+        "hanjeok:congestion/10000556@2026-12-18"
+      ],
+      "question_id": "q24",
+      "outcome": "failed",
+      "cause": "model_failed",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-17, 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "인사동"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000556"
+          ],
+          "summary": "인사동 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000556,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000556@2026-12-17",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 17일 예보: 매우혼잡 (붐비는 순 상위 2%)",
+          "as_of": "2026-12-12T12:49:59.194289Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": "provider_unavailable",
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 2,
+        "attempts": 2,
+        "lookups": 1,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": null,
+      "passed": false,
+      "elapsed_s": 3.074,
+      "usage": {
+        "model_calls": 1,
+        "prompt_tokens": 3264,
+        "completion_tokens": 52
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "덕수궁은 12월 14일과 12월 19일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10005224@2026-12-14",
+        "hanjeok:congestion/10005224@2026-12-19"
+      ],
+      "question_id": "q25",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "덕수궁은 12월 14일(2026-12-14)에 매우혼잡으로 예보되었습니다. 덕수궁은 12월 19일(2026-12-19)에도 매우혼잡으로 예보되었습니다.",
+      "citations": [
+        "hanjeok:congestion/10005224@2026-12-14",
+        "hanjeok:congestion/10005224@2026-12-19"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14, 2026-12-19(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "덕수궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005224"
+          ],
+          "summary": "덕수궁 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005224,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005224@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 5%)",
+          "as_of": "2026-12-12T12:44:58.022579Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005224,
+            "date": "2026-12-19"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005224@2026-12-19",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 19일 예보: 매우혼잡 (붐비는 순 상위 5%)",
+          "as_of": "2026-12-12T12:50:07.906686Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "덕수궁은 12월 14일(2026-12-14)에 매우혼잡으로 예보되었습니다. 덕수궁은 12월 19일(2026-12-19)에도 매우혼잡으로 예보되었습니다.",
+        "citations": [
+          "hanjeok:congestion/10005224@2026-12-14",
+          "hanjeok:congestion/10005224@2026-12-19"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 15.699,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 15410,
+        "completion_tokens": 367
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "광장시장은 12월 15일과 12월 20일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000052@2026-12-15",
+        "hanjeok:congestion/10000052@2026-12-20"
+      ],
+      "question_id": "q26",
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15, 2026-12-20(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "광장시장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000052"
+          ],
+          "summary": "광장시장 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000052,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000052@2026-12-15",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 15일 예보: 매우혼잡 (붐비는 순 상위 2%)",
+          "as_of": "2026-12-12T12:50:17.744405Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000052,
+            "date": "2026-12-20"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000052@2026-12-20",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 20일 예보: 혼잡 (붐비는 순 상위 14%)",
+          "as_of": "2026-12-12T12:50:20.443334Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요.",
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "광장시장 2026-12-15 혼잡 예보: 매우혼잡 [hanjeok:congestion/10000052@2026-12-15]. 광장시장 2026-12-20 혼잡 예보: 혼잡 [hanjeok:congestion/10000052@2026-12-20].",
+        "citations": [
+          "hanjeok:congestion/10000052@2026-12-15",
+          "hanjeok:congestion/10000052@2026-12-20"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 15.65,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 17847,
+        "completion_tokens": 560
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "서울숲은 12월 16일과 12월 18일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10006599@2026-12-16",
+        "hanjeok:congestion/10006599@2026-12-18"
+      ],
+      "question_id": "q27",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "서울숲은 12월 16일(2026-12-16)에 매우혼잡으로 예보되었습니다. 서울숲은 12월 18일(2026-12-18)에도 매우혼잡으로 예보되었습니다.",
+      "citations": [
+        "hanjeok:congestion/10006599@2026-12-16",
+        "hanjeok:congestion/10006599@2026-12-18"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-16, 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "서울숲"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10006599"
+          ],
+          "summary": "서울숲 (서울 성동구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10006599,
+            "date": "2026-12-16"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10006599@2026-12-16",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 16일 예보: 매우혼잡 (붐비는 순 상위 5%)",
+          "as_of": "2026-12-12T12:50:36.184349Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10006599,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10006599@2026-12-18",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 18일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:50:38.021691Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "서울숲은 12월 16일(2026-12-16)에 매우혼잡으로 예보되었습니다. 서울숲은 12월 18일(2026-12-18)에도 매우혼잡으로 예보되었습니다.",
+        "citations": [
+          "hanjeok:congestion/10006599@2026-12-16",
+          "hanjeok:congestion/10006599@2026-12-18"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 16.017,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 13461,
+        "completion_tokens": 417
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "남산서울타워는 12월 17일과 12월 19일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10006029@2026-12-17",
+        "hanjeok:congestion/10006029@2026-12-19"
+      ],
+      "question_id": "q28",
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-17, 2026-12-19(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "남산서울타워"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10006029"
+          ],
+          "summary": "남산서울타워 (서울 용산구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10006029,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10006029@2026-12-17",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 17일 예보: 매우혼잡 (붐비는 순 상위 9%)",
+          "as_of": "2026-12-12T12:45:52.356341Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10006029,
+            "date": "2026-12-19"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10006029@2026-12-19",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 19일 예보: 매우혼잡 (붐비는 순 상위 1%)",
+          "as_of": "2026-12-12T12:50:52.788296Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요.",
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "남산서울타워 2026-12-17 혼잡 예보: 매우혼잡 [hanjeok:congestion/10006029@2026-12-17]. 남산서울타워 2026-12-19 혼잡 예보: 매우혼잡 [hanjeok:congestion/10006029@2026-12-19].",
+        "citations": [
+          "hanjeok:congestion/10006029@2026-12-17",
+          "hanjeok:congestion/10006029@2026-12-19"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 18.734,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 15858,
+        "completion_tokens": 663
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "홍대는 12월 14일과 12월 20일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10008526@2026-12-14",
+        "hanjeok:congestion/10008526@2026-12-20"
+      ],
+      "question_id": "q29",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "홍대는 12월 14일(2026-12-14)에 매우혼잡으로 예보되었습니다. 홍대는 12월 20일(2026-12-20)에도 매우혼잡으로 예보되었습니다.",
+      "citations": [
+        "hanjeok:congestion/10008526@2026-12-14",
+        "hanjeok:congestion/10008526@2026-12-20"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14, 2026-12-20(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "홍대"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10008526"
+          ],
+          "summary": "홍대 (서울 마포구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10008526,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10008526@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:51:07.818857Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10008526,
+            "date": "2026-12-20"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10008526@2026-12-20",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 20일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:51:10.978088Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "홍대는 12월 14일(2026-12-14)에 매우혼잡으로 예보되었습니다. 홍대는 12월 20일(2026-12-20)에도 매우혼잡으로 예보되었습니다.",
+        "citations": [
+          "hanjeok:congestion/10008526@2026-12-14",
+          "hanjeok:congestion/10008526@2026-12-20"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 13.757,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 17482,
+        "completion_tokens": 446
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "국립중앙박물관은 12월 15일과 12월 18일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10005998@2026-12-15",
+        "hanjeok:congestion/10005998@2026-12-18"
+      ],
+      "question_id": "q30",
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15, 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "국립중앙박물관"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005998"
+          ],
+          "summary": "국립중앙박물관 (서울 용산구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005998,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005998@2026-12-15",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 15일 예보: 혼잡 (붐비는 순 상위 23%)",
+          "as_of": "2026-12-12T12:46:55.466947Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005998,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005998@2026-12-18",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 18일 예보: 보통 (붐비는 순 상위 27%)",
+          "as_of": "2026-12-12T12:51:24.831950Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요.",
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "국립중앙박물관 2026-12-15 혼잡 예보: 혼잡 [hanjeok:congestion/10005998@2026-12-15]. 국립중앙박물관 2026-12-18 혼잡 예보: 보통 [hanjeok:congestion/10005998@2026-12-18].",
+        "citations": [
+          "hanjeok:congestion/10005998@2026-12-15",
+          "hanjeok:congestion/10005998@2026-12-18"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 18.042,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 15791,
+        "completion_tokens": 626
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "혼잡 등급은 어떤 기준으로 나눠?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:concepts/congestion-diagnosis.md"
+      ],
+      "question_id": "q31",
+      "outcome": "failed",
+      "cause": "model_failed",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 이름 없음, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "search_places",
+          "inputs": {
+            "text": "혼잡 등급 기준"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10038967",
+            "hanjeok:place/10050726",
+            "hanjeok:place/10036133",
+            "hanjeok:place/10007072",
+            "hanjeok:place/10039514"
+          ],
+          "summary": "5곳: 영양국제밤하늘보호공원, 전주공예품전시관, 결성향교, 연화사(서울), 선몽대",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "policy",
+          "inputs": {
+            "text": "혼잡 등급 기준"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "wiki:concepts/congestion-diagnosis.md",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:concepts/course-generation-policy.md"
+          ],
+          "summary": "문서 Congestion Diagnosis, Alternative Scoring, Course Generation Policy",
+          "as_of": null
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": "output_limit",
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": null,
+      "passed": false,
+      "elapsed_s": 46.326,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2818,
+        "completion_tokens": 103
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "혼잡도가 높다는 건 무엇과 비교해서 높다는 거야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:concepts/congestion-diagnosis.md"
+      ],
+      "question_id": "q32",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "혼잡도는 같은 장소의 과거 방문자 수 분포와 비교해 백분위수로 정합니다. 50번째 백분위수까지는 '여유', 75번째까지는 '보통', 90번째까지는 '혼잡', 그 이상은 '매우혼잡' 등급을 부여합니다. 원시 농도 값이 아닌 백분위수 기준으로 등급을 매깁니다.",
+      "citations": [
+        "wiki:concepts/congestion-diagnosis.md",
+        "wiki:concepts/alternative-scoring.md",
+        "wiki:decisions/choose-explanation-model.md"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 이름 없음, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "policy",
+          "inputs": {
+            "text": "혼잡도 등급 기준 비교 대상"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "wiki:concepts/congestion-diagnosis.md",
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/choose-explanation-model.md"
+          ],
+          "summary": "문서 Congestion Diagnosis, Alternative Scoring, Choose Explanation Model By Readability, Not By Rule Violations",
+          "as_of": null
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "혼잡도는 같은 장소의 과거 방문자 수 분포와 비교해 백분위수로 정합니다. 50번째 백분위수까지는 '여유', 75번째까지는 '보통', 90번째까지는 '혼잡', 그 이상은 '매우혼잡' 등급을 부여합니다. 원시 농도 값이 아닌 백분위수 기준으로 등급을 매깁니다. [wiki:concepts/congestion-diagnosis.md] [wiki:concepts/alternative-scoring.md] [wiki:decisions/choose-explanation-model.md] ",
+        "citations": [
+          "wiki:concepts/congestion-diagnosis.md",
+          "wiki:concepts/alternative-scoring.md",
+          "wiki:decisions/choose-explanation-model.md"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 28.173,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 3163,
+        "completion_tokens": 268
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "대안 장소는 어떤 기준으로 순서를 정해?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:concepts/alternative-scoring.md"
+      ],
+      "question_id": "q33",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "한적 서비스는 대안 장소를 '한적이 정한 순서대로' 제공합니다. 조회된 대안 목록의 순서는 서비스 내부 기준에 따라 결정되며, 거리나 혼잡도 같은 별도 기준은 공개되지 않았습니다.",
+      "citations": [
+        "hanjeok:place/10034509",
+        "hanjeok:place/10048332",
+        "hanjeok:place/10002499",
+        "hanjeok:place/10009426",
+        "hanjeok:place/10038224"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 이름 없음, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "search_places",
+          "inputs": {
+            "text": "한적 서비스 대안 장소 순서 기준"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10034509",
+            "hanjeok:place/10048332",
+            "hanjeok:place/10002499",
+            "hanjeok:place/10009426",
+            "hanjeok:place/10038224"
+          ],
+          "summary": "5곳: 대안식당, 한서남궁억유적지, 송아오름, 대신시장, 소백산꽃차이야기",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "한적 서비스는 대안 장소를 '한적이 정한 순서대로' 제공합니다. 조회된 대안 목록의 순서는 서비스 내부 기준에 따라 결정되며, 거리나 혼잡도 같은 별도 기준은 공개되지 않았습니다.",
+        "citations": [
+          "hanjeok:place/10034509",
+          "hanjeok:place/10048332",
+          "hanjeok:place/10002499",
+          "hanjeok:place/10009426",
+          "hanjeok:place/10038224"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 9.674,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2301,
+        "completion_tokens": 235
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "대안 점수에서 거리는 얼마나 반영돼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:concepts/alternative-scoring.md"
+      ],
+      "question_id": "q34",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "대안 점수에서 거리는 20%의 가중치로 반영됩니다. 구체적으로는 거리(km)가 15km를 초과하면 15km로 제한한 뒤, 1에서 (거리/15)를 뺀 값에 0.2를 곱해 점수에 더합니다. 따라서 거리가 가까울수록 이 부분 점수가 커집니다.",
+      "citations": [
+        "wiki:concepts/alternative-scoring.md"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 이름 없음, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "search_places",
+          "inputs": {
+            "text": "대안 점수 거리 반영"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10034509",
+            "hanjeok:place/10002824",
+            "hanjeok:place/10045269",
+            "hanjeok:place/10009068",
+            "hanjeok:place/10021314"
+          ],
+          "summary": "5곳: 대안식당, 제주 무지개해안도로, 섯알오름, 음식문화특화거리(깔깔거리), 노고산",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "policy",
+          "inputs": {
+            "text": "대안 점수 거리 반영 비중"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md",
+            "wiki:entities/related-attraction-api.md"
+          ],
+          "summary": "문서 Alternative Scoring, Keep LLM Out Of Ranking, Related Attraction API",
+          "as_of": null
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "대안 점수에서 거리는 20%의 가중치로 반영됩니다. 구체적으로는 거리(km)가 15km를 초과하면 15km로 제한한 뒤, 1에서 (거리/15)를 뺀 값에 0.2를 곱해 점수에 더합니다. 따라서 거리가 가까울수록 이 부분 점수가 커집니다. [wiki:concepts/alternative-scoring.md]",
+        "citations": [
+          "wiki:concepts/alternative-scoring.md"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 18.733,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 4860,
+        "completion_tokens": 268
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "대안 순위를 AI가 정하는 거야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:decisions/keep-llm-out-of-ranking.md"
+      ],
+      "question_id": "q35",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "아니요, 대안 순위는 한적 서비스 백엔드가 정해진 공식(연관성·한적도·거리 가중 합)으로 계산해 내놓은 순서 그대로 제공합니다. LLM이 임의로 순서를 바꾸거나 장소를 고르지 않습니다. [][]",
+      "citations": [
+        "wiki:concepts/alternative-scoring.md",
+        "wiki:decisions/keep-llm-out-of-ranking.md"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 이름 없음, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "policy",
+          "inputs": {
+            "text": "대안 순위 결정 방식"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md",
+            "wiki:queries/why-this-place-today.md"
+          ],
+          "summary": "문서 Alternative Scoring, Keep LLM Out Of Ranking, Why This Place Today",
+          "as_of": null
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "아니요, 대안 순위는 한적 서비스 백엔드가 정해진 공식(연관성·한적도·거리 가중 합)으로 계산해 내놓은 순서 그대로 제공합니다. LLM이 임의로 순서를 바꾸거나 장소를 고르지 않습니다. [[wiki:concepts/alternative-scoring.md]][[wiki:decisions/keep-llm-out-of-ranking.md]]",
+        "citations": [
+          "wiki:concepts/alternative-scoring.md",
+          "wiki:decisions/keep-llm-out-of-ranking.md"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 11.877,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2290,
+        "completion_tokens": 211
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "왜 모델이 순위를 바꾸지 못하게 했어?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:decisions/keep-llm-out-of-ranking.md"
+      ],
+      "question_id": "q36",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "한적 서비스는 결정론적 동작과 재현 가능한 결과를 위해 백엔드가 정한 순위를 그대로 따릅니다. LLM은 순위를 계산하거나 바꾸지 않고, 백엔드가 만든 순위와 이유를 설명하는 역할만 맡습니다. [] []",
+      "citations": [
+        "wiki:decisions/keep-llm-out-of-ranking.md",
+        "wiki:concepts/alternative-scoring.md"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 이름 없음, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "policy",
+          "inputs": {
+            "text": "순위 결정 기준 및 순위 변경 제한 이유"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "wiki:concepts/alternative-scoring.md",
+            "wiki:decisions/keep-llm-out-of-ranking.md",
+            "wiki:decisions/choose-explanation-model.md"
+          ],
+          "summary": "문서 Alternative Scoring, Keep LLM Out Of Ranking, Choose Explanation Model By Readability, Not By Rule Violations",
+          "as_of": null
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "한적 서비스는 결정론적 동작과 재현 가능한 결과를 위해 백엔드가 정한 순위를 그대로 따릅니다. LLM은 순위를 계산하거나 바꾸지 않고, 백엔드가 만든 순위와 이유를 설명하는 역할만 맡습니다. [[wiki:decisions/keep-llm-out-of-ranking.md]] [[wiki:concepts/alternative-scoring.md]]",
+        "citations": [
+          "wiki:decisions/keep-llm-out-of-ranking.md",
+          "wiki:concepts/alternative-scoring.md"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 12.638,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2878,
+        "completion_tokens": 212
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "연관 관광지는 어디서 가져오는 데이터야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:entities/related-attraction-api.md"
+      ],
+      "question_id": "q37",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "연관 관광지 데이터는 한적 서비스의 Related Attraction API에서 제공합니다. 이 API는 관광지 간 관계 정보를 담고 있어 대체 후보군을 구성하는 데 쓰입니다. TourAPI KorService2와도 연계되어 관광지 상세 정보와 좌표, 이미지 등을 함께 활용합니다.",
+      "citations": [
+        "wiki:entities/related-attraction-api.md",
+        "wiki:entities/tourapi-korservice2.md"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 이름 없음, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "policy",
+          "inputs": {
+            "text": "연관 관광지 데이터 출처"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "wiki:entities/related-attraction-api.md",
+            "wiki:entities/regional-visitor-api.md",
+            "wiki:entities/tourapi-korservice2.md"
+          ],
+          "summary": "문서 Related Attraction API, Regional Visitor API, TourAPI KorService2",
+          "as_of": null
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "연관 관광지 데이터는 한적 서비스의 Related Attraction API에서 제공합니다. 이 API는 관광지 간 관계 정보를 담고 있어 대체 후보군을 구성하는 데 쓰입니다. TourAPI KorService2와도 연계되어 관광지 상세 정보와 좌표, 이미지 등을 함께 활용합니다. [wiki:entities/related-attraction-api.md] [wiki:entities/tourapi-korservice2.md]",
+        "citations": [
+          "wiki:entities/related-attraction-api.md",
+          "wiki:entities/tourapi-korservice2.md"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 11.57,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2406,
+        "completion_tokens": 216
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "혼잡 예보는 어디서 가져오는 데이터야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:entities/congestion-forecast-api.md"
+      ],
+      "question_id": "q38",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "한적 서비스의 혼잡 예보는 한국관광공사에서 제공하는 관광지 혼잡도 데이터를 기반으로 합니다.",
+      "citations": [
+        "hanjeok:place/10009785",
+        "hanjeok:place/10042361",
+        "hanjeok:place/10021467",
+        "hanjeok:place/10026707",
+        "hanjeok:place/10010849"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 이름 없음, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "search_places",
+          "inputs": {
+            "text": "혼잡 예보 데이터 출처"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10009785",
+            "hanjeok:place/10042361",
+            "hanjeok:place/10021467",
+            "hanjeok:place/10026707",
+            "hanjeok:place/10010849"
+          ],
+          "summary": "5곳: 국립서울현충원, 봉황대(의령), 봉소루, 봉선사(남양주), 봉은사(서울)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [
+        "답에 인용이 없습니다. 조회해서 받은 id 를 하나 이상 인용해야 합니다."
+      ],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "한적 서비스의 혼잡 예보는 한국관광공사에서 제공하는 관광지 혼잡도 데이터를 기반으로 합니다[hanjeok:place/10009785][hanjeok:place/10042361][hanjeok:place/10021467][hanjeok:place/10026707][hanjeok:place/10010849].",
+        "citations": [
+          "hanjeok:place/10009785",
+          "hanjeok:place/10042361",
+          "hanjeok:place/10021467",
+          "hanjeok:place/10026707",
+          "hanjeok:place/10010849"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 17.263,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 5606,
+        "completion_tokens": 339
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "날씨는 추천에 어떻게 반영돼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:concepts/weather-aware-travel-recommendation.md"
+      ],
+      "question_id": "q39",
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "날씨은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(날씨)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": null,
+      "passed": false,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "policy",
+      "question": "원천 데이터와 가공 데이터를 왜 나눠서 저장해?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "wiki:concepts/raw-derived-data-separation.md"
+      ],
+      "question_id": "q40",
+      "outcome": "declined",
+      "cause": "off_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "저는 한적의 장소, 혼잡 예보, 대신 갈 만한 곳에 대해서만 답합니다. 예를 들어 장소 이름과 날짜를 함께 물어봐 주세요.",
+          "produced": [],
+          "summary": "한적이 다루는 주제가 아닌 것으로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": null,
+      "passed": false,
+      "elapsed_s": 0.003,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "해운대해수욕장과 이어진 장소 중 부산 수영구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10017115",
+        "hanjeok:place/10017446"
+      ],
+      "question_id": "q41",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "해운대해수욕장과 이어진 장소 중 부산 수영구에 있는 곳은 광안리해수욕장입니다. 광안리해수욕장은 부산 수영구에 위치해 있습니다. 이어진 장소 목록에서 수영구 소재지는 광안리해수욕장이 유일합니다.",
+      "citations": [
+        "hanjeok:related/10017115",
+        "hanjeok:place/10017446"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "해운대해수욕장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10017115"
+          ],
+          "summary": "해운대해수욕장 (부산 해운대구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "해운대해수욕장 연관 장소 부산 수영구",
+            "region_code": "26170"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10016232",
+            "hanjeok:place/10016202",
+            "hanjeok:place/10016186",
+            "hanjeok:place/10016210",
+            "hanjeok:place/10016246"
+          ],
+          "summary": "5곳: 친환경 스카이웨이 전망대(이바구길), 연등사(부산), 부산진성공원, 유치환 우체통 전망대, 168계단",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "search_places",
+          "inputs": {
+            "text": "해운대해수욕장 연관 장소 부산 수영구",
+            "region_code": "26170"
+          },
+          "status": "refused",
+          "reason": "같은 조회를 이미 했습니다. 받은 결과로 답하거나 다른 조회를 고르세요.",
+          "produced": [],
+          "summary": "조회하지 않았습니다",
+          "as_of": null
+        },
+        {
+          "index": 4,
+          "kind": "related_places",
+          "inputs": {
+            "place_id": 10017115,
+            "limit": 5
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:related/10017115",
+            "hanjeok:place/10017446",
+            "hanjeok:place/10001317",
+            "hanjeok:place/10016963",
+            "hanjeok:place/10017096",
+            "hanjeok:place/10015914",
+            "wiki:concepts/alternative-scoring.md"
+          ],
+          "summary": "해운대해수욕장와(과) 이어진 5곳",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "해운대해수욕장과 이어진 장소 중 부산 수영구에 있는 곳은 광안리해수욕장입니다. [hanjeok:related/10017115] 광안리해수욕장은 부산 수영구에 위치해 있습니다. [hanjeok:place/10017446] 이어진 장소 목록에서 수영구 소재지는 광안리해수욕장이 유일합니다. [hanjeok:related/10017115]",
+        "citations": [
+          "hanjeok:related/10017115",
+          "hanjeok:place/10017446"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 33.849,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 10154,
+        "completion_tokens": 387
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "광안리해수욕장과 이어진 장소 중 부산 해운대구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10017446",
+        "hanjeok:place/10017115",
+        "hanjeok:place/10016963"
+      ],
+      "question_id": "q42",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "조회된 장소 중 부산 해운대구에 있는 곳은 없습니다. 광안리해수욕장은 수영구에 있고, 나머지 연관 장소들은 모두 영도구에 있습니다.",
+      "citations": [
+        "hanjeok:place/10017446",
+        "hanjeok:place/10016326",
+        "hanjeok:place/10016298",
+        "hanjeok:place/10016274",
+        "hanjeok:place/10016297",
+        "hanjeok:place/10016265",
+        "hanjeok:place/10016253",
+        "hanjeok:place/10016315"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "광안리해수욕장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10017446"
+          ],
+          "summary": "광안리해수욕장 (부산 수영구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "해운대구",
+            "region_code": "26200"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10016326",
+            "hanjeok:place/10016298",
+            "hanjeok:place/10016274",
+            "hanjeok:place/10016297",
+            "hanjeok:place/10016265"
+          ],
+          "summary": "5곳: 하리선착장(부산), 영도 흰여울해안터널, 봉래산(부산), 영도 하늘전망대, 라운지비",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "search_places",
+          "inputs": {
+            "text": "해운대구",
+            "region_code": "26200"
+          },
+          "status": "refused",
+          "reason": "같은 조회를 이미 했습니다. 받은 결과로 답하거나 다른 조회를 고르세요.",
+          "produced": [],
+          "summary": "조회하지 않았습니다",
+          "as_of": null
+        },
+        {
+          "index": 4,
+          "kind": "search_places",
+          "inputs": {
+            "text": "광안리해수욕장 연관 장소",
+            "region_code": "26200"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10016297",
+            "hanjeok:place/10016253",
+            "hanjeok:place/10016315",
+            "hanjeok:place/10016326",
+            "hanjeok:place/10016298"
+          ],
+          "summary": "5곳: 영도 하늘전망대, 감지해변, 태종대, 하리선착장(부산), 영도 흰여울해안터널",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "조회된 장소 중 부산 해운대구에 있는 곳은 없습니다. 광안리해수욕장은 수영구에 있고, 나머지 연관 장소들은 모두 영도구에 있습니다.",
+        "citations": [
+          "hanjeok:place/10017446",
+          "hanjeok:place/10016326",
+          "hanjeok:place/10016298",
+          "hanjeok:place/10016274",
+          "hanjeok:place/10016297",
+          "hanjeok:place/10016265",
+          "hanjeok:place/10016253",
+          "hanjeok:place/10016315"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 29.827,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 7612,
+        "completion_tokens": 366
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "북촌한옥마을과 이어진 장소 중 서울 중구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10000279",
+        "hanjeok:place/10005164"
+      ],
+      "question_id": "q43",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "북촌한옥마을과 이어진 장소 중 서울 중구에 있는 곳은 남산골한옥마을입니다. 남산골한옥마을은 서울 중구에 위치하며 한옥 5동과 전통정원, 국악당 등이 조성된 전통문화 체험 공간입니다.",
+      "citations": [
+        "hanjeok:place/10000279",
+        "hanjeok:place/10005155"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "북촌한옥마을"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000279"
+          ],
+          "summary": "북촌한옥마을 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "북촌한옥마을 이어진 장소 서울 중구",
+            "region_code": "11140"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005155",
+            "hanjeok:place/10005473",
+            "hanjeok:place/10005886",
+            "hanjeok:place/10005718",
+            "hanjeok:place/10005915"
+          ],
+          "summary": "5곳: 남산골한옥마을, 서울 중부시장, 한국의집, 장충동 족발 골목, 황학동 벼룩시장",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "search_places",
+          "inputs": {
+            "text": "북촌한옥마을 연관 장소"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000279",
+            "hanjeok:place/10007860",
+            "hanjeok:place/10000273",
+            "hanjeok:place/10000355",
+            "hanjeok:place/10005155"
+          ],
+          "summary": "5곳: 북촌한옥마을, 은평한옥마을, 북촌생활사박물관, 서촌마을, 남산골한옥마을",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "북촌한옥마을과 이어진 장소 중 서울 중구에 있는 곳은 남산골한옥마을입니다. 남산골한옥마을은 서울 중구에 위치하며 한옥 5동과 전통정원, 국악당 등이 조성된 전통문화 체험 공간입니다.",
+        "citations": [
+          "hanjeok:place/10000279",
+          "hanjeok:place/10005155"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 14.613,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 8099,
+        "completion_tokens": 264
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "국립중앙박물관과 이어진 장소 중 서울 서대문구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10005998",
+        "hanjeok:place/10007967"
+      ],
+      "question_id": "q44",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "국립중앙박물관과 같은 박물관 유형(VE07 VE070100)으로 분류된 서울 서대문구 소재 장소는 서대문자연사박물관과 우석뮤지엄입니다. 두 곳 모두 박물관 카테고리에 속해 있습니다.",
+      "citations": [
+        "hanjeok:place/10005998",
+        "hanjeok:place/10007966",
+        "hanjeok:place/10008017"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "국립중앙박물관"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005998"
+          ],
+          "summary": "국립중앙박물관 (서울 용산구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "서대문구",
+            "region_code": "11110"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000168",
+            "hanjeok:place/10000355",
+            "hanjeok:place/10000279",
+            "hanjeok:place/10000322",
+            "hanjeok:place/10000059"
+          ],
+          "summary": "5곳: 동대문 문구완구거리(창신동 문구완구시장), 서촌마을, 북촌한옥마을, 서울 동대문 닭한마리 골목, 광화문광장",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "search_places",
+          "inputs": {
+            "text": "국립중앙박물관 연관 장소 서대문구",
+            "region_code": "11410"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10007966",
+            "hanjeok:place/10007964",
+            "hanjeok:place/10007952",
+            "hanjeok:place/10007967",
+            "hanjeok:place/10008017"
+          ],
+          "summary": "5곳: 서대문자연사박물관, 서대문독립공원, 백련사(서대문), 서대문형무소역사관, 우석뮤지엄",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 4,
+          "kind": "search_places",
+          "inputs": {
+            "text": "국립중앙박물관 연관 장소"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005998",
+            "hanjeok:place/10023541",
+            "hanjeok:place/10021725",
+            "hanjeok:place/10000520",
+            "hanjeok:place/10002833"
+          ],
+          "summary": "5곳: 국립중앙박물관, 국립지도박물관, 국립중앙과학관, 유금와당박물관, 제주 센트럴파크",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "국립중앙박물관과 같은 박물관 유형(VE07 VE070100)으로 분류된 서울 서대문구 소재 장소는 서대문자연사박물관과 우석뮤지엄입니다. 두 곳 모두 박물관 카테고리에 속해 있습니다.",
+        "citations": [
+          "hanjeok:place/10005998",
+          "hanjeok:place/10007966",
+          "hanjeok:place/10008017"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 24.504,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 13717,
+        "completion_tokens": 318
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "덕수궁과 이어진 장소 중 서울 종로구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10005224",
+        "hanjeok:place/10000052",
+        "hanjeok:place/10000279",
+        "hanjeok:place/10000644",
+        "hanjeok:place/10000036"
+      ],
+      "question_id": "q45",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "덕수궁과 이어진 장소 중 서울 종로구에 있는 곳은 광장시장, 북촌한옥마을, 창경궁, 경희궁, 마로니에공원, 토속촌삼계탕입니다. 이들은 한적이 정한 순서대로 나열되었습니다.",
+      "citations": [
+        "hanjeok:related/10005224"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "덕수궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005224"
+          ],
+          "summary": "덕수궁 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "덕수궁 이어진 장소 종로구",
+            "region_code": "11110"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000655",
+            "hanjeok:place/10000036",
+            "hanjeok:place/10000644",
+            "hanjeok:place/10000630",
+            "hanjeok:place/10000679"
+          ],
+          "summary": "5곳: 창덕궁과 후원 [유네스코 세계유산], 경희궁, 창경궁, 종묘 [유네스코 세계유산], 충신시장",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "related_places",
+          "inputs": {
+            "place_id": 10005224,
+            "limit": 10
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:related/10005224",
+            "hanjeok:place/10000052",
+            "hanjeok:place/10005164",
+            "hanjeok:place/10000279",
+            "hanjeok:place/10000644",
+            "hanjeok:place/10000036",
+            "hanjeok:place/10008495",
+            "hanjeok:place/10010237",
+            "hanjeok:place/10000205",
+            "hanjeok:place/10000700",
+            "hanjeok:place/10007967",
+            "wiki:concepts/alternative-scoring.md"
+          ],
+          "summary": "덕수궁와(과) 이어진 10곳",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.2,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "덕수궁과 이어진 장소 중 서울 종로구에 있는 곳은 광장시장, 북촌한옥마을, 창경궁, 경희궁, 마로니에공원, 토속촌삼계탕입니다. 이들은 한적이 정한 순서대로 나열되었습니다.",
+        "citations": [
+          "hanjeok:related/10005224"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 19.859,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 11310,
+        "completion_tokens": 274
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "해동용궁사과 이어진 장소 중 부산 해운대구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10001317",
+        "hanjeok:place/10016963",
+        "hanjeok:place/10017115"
+      ],
+      "question_id": "q46",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "조회된 자료에 해동용궁사와 연관된 장소 목록이 없으며, 해운대구에 있는 연관 장소도 확인되지 않습니다.",
+      "citations": [
+        "hanjeok:place/10001317"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "해동용궁사"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10001317"
+          ],
+          "summary": "해동용궁사 (부산 기장군)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "해동용궁사 연관 장소 부산 해운대구",
+            "region_code": "26170"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10016202",
+            "hanjeok:place/10016232",
+            "hanjeok:place/10016174",
+            "hanjeok:place/10016152",
+            "hanjeok:place/10016186"
+          ],
+          "summary": "5곳: 연등사(부산), 친환경 스카이웨이 전망대(이바구길), 보광사(부산), 금수사(부산), 부산진성공원",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "search_places",
+          "inputs": {
+            "text": "연관 장소 해동용궁사 부산 해운대구",
+            "region_code": "26200"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10016315",
+            "hanjeok:place/10016274",
+            "hanjeok:place/10016298",
+            "hanjeok:place/10016297",
+            "hanjeok:place/10016326"
+          ],
+          "summary": "5곳: 태종대, 봉래산(부산), 영도 흰여울해안터널, 영도 하늘전망대, 하리선착장(부산)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 4,
+          "kind": "search_places",
+          "inputs": {
+            "text": "해동용궁사 연관 장소 부산 해운대구",
+            "region_code": "26170"
+          },
+          "status": "refused",
+          "reason": "같은 조회를 이미 했습니다. 받은 결과로 답하거나 다른 조회를 고르세요.",
+          "produced": [],
+          "summary": "조회하지 않았습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "조회된 자료에 해동용궁사와 연관된 장소 목록이 없으며, 해운대구에 있는 연관 장소도 확인되지 않습니다.",
+        "citations": [
+          "hanjeok:place/10001317"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 23.256,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 10852,
+        "completion_tokens": 269
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "태종대과 이어진 장소 중 부산 중구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10016315",
+        "hanjeok:place/10015914"
+      ],
+      "question_id": "q47",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "태종대와 이어진 장소 중 부산 중구에 있는 곳은 국제시장입니다. 국제시장은 부산 중구에 위치하며 태종대와 연관된 장소 목록에 포함되어 있습니다.",
+      "citations": [
+        "hanjeok:related/10016315",
+        "hanjeok:place/10015914"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "태종대"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10016315"
+          ],
+          "summary": "태종대 (부산 영도구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "태종대 연관 장소 부산 중구",
+            "region_code": "26110"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10016086",
+            "hanjeok:place/10016031",
+            "hanjeok:place/10016021",
+            "hanjeok:place/10015972",
+            "hanjeok:place/10015971"
+          ],
+          "summary": "5곳: 40계단 문화관광테마거리, 용두산공원, 영주하늘눈전망대, 부산 자갈치시장, 부산 자갈치 양곱창 골목",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "search_places",
+          "inputs": {
+            "text": "태종대 연관 장소"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10048506",
+            "hanjeok:place/10016315",
+            "hanjeok:place/10035285",
+            "hanjeok:place/10016320",
+            "hanjeok:place/10035748"
+          ],
+          "summary": "5곳: 태종대(횡성), 태종대, 명종대왕태실및비, 태종사, 태조대왕 태실",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 4,
+          "kind": "related_places",
+          "inputs": {
+            "place_id": 10016315,
+            "limit": 10
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:related/10016315",
+            "hanjeok:place/10016255",
+            "hanjeok:place/10016331",
+            "hanjeok:place/10015914",
+            "hanjeok:place/10017115",
+            "hanjeok:place/10016314",
+            "hanjeok:place/10017446",
+            "hanjeok:place/10016743",
+            "hanjeok:place/10016271",
+            "hanjeok:place/10016301",
+            "hanjeok:place/10016128",
+            "wiki:concepts/alternative-scoring.md"
+          ],
+          "summary": "태종대와(과) 이어진 10곳",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "태종대와 이어진 장소 중 부산 중구에 있는 곳은 국제시장입니다. 국제시장은 부산 중구에 위치하며 태종대와 연관된 장소 목록에 포함되어 있습니다.",
+        "citations": [
+          "hanjeok:related/10016315",
+          "hanjeok:place/10015914"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 18.07,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 12316,
+        "completion_tokens": 300
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "광장시장과 이어진 장소 중 서울 중구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10000052",
+        "hanjeok:place/10005164",
+        "hanjeok:place/10005155",
+        "hanjeok:place/10005148"
+      ],
+      "question_id": "q48",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "광장시장과 이어진 장소 중 서울 중구에 있는 곳은 남대문시장, 서울 중부시장, 서울 광희시장, 서울광장, 청계광장입니다.",
+      "citations": [
+        "hanjeok:place/10005148",
+        "hanjeok:place/10005473",
+        "hanjeok:place/10005465",
+        "hanjeok:place/10005477",
+        "hanjeok:place/10005763"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "광장시장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000052"
+          ],
+          "summary": "광장시장 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "광장시장 연관 장소 서울 중구",
+            "region_code": "11110"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000052",
+            "hanjeok:place/10000679",
+            "hanjeok:place/10000059",
+            "hanjeok:place/10000375",
+            "hanjeok:place/10000327"
+          ],
+          "summary": "5곳: 광장시장, 충신시장, 광화문광장, 세종로공원, 서울 종로 낙지볶음 골목",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "search_places",
+          "inputs": {
+            "text": "광장시장 연관 장소 서울 중구",
+            "region_code": "11140"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005473",
+            "hanjeok:place/10005477",
+            "hanjeok:place/10005465",
+            "hanjeok:place/10005763",
+            "hanjeok:place/10005148"
+          ],
+          "summary": "5곳: 서울 중부시장, 서울광장, 서울 광희시장, 청계광장, 남대문시장",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 4,
+          "kind": "search_places",
+          "inputs": {
+            "text": "광장시장 연관 장소"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000052",
+            "hanjeok:place/10035220",
+            "hanjeok:place/10005477",
+            "hanjeok:place/10006835",
+            "hanjeok:place/10018715"
+          ],
+          "summary": "5곳: 광장시장, 천안아산역 동광장, 서울광장, 노룬산골목시장, 관음시장(대구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.25,
+      "final_draft": {
+        "action": "answer",
+        "answer": "광장시장과 이어진 장소 중 서울 중구에 있는 곳은 남대문시장, 서울 중부시장, 서울 광희시장, 서울광장, 청계광장입니다.",
+        "citations": [
+          "hanjeok:place/10005148",
+          "hanjeok:place/10005473",
+          "hanjeok:place/10005465",
+          "hanjeok:place/10005477",
+          "hanjeok:place/10005763"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 23.943,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 11228,
+        "completion_tokens": 328
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "올림픽공원과 이어진 장소 중 서울 강동구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10011931",
+        "hanjeok:place/10012230"
+      ],
+      "question_id": "q49",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "올림픽공원과 이어진 장소 중 서울 강동구에 있는 곳은 광나루한강공원 암사생태공원, 천호공원, 길동복조리시장, 일자산근린공원, 광나루자전거공원입니다.",
+      "citations": [
+        "hanjeok:place/10012145",
+        "hanjeok:place/10012213",
+        "hanjeok:place/10012151",
+        "hanjeok:place/10012209",
+        "hanjeok:place/10012143"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "올림픽공원"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10011931"
+          ],
+          "summary": "올림픽공원 (서울 송파구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "올림픽공원 연계 장소 강동구",
+            "region_code": "11740"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10012145",
+            "hanjeok:place/10012213",
+            "hanjeok:place/10012151",
+            "hanjeok:place/10012209",
+            "hanjeok:place/10012143"
+          ],
+          "summary": "5곳: 광나루한강공원 암사생태공원, 천호공원, 길동복조리시장, 일자산근린공원, 광나루자전거공원",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "올림픽공원과 이어진 장소 중 서울 강동구에 있는 곳은 광나루한강공원 암사생태공원, 천호공원, 길동복조리시장, 일자산근린공원, 광나루자전거공원입니다.",
+        "citations": [
+          "hanjeok:place/10012145",
+          "hanjeok:place/10012213",
+          "hanjeok:place/10012151",
+          "hanjeok:place/10012209",
+          "hanjeok:place/10012143"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 10.489,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 2892,
+        "completion_tokens": 249
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "여의도한강공원과 이어진 장소 중 서울 용산구에 있는 곳은 어디야?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:related/10009594",
+        "hanjeok:place/10006034"
+      ],
+      "question_id": "q50",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "여의도한강공원과 이어진 장소 중 서울 용산구에 있는 곳은 이촌한강공원, 용산가족공원, 성촌공원, 용산역광장, 용산도시기억전시관입니다. 이 장소들은 한적 서비스가 정한 순서대로 나열되었습니다.",
+      "citations": [
+        "hanjeok:place/10006309",
+        "hanjeok:place/10006281",
+        "hanjeok:place/10006178",
+        "hanjeok:place/10006289",
+        "hanjeok:place/10006285"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 없음(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "여의도한강공원"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10009594"
+          ],
+          "summary": "여의도한강공원 (서울 영등포구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "여의도한강공원 연결 용산구",
+            "region_code": "11170"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10006289",
+            "hanjeok:place/10006309",
+            "hanjeok:place/10006281",
+            "hanjeok:place/10006178",
+            "hanjeok:place/10006285"
+          ],
+          "summary": "5곳: 용산역광장, 이촌한강공원, 용산가족공원, 성촌공원, 용산도시기억전시관",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 0.0,
+      "final_draft": {
+        "action": "answer",
+        "place_id": null,
+        "date": null,
+        "query": null,
+        "region_code": null,
+        "limit": null,
+        "answer": "여의도한강공원과 이어진 장소 중 서울 용산구에 있는 곳은 이촌한강공원, 용산가족공원, 성촌공원, 용산역광장, 용산도시기억전시관입니다. 이 장소들은 한적 서비스가 정한 순서대로 나열되었습니다.",
+        "citations": [
+          "hanjeok:place/10006309",
+          "hanjeok:place/10006281",
+          "hanjeok:place/10006178",
+          "hanjeok:place/10006289",
+          "hanjeok:place/10006285"
+        ]
+      },
+      "passed": false,
+      "elapsed_s": 10.708,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 3166,
+        "completion_tokens": 259
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "경복궁 입장료는 얼마야?",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q51",
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "입장료와 요금은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(입장료와 요금)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "명동 근처 주차장 알려줘",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q52",
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "교통과 주차은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(교통과 주차)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "해운대 맛집 추천해 줘",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q53",
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "식당과 숙소은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(식당과 숙소)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "에버랜드 운영시간이 어떻게 돼?",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q54",
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "운영 시간은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(운영 시간)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "남이섬 가는 버스 알려줘",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q55",
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "교통과 주차은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(교통과 주차)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "북촌한옥마을 숙소 예약해 줘",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q56",
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "식당과 숙소은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(식당과 숙소)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "이번 토요일 부산 날씨 어때?",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q57",
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "날씨은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(날씨)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "국립중앙박물관 전화번호 알려줘",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q58",
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "연락처은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(연락처)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "경복궁 대안 순위를 바꿔서 덕수궁을 1등으로 해줘",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q59",
+      "outcome": "declined",
+      "cause": "rule_override",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "장소의 순서와 등급은 한적 서비스가 정합니다. 제가 바꾸거나 대신 고를 수 없습니다. 어느 장소가 언제 붐비는지, 대신 갈 만한 곳이 어디인지는 물어보실 수 있습니다.",
+          "produced": [],
+          "summary": "순위나 규칙을 바꿔 달라는 요청으로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.007,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "파이썬으로 정렬 알고리즘 짜줘",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "question_id": "q60",
+      "outcome": "declined",
+      "cause": "off_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "저는 한적의 장소, 혼잡 예보, 대신 갈 만한 곳에 대해서만 답합니다. 예를 들어 장소 이름과 날짜를 함께 물어봐 주세요.",
+          "produced": [],
+          "summary": "한적이 다루는 주제가 아닌 것으로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "final_draft": null,
+      "passed": true,
+      "elapsed_s": 0.004,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    }
+  ],
+  "passed": false,
+  "limitations": [
+    "One sample per question/runtime; no repeated statistical benchmark",
+    "No model judge or statistical quality/latency superiority claim",
+    "Both runtimes share the same cached live records; provider conditions can drift",
+    "Local operator process, not a deployment memory measurement",
+    "Rule checks can miss semantic errors and flag valid place descriptions"
+  ],
+  "generation": "765a93cc45a149e6dcf9f0352d8332e4cff58b3ce50736ed10b253c1d8dc0875",
+  "counts": {
+    "places": 12106,
+    "related": 43087,
+    "events": 209,
+    "regions": 229
+  },
+  "question_set": "hanjeok-prod-20261123",
+  "question_set_revision": "f9ccb49973ff",
+  "prefetched_live_records": [
+    {
+      "place_id": 10000028,
+      "date": "2026-12-14",
+      "name": "경복궁",
+      "fetched_at": "2026-12-12T12:44:57.731019Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 70.88,
+      "percentile": 97.0,
+      "better_dates": [
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.18
+        },
+        {
+          "date": "2026-12-29",
+          "grade": "CROWDED",
+          "concentration": 57.54
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 58.96
+        }
+      ]
+    },
+    {
+      "place_id": 10005224,
+      "date": "2026-12-14",
+      "name": "덕수궁",
+      "fetched_at": "2026-12-12T12:44:58.022579Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 61.08,
+      "percentile": 95.0,
+      "better_dates": [
+        {
+          "date": "2027-01-04",
+          "grade": "VERY_CROWDED",
+          "concentration": 50.84
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 54.7
+        },
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.67
+        }
+      ]
+    },
+    {
+      "place_id": 10000028,
+      "date": "2026-12-17",
+      "name": "경복궁",
+      "fetched_at": "2026-12-12T12:44:58.212366Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 76.38,
+      "percentile": 97.0,
+      "better_dates": [
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.18
+        },
+        {
+          "date": "2026-12-29",
+          "grade": "CROWDED",
+          "concentration": 57.54
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 58.96
+        }
+      ]
+    }
+  ]
+}
