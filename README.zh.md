@@ -15,6 +15,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Deep Agents](https://img.shields.io/badge/Deep_Agents-0.7.46-161F34)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
@@ -34,6 +35,26 @@
 <sub>20 秒,录自运行在真实 Hanjeok 数据上的线上站点。<b><a href="docs/media/hanjeok-guide.mp4">带声音观看 →</a></b></sub>
 
 </div>
+
+<br/>
+
+## 🆕 v1.1.0 有什么变化
+
+**LangGraph 继续控制整体流程，Deep Agents 负责比较问题的有限调查。** 已解析的不同地点至少2个，或不同日期至少2个时使用新路径。其他问题继续使用现有查询循环。
+
+<p align="center"><img src="docs/images/guide/deep-agents-evolution.png" alt="可爱的3D叶子角色对比导入前后。LangGraph 内新增 Deep Agents 调查父代理与可选子代理，SQLite、NVIDIA、证据验证和 SSE 保持共用。" width="1000"></p>
+
+<p align="center"><img src="docs/images/guide/tech-logos.svg" alt="Deep Agents, LangGraph, FastAPI, NVIDIA, SQLite, Python, Next.js" width="1000"></p>
+
+| 部分 | 之前 | 现在 |
+| :-- | :-- | :-- |
+| 调查 | 一个查询循环 | 比较问题使用 Deep Agents 父代理、可选计划和最多一次子代理委派 |
+| 普通问题 | 现有循环 | 同一路径 |
+| 证据和回答 | 已验证查询、引用/日期/排名检查、一次修复、SSE | 保留外层 LangGraph 检查。子代理文字不能作为引用证据 |
+| 数据和模型 | SQLite + NVIDIA + Hanjeok API | 同样的服务 |
+| 限制 | 60秒、3次查询、一次修复 | 父子共享，不按代理增加预算 |
+
+[更新前 README](docs/archive/guide-before-deep-agents/README.zh.md) · [设计](docs/features/deep-agents/design.md) · [v1.1.0](https://github.com/hyunolike/hanjeok-agent/releases/tag/v1.1.0)
 
 <br/>
 
@@ -109,123 +130,84 @@
 
 <br/>
 
-## ⚙️ 一个问题是怎样被处理的
+## ⚙️ 一个问题的处理流程
 
 ```mermaid
 flowchart LR
-    Q["Question + place/date"] --> S["Scope rules"]
-    S --> A["LangGraph agent"]
-    S --> D["Decline / ask which place"]
-    A --> T["Validated fixed lookups"]
-    T --> DB[("Read-only SQLite")]
-    T --> H["Live Hanjeok API"]
-    T --> A
-    A --> G["Citation + order + source checks"]
-    G -->|"One repair"| A
-    G -->|"Pass"| R["Answer + citations + path via SSE"]
+    Q["Question"] --> S["LangGraph: scope + resolve places/dates"]
+    S --> D["Decline / clarify"]
+    S --> R{"2+ distinct resolved places<br/>OR 2+ distinct dates?"}
+    R -->|No| L["Existing lookup loop"]
+    R -->|Yes| P["Deep Agents research parent"]
+    P <-->|"At most one delegation"| C["Optional evidence-researcher"]
+    L --> E["Shared validated lookups + evidence ledger"]
+    P --> E
+    C --> E
+    E --> A["LangGraph: answer + citation/date/rank gate"]
+    A -->|"At most one repair"| A
+    A -->|Pass| SSE["Answer + citations + path via SSE"]
 ```
 
-无论走图中的哪条路,都遵守五条规则。
+模型从7种固定且验证输入的查询中选择。不能生成查询语句、修改服务排名或猜测未解析的地点 ID。只有本次问题实际获取的资料才能支持回答。引用验证通过后一次性发送答案，最多修复一次。
 
-1. **模型不写查询语句。** 它从七种查询中选一种,由代码校验输入并执行固定的读取。
-2. **模型不做排名。** 列表按 Hanjeok 的顺序带编号送达,并按原顺序传递。
-3. **无法靠猜 ID 触达某个地点。** 查询只接受本次问题已经找到的地点。
-4. **未经验证的文字不会出现在屏幕上。** 答案不逐字流出,而是通过引用检查后整体发送。
-5. **预算是固定的。** 查询 3 轮、回答 1 次、重写 1 次,共 60 秒。
+**调查、子代理和最终回答/修复的共享预算：** 60秒、包括失败/拒绝在内的3次查询尝试、8次工具调用、6次逻辑模型调用（为最终回答/修复保留2次）、包括嵌入在内的12次实际提供者请求，以及一次子代理委派。todo 限16 KiB，保留状态总计128 KiB。无法访问主机文件、shell、任意 URL，也不允许子代理再次委派。
 
-<br/>
+HTTP 默认 `GUIDE_RESEARCH_RUNTIME=deepagents`。改为 `langgraph` 后，后续请求使用原执行器。失败时不会自动换执行器重跑。直接 Agent / 评估调用若未明确配置，默认仍是原路径。
 
-对于已明确单个地点与日期的替代地点请求，必须查询并引用当日替代地点 API 的记录。不能把地点相似检索结果描述成服务的替代排名。
-
-## 🏗 系统架构
+## 🏗 系统与部署
 
 ```mermaid
 flowchart LR
-    subgraph Guide["Python guide service"]
-        API["FastAPI /guide/*"] --> Agent["LangGraph agent"]
-        Agent --> Lookups["Validated lookups"]
-        Lookups --> Data[("SQLite snapshot<br/>places / links / events / wiki / vectors")]
-        Agent <--> State[("Visit checkpoints<br/>SQLite in /tmp")]
-        Agent --> Gate["Citation / rank / dated-source gate"]
-        Gate --> API
+    UI["Cloudflare Pages<br/>Next.js + vinext"] <-->|HTTPS / SSE| API["Render Free<br/>FastAPI /guide/*"]
+    subgraph LG["Outer LangGraph"]
+      Router["Scope + research routing"] --> Legacy["Existing lookup loop"]
+      Router --> Deep["Deep Agents parent + optional child"]
+      Legacy --> Gate["Answer + verification"]
+      Deep --> Gate
     end
-    Agent <-->|"Structured JSON"| LLM["NVIDIA Nemotron 3 Ultra"]
-    Lookups <-->|"Query embedding, 1024 dimensions"| Embed["NVIDIA Nemotron 3.5 Embed 1B"]
-    Lookups <-->|"Forecasts / alternatives"| Live["Hanjeok read-only API"]
+    API <--> Router
+    Gate --> API
+    Legacy & Deep --> Lookups["Validated fixed lookups"]
+    Lookups --> DB[("Read-only SQLite<br/>places / links / wiki / vectors")]
+    Lookups <-->|Forecasts / alternatives| Live["Hanjeok API"]
+    Deep <-->|Native tool calls| NIM["NVIDIA Nemotron 3 Ultra"]
+    Legacy & Gate <-->|Structured JSON| NIM
+    Lookups <-->|1024-dimension embeddings| Embed["NVIDIA Nemotron 3.5 Embed 1B"]
 ```
 
-**地点和政策保存在只读 SQLite 中，按日期变化的事实来自 Hanjeok API。** 回答生成与查询嵌入使用 NVIDIA HTTP API。公开 API 容器不包含 Neo4j 服务器、本地模型或模型权重。
+数据后端、提供者和公开页面均未变更。镜像携带经过验证的只读 SQLite 快照，日期预测与替代地点来自 Hanjeok 只读 API。检查点存于 `/tmp` 的独立 SQLite，访问状态和限额存在内存中。公开进程使用一个 worker，同时处理一个问题。
 
-- **部署前准备：** 校验仅含公开列的 JSONL 与 manifest，将地点、固定版本 wiki 和验证过的向量打包为 SQLite。镜像构建时校验哈希并解压。更新数据需要生成新文件并重新部署。
-- **提问时查询：** 拥挤预报与当日替代地点来自只读 API。不调用会记录浏览量的地点详情接口，也不持有 Hanjeok 生产数据库凭据。
-- **检索与状态：** 使用 `sqlite-vec` 精确余弦检索和固定 SQL。LangGraph 处理步骤与反问，检查点保存在 `/tmp` 的独立 SQLite 中。访问状态和用量上限随进程重启清空。
-- **保留的接口：** Neo4j 适配器和 MCP CLI 仍在代码中。公开配置是 `GUIDE_STORE=sqlite` 的 HTTP API，不开放 MCP 服务器端口。
+**2026-12-12 上线：** [API](https://hanjeok-guide.onrender.com/guide/ready) 使用 Render Free（512 MiB），版本 `v1.1.0` / `e4e358d`。发布流程更新了 `production`；未观察到 Render 自动部署启动后，使用现有 CLI 部署了已验证 SHA。[页面](https://agent.hanjeok.com/zh/ask) 仍在 Cloudflare Pages Free。已检查公开 API/SSE 与 CORS，本次未重新运行浏览器 UI 测试。
 
-[实现](bench/src/guide/sqlite_store.py) · [数据准备](bench/deploy/prepare_sqlite.py) · [旧架构与 README](docs/archive/guide-before-sqlite/README.zh.md)
+[Deployment](docs/deploy.md) · [512 MiB / snapshot](deployment/guide-free/README.md) · [SQLite implementation](bench/src/guide/sqlite_store.py)
 
-<br/>
+## 📊 验证结果与剩余质量问题
 
-## ☁️ 部署结构
+截至2026-12-12。以下是独立检查，不合并评分。
 
-```mermaid
-flowchart LR
-    Browser["Visitor browser"] <-->|"HTML / JS / CSS"| Pages["Cloudflare Pages Free<br/>Next.js + vinext"]
-    Browser <-->|"HTTPS /guide/* + SSE"| Render["Render Free<br/>FastAPI, one worker, SQLite snapshot"]
-    Render <-->|"Answer / query embedding"| NVIDIA["NVIDIA hosted APIs"]
-    Render <-->|"Date-bound facts"| Hanjeok["api.hanjeok.com"]
-    Operator["Operator: verify export + wiki + vectors"] --> Artifact["Immutable SQLite gzip + manifest"]
-    Artifact --> Build["Docker build: verify hashes + unpack"]
-    Build --> Render
-```
-
-| 部分 | 当前配置 |
+| 检查 | 结果 |
 | :-- | :-- |
-| 界面 | [agent.hanjeok.com](https://agent.hanjeok.com/en/ask)，Cloudflare Pages Free |
-| API | [hanjeok-guide.onrender.com](https://hanjeok-guide.onrender.com/guide/ready)，Render Free |
-| 进程 | Python 3.13、FastAPI、一个 uvicorn worker、一个并发问题 |
-| 数据 | 镜像内的只读 SQLite，无需外部数据库凭据 |
-| 密钥 | 通过 Render 环境变量注入现有 `NVIDIA_API_KEY` |
-| 就绪检查 | `/guide/ready` 校验文件、schema、数量与向量标识后返回200；模型可用性需用真实问题另行确认 |
-| 浏览器连接 | 设置 `NEXT_PUBLIC_GUIDE_BASE_URL` 后重新构建，浏览器直接向 API 发起 SSE 请求 |
+| 离线 / CI | 后端592项通过，排除43项集成/真实提供者检查；4项 CI 工作通过。 |
+| 512 MiB 验收 | native amd64、零 swap、50次普通问题和合成 SDK 父子运行，内核峰值203.19 MiB，无 OOM。使用模拟提供者与独立数据 fixture，并非 Render 内存或并发测量。 |
+| 最初真实提供者60题 | 回答37、拒绝12、失败11。预期来源/无警告严格成功 **37/60**，含10个预期范围外拒绝。仅10个日期比较题选择 SDK 调查。 |
+| 引用检查修复后的独立日期重跑 | **10/10** 引用两个预期日期来源且无警告；最慢54.971秒。不替代最初60题结果。 |
+| 部署后公开 API | **3/3**：两个地点20.912秒、两个日期14.503秒、普通预测8.508秒。检查来源 ID、引用、一个 terminal done 和 Ultra 模型。仅为单次观察，不是延迟基准。 |
+| 相同快照 | 2026-11-23 export：地点12,106 / 关系43,087 / 活动209 / 地区229；wiki `7fc19c0`，18文档 / 83块。 |
 
-2026-11-24 已验证公开部署及真实浏览器回答。Render 手动部署工作分支的指定提交。Pages 的 `--branch main` 是生产环境标签，不代表合并 Git main。
+**整体质量标准尚未通过。** 最初运行仍有政策/相关地点的预期来源缺失和提供者错误。多数 `multi_place` 题只提到一个基准地点加地区，走的是原路径。独立日期重跑与公开3题不能证明整体质量提高。
 
-[当前部署说明](docs/deploy.md) · [512MiB 配置与数据更新](deployment/guide-free/README.md) · [验证记录](bench/reports/runtime/sqlite-deployment.json) · [旧部署说明](docs/archive/guide-before-sqlite/deploy.md)
-
-<br/>
-
-## 📊 目前测量过的内容
-
-以下为2026-11-24确认的当前部署结果。
-
-| 项目 | 观测结果 |
-| :-- | :-- |
-| 数据 | 2026-11-23 export：12,106个地点、43,087条关联、209个活动、229个地区 |
-| Wiki | 固定 revision `7fc19c0`，18篇文档 / 83个分块 |
-| 默认测试 | 后端525项通过，排除43项集成/真实模型检查；前端296项通过 |
-| 512MiB 检查 | 最终镜像在本地 amd64 模拟中以20ms采样，峰值297.7MiB，无 swap/OOM；不是 Render 原生测量 |
-| 公开浏览器 | 已看到景福宫预报的真实回答、原始记录引用和 Ultra 模型标识；单次观察为7.6秒 |
-| 真实请求 | 公开预报/政策通过来源与引用检查；替代地点在正确 API 查询后出现模型调用失败，整体 smoke 保留 `passed=false` |
-
-**SQLite 配置尚未运行完整60题质量评估。** 不将旧 Neo4j/E5 或其他模型分数当作当前结果。旧评估表和限制保存在[旧 README](docs/archive/guide-before-sqlite/README.zh.md)。
-
-[内存与真实请求](bench/reports/runtime/sqlite-512mb-source-guard-amd64.json) · [公开 SSE](bench/reports/runtime/sqlite-public-sse-postguard.json) · [实际界面](bench/reports/runtime/sqlite-public-forecast.jpg)
-
-<br/>
+[Release / verification](docs/features/deep-agents/reviews/2026-12-12-release.md) · [60 questions](docs/features/deep-agents/reviews/2026-12-12-provider-60-before-colon.json) · [Date rerun](docs/features/deep-agents/reviews/2026-12-12-provider-dates-final.json) · [Public API](docs/features/deep-agents/reviews/2026-12-12-production.json) · [Memory](docs/features/deep-agents/reviews/2026-12-12-ci-memory.json)
 
 ## 🛠 技术栈
 
-| 领域 | 技术 |
+| 领域 | 当前配置 |
 | :-- | :-- |
-| 智能体 | Python 3.13、FastAPI、LangGraph、LangChain |
-| 当前数据与检索 | 只读 SQLite、`sqlite-vec` 精确余弦检索、固定 SQL |
-| 回答模型 | NVIDIA `nvidia/nemotron-3-ultra-550b-a55b`，结构化 JSON |
-| 查询嵌入 | NVIDIA `nvidia/nemotron-3.5-embed-1b`，1024维，HTTP |
-| 访问状态 | `/tmp` 中的 LangGraph SQLite 检查点，内存中的访问与用量限制 |
-| 界面 | Next.js 16、React 19、Tailwind 4、vinext |
-| 部署 | Cloudflare Pages Free + Render Free，`bench/Dockerfile.api` |
-| 独立工具与实验 | Neo4j 适配器、MCP CLI、运维评估和 RAGAS，不在公开 API 进程内运行 |
-| 追踪 | 配置密钥后才启用 Langfuse |
+| 代理 | Python 3.13、FastAPI、外层 LangGraph + LangChain、**Deep Agents 0.7.46** |
+| 数据/搜索 | 只读 SQLite、sqlite-vec 精确余弦搜索、固定 SQL、Hanjeok API |
+| 模型 | NVIDIA `nvidia/nemotron-3-ultra-550b-a55b`：调查使用 native tools，最终回答/原路径使用结构化 JSON |
+| 嵌入 | NVIDIA `nvidia/nemotron-3.5-embed-1b`、1024维、HTTP |
+| 页面/部署 | Next.js 16、React 19、Tailwind 4、vinext；Cloudflare Pages Free + Render Free |
+| 其他工具 | 保留 Neo4j 适配器和 MCP CLI；运维评估/RAGAS 在公开 API 外；可选 Langfuse |
 
 <br/>
 
@@ -247,6 +229,7 @@ flowchart LR
 - [`scope.py`](bench/src/guide/scope.py):调用模型之前对问题所做的判断
 - [`lookups.py`](bench/src/guide/lookups.py):七种查询及各自拒绝的情况
 - [`agent.py`](bench/src/guide/agent.py):LangGraph 循环、暂停、预算
+- [`deep_research.py`](bench/src/guide/deep_research.py), [`research_budget.py`](bench/src/guide/research_budget.py), [`research_claims.py`](bench/src/guide/research_claims.py) — 调查父子、共享预算、证据声明检查
 - [`citations.py`](bench/src/guide/citations.py):引用关卡
 - [`export.py`](bench/src/guide/export.py):拒绝与清单不符的导出文件
 - [`forbidden.py`](bench/src/guide/forbidden.py):按规则统计的八种禁止行为
@@ -289,23 +272,20 @@ uv run guide mcp                 # 以 MCP 方式提供同一个智能体(stdio)
 
 <br/>
 
-## ⚠️ 已知限制
+## ⚠️ 已知限制与图片来源
 
-- **免费实例可能在空闲时休眠。** SQLite 迁移后的冷启动时间尚未重新测量。
-- **真实模型调用仍有失败。** 替代地点查询成功后也可能生成失败，并非所有真实请求检查都通过。
-- **模型密钥与其他项目共用。** 遇到限流时,提问会变慢或失败。
-- **两个字的地名采用保守匹配。** 即便如此,"在地图上离得近的地方"里的"지도(地图)"仍会被读成同名的岛屿。
-- **访问记录和用量上限保存在内存中。** 因此服务只运行一个实例。
-- **导览角色的图片**由 Codex 图像生成制作。未进行商标和 AI 生成图像的版权审查,作者于 2026-10-14 决定公开。记录见 [`provenance.json`](design/guide-character/v1/provenance.json)。首页的介绍插图和架构图中移动的两张叶子图片也以同样方式制作,同样未经审查,记录见 [`design/home-intro/v1/`](design/home-intro/v1/) 和 [`design/agent-flow/v1/`](design/agent-flow/v1/)。
-- **架构图中的技术标志**是各公司的商标。为了说明各部分在哪里运行,原样使用了 [simple-icons](https://simple-icons.org)(CC0)的官方标志。
+- 免费实例会休眠；本次未重新测量冷启动。提供者错误和共享密钥限额仍可能导致失败。
+- 两字地名采用保守匹配。证据或文字不明确时可能暂不回答。
+- 访问状态和限额随进程重启重置，不是长期个人记忆。目前使用单实例。
+- 比较图由现有叶子角色与标志参考通过 AI 生成；独立 SVG 图例保留原标志。[提示词和来源](design/readme-deep-agents/v1/provenance.json)。LangChain：[官方品牌素材](https://www.langchain.com/brand-assets)；其他：[Simple Icons](https://simpleicons.org) (CC0)。
+- 旧图片记录：[角色](design/guide-character/v1/provenance.json)、[首页](design/home-intro/v1/)、[流程](design/agent-flow/v1/)。
 
-<br/>
+## 📚 README 历史
 
-## 📚 早先的组成部分:行程解说服务
-
-在导览智能体之前,本仓库只解说一件事:Hanjeok 后端已经生成的旅行行程,就在显示该行程的界面上解说。Kotlin/Spring AI 代码和当时的部署记录仍然保留；本次免费迁移仅覆盖 Python 导览 API。其完整说明,包括统计八种禁止行为的测试框架以及最终选定 `gpt-4o` 的模型对比,均原样保留。
-
-**[行程解说服务 README →](docs/explainer/README.md)** · [한국어](docs/explainer/README.ko.md)
+- [Deep Agents 之前：SQLite / NVIDIA](docs/archive/guide-before-deep-agents/README.zh.md) — `de4621d` 存档与[当时原文](https://github.com/hyunolike/hanjeok-agent/blob/de4621df17029a7aa1d171f712ca3b968108673f/README.zh.md)。
+- [更早的 Cloud Run / Neo4j 架构](docs/archive/guide-before-sqlite/README.zh.md)。
+- [最初 Kotlin / Spring AI 行程解说](docs/explainer/README.md)。
+- [所有 README 提交](https://github.com/hyunolike/hanjeok-agent/commits/main/README.zh.md)。
 
 <br/>
 

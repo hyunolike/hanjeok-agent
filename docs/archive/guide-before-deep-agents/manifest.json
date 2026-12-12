@@ -1,0 +1,37 @@
+{
+  "source_commit": "de4621df17029a7aa1d171f712ca3b968108673f",
+  "captured_for": "2026-12-12 Deep Agents README refresh",
+  "transformation": "Added historical notice and rebased repository-relative links; original text retained.",
+  "files": [
+    {
+      "source": "README.md",
+      "source_sha256": "b1e98c3c7d563e83b8f8a4efff788492e7ba9e9cad5e14dbda4fc94296f69d96",
+      "archive": "README.md",
+      "archive_sha256": "6fdf24466c9a86a4e5d050959989b26bfa062bd9e82befa7d42f1890b6db0eb0"
+    },
+    {
+      "source": "README.ko.md",
+      "source_sha256": "a9ff4aa99c3b139eaea769fe93f55b67b5fa6da69c5e6e9fd81e63a7e50a012c",
+      "archive": "README.ko.md",
+      "archive_sha256": "e1fa6c3783ed71d517dad5c21114bb88ed61e990aa8504757b906f7627bdcbcf"
+    },
+    {
+      "source": "README.ja.md",
+      "source_sha256": "8332f232b4fdc57225aadb6eb7522902cd9705e48c0ac30a8c71b70e164af847",
+      "archive": "README.ja.md",
+      "archive_sha256": "8146ffc82b7fefd59d81e2f4c1199082983187dd95fbee677cf2edd240e01ce8"
+    },
+    {
+      "source": "README.zh.md",
+      "source_sha256": "bc078c7f2fd2893f9dfe592517ce0e3948d4b746d19e2cbced5799c059bbc686",
+      "archive": "README.zh.md",
+      "archive_sha256": "4b96002991647556d619c5e0f6fb5e6f20f52f5cfed041b4f282a40d73381530"
+    },
+    {
+      "source": "docs/deploy.md",
+      "source_sha256": "7638e714c7171f1caadf3aa85ba06294571eb0770159353f770a957f6adfd8bc",
+      "archive": "deploy.md",
+      "archive_sha256": "aac744c0a766d07c44a1b405651d1c436a1b5f00ec0180fbcafbc94f87517765"
+    }
+  ]
+}

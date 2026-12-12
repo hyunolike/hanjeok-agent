@@ -15,6 +15,7 @@ and answers citing only what it fetched for your question.
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Deep Agents](https://img.shields.io/badge/Deep_Agents-0.7.46-161F34)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
@@ -32,6 +33,26 @@ and answers citing only what it fetched for your question.
 <sub>A 20-second recording from the previous deployment. Current architecture and verification are documented below.</sub>
 
 </div>
+
+<br/>
+
+## 🆕 What changed in v1.1.0
+
+**LangGraph stays in charge. Deep Agents adds bounded research for comparisons.** A question with at least two distinct resolved places or two distinct dates takes the new path; simpler questions keep the existing lookup loop.
+
+<p align="center"><img src="docs/images/guide/deep-agents-evolution.png" alt="Cute 3D leaf scouts compare the former LangGraph lookup loop with a Deep Agents research parent and optional child inside LangGraph. Both share SQLite, NVIDIA, evidence verification and SSE." width="1000"></p>
+
+<p align="center"><img src="docs/images/guide/tech-logos.svg" alt="Deep Agents, LangGraph, FastAPI, NVIDIA, SQLite, Python, Next.js" width="1000"></p>
+
+| Part | Before | Now |
+| :-- | :-- | :-- |
+| Research | One lookup loop | Deep Agents parent, optional planning and at most one child for comparison questions |
+| Ordinary questions | Existing lookup loop | Same path |
+| Evidence and answers | Validated lookups, citation/date/rank checks, one repair, SSE | Same outer LangGraph checks; child prose is never citation evidence |
+| Data and model | SQLite + NVIDIA + live Hanjeok API | Same services |
+| Limits | 60 seconds, 3 lookups, one repair | Shared across parent/child; no extra allowance per agent |
+
+[README before this change](docs/archive/guide-before-deep-agents/README.md) · [Design](docs/features/deep-agents/design.md) · [v1.1.0 release](https://github.com/hyunolike/hanjeok-agent/releases/tag/v1.1.0)
 
 <br/>
 
@@ -111,120 +132,80 @@ Also: [browse a place's neighbours](https://agent.hanjeok.com/en/graph?place=100
 
 ```mermaid
 flowchart LR
-    Q["Question + place/date"] --> S["Scope rules"]
-    S --> A["LangGraph agent"]
-    S --> D["Decline / ask which place"]
-    A --> T["Validated fixed lookups"]
-    T --> DB[("Read-only SQLite")]
-    T --> H["Live Hanjeok API"]
-    T --> A
-    A --> G["Citation + order + source checks"]
-    G -->|"One repair"| A
-    G -->|"Pass"| R["Answer + citations + path via SSE"]
+    Q["Question"] --> S["LangGraph: scope + resolve places/dates"]
+    S --> D["Decline / clarify"]
+    S --> R{"2+ distinct resolved places<br/>OR 2+ distinct dates?"}
+    R -->|No| L["Existing lookup loop"]
+    R -->|Yes| P["Deep Agents research parent"]
+    P <-->|"At most one delegation"| C["Optional evidence-researcher"]
+    L --> E["Shared validated lookups + evidence ledger"]
+    P --> E
+    C --> E
+    E --> A["LangGraph: answer + citation/date/rank gate"]
+    A -->|"At most one repair"| A
+    A -->|Pass| SSE["Answer + citations + path via SSE"]
 ```
 
-Five rules hold across every path through that picture.
+The model chooses from seven fixed, validated lookups. It cannot write queries, reorder service rankings, or guess unresolved place IDs. Only evidence fetched for this question may support an answer. The answer is emitted whole after verification; one repair is allowed.
 
-1. **The model does not write queries.** It picks one of seven lookups; code validates the inputs and runs a fixed read.
-2. **The model does not rank.** Lists arrive numbered in Hanjeok's order and are passed on in that order.
-3. **A place cannot be reached by guessing its id.** A lookup accepts only places this question has already found.
-4. **Unverified text never reaches the screen.** The answer is sent whole, after the citation check, not streamed token by token.
-5. **The budget is fixed.** Three lookup rounds, one answer, one repair, sixty seconds.
+**One budget shared by research, its child and final answer/repair:** 60 seconds, 3 lookup attempts (including failed/refused ones), 8 tool calls, 6 logical model calls (2 reserved for final answer/repair), 12 physical provider attempts including embeddings, and one child delegation. Research state is bounded to 16 KiB of todos and 128 KiB aggregate retained state. Host files, shell, arbitrary URLs and child redelegation are unavailable.
 
-<br/>
+HTTP requests default to `GUIDE_RESEARCH_RUNTIME=deepagents`. Set it to `langgraph` to route later requests through the existing executor. Failure does not automatically rerun a question through the other runtime. Direct Agent/evaluation callers keep the legacy default unless explicitly configured.
 
-An unambiguous single-place, single-date replacement request uses the dated alternatives API and must cite that fetched record. Semantic place search cannot stand in for the service’s alternative ranking.
-
-## 🏗 System architecture
+## 🏗 System and deployment
 
 ```mermaid
 flowchart LR
-    subgraph Guide["Python guide service"]
-        API["FastAPI /guide/*"] --> Agent["LangGraph agent"]
-        Agent --> Lookups["Validated lookups"]
-        Lookups --> Data[("SQLite snapshot<br/>places / links / events / wiki / vectors")]
-        Agent <--> State[("Visit checkpoints<br/>SQLite in /tmp")]
-        Agent --> Gate["Citation / rank / dated-source gate"]
-        Gate --> API
+    UI["Cloudflare Pages<br/>Next.js + vinext"] <-->|HTTPS / SSE| API["Render Free<br/>FastAPI /guide/*"]
+    subgraph LG["Outer LangGraph"]
+      Router["Scope + research routing"] --> Legacy["Existing lookup loop"]
+      Router --> Deep["Deep Agents parent + optional child"]
+      Legacy --> Gate["Answer + verification"]
+      Deep --> Gate
     end
-    Agent <-->|"Structured JSON"| LLM["NVIDIA Nemotron 3 Ultra"]
-    Lookups <-->|"Query embedding, 1024 dimensions"| Embed["NVIDIA Nemotron 3.5 Embed 1B"]
-    Lookups <-->|"Forecasts / alternatives"| Live["Hanjeok read-only API"]
+    API <--> Router
+    Gate --> API
+    Legacy & Deep --> Lookups["Validated fixed lookups"]
+    Lookups --> DB[("Read-only SQLite<br/>places / links / wiki / vectors")]
+    Lookups <-->|Forecasts / alternatives| Live["Hanjeok API"]
+    Deep <-->|Native tool calls| NIM["NVIDIA Nemotron 3 Ultra"]
+    Legacy & Gate <-->|Structured JSON| NIM
+    Lookups <-->|1024-dimension embeddings| Embed["NVIDIA Nemotron 3.5 Embed 1B"]
 ```
 
-**Places and policy live in a read-only SQLite snapshot; date-bound facts come from Hanjeok's API.**
-Answer generation and query embeddings use NVIDIA HTTP APIs. The public API container carries no Neo4j server, local embedding model or model weights.
+The data backend, provider and public screens are unchanged. The image contains a verified, read-only SQLite snapshot; forecasts and dated alternatives come from Hanjeok’s read-only API. A separate SQLite file in `/tmp` stores LangGraph checkpoints; visits and limits are held in memory. The public process has one worker and accepts one concurrent question.
 
-- **Prepared before deployment:** validate the public-column JSONL export and manifest, then package the places, pinned wiki and verified vectors into SQLite. The image build verifies and unpacks the snapshot. Updates require a new artifact and deployment.
-- **Fetched for each question:** read-only Hanjeok endpoints supply forecasts and dated alternatives. The place-detail endpoint is not called because it records views. The agent receives no credentials to Hanjeok's production DB.
-- **Search and state:** `sqlite-vec` performs exact cosine search through fixed SQL. LangGraph carries steps and clarification pauses; a separate SQLite file in `/tmp` holds checkpoints. Visits and usage limits reset with the process.
-- **Other adapters remain available:** Neo4j and the MCP CLI are retained. The deployed profile is the HTTP API with `GUIDE_STORE=sqlite`; it does not expose an MCP server port.
+**Deployed on 2026-12-12:** API [hanjeok-guide.onrender.com](https://hanjeok-guide.onrender.com/guide/ready), Render Free (512 MiB), release `v1.1.0` / `e4e358d`. The release workflow updated `production`; after no automatic Render deployment was observed, the verified SHA was deployed with the existing CLI. Screens remain on [Cloudflare Pages Free](https://agent.hanjeok.com/en/ask). Public API/SSE and CORS were checked; this release did not repeat browser UI testing.
 
-[Implementation](bench/src/guide/sqlite_store.py) · [Artifact preparation](bench/deploy/prepare_sqlite.py) · [Previous Cloud Run/Neo4j architecture and README](docs/archive/guide-before-sqlite/README.md)
+[Deployment](docs/deploy.md) · [512 MiB / snapshot](deployment/guide-free/README.md) · [SQLite implementation](bench/src/guide/sqlite_store.py)
 
-<br/>
+## 📊 Verification and remaining quality gaps
 
-## ☁️ Deployment architecture
+These are separate checks, not one combined quality score (2026-12-12).
 
-```mermaid
-flowchart LR
-    Browser["Visitor browser"] <-->|"HTML / JS / CSS"| Pages["Cloudflare Pages Free<br/>Next.js + vinext"]
-    Browser <-->|"HTTPS /guide/* + SSE"| Render["Render Free<br/>FastAPI, one worker, SQLite snapshot"]
-    Render <-->|"Answer / query embedding"| NVIDIA["NVIDIA hosted APIs"]
-    Render <-->|"Date-bound facts"| Hanjeok["api.hanjeok.com"]
-    Operator["Operator: verify export + wiki + vectors"] --> Artifact["Immutable SQLite gzip + manifest"]
-    Artifact --> Build["Docker build: verify hashes + unpack"]
-    Build --> Render
-```
-
-| Part | Deployed configuration |
+| Check | Observed result |
 | :-- | :-- |
-| Screens | [agent.hanjeok.com](https://agent.hanjeok.com/en/ask), Cloudflare Pages Free |
-| Guide API | [hanjeok-guide.onrender.com](https://hanjeok-guide.onrender.com/guide/ready), Render Free |
-| Process | Python 3.13, FastAPI, one uvicorn worker, one concurrent question |
-| Data | Read-only SQLite bundled in the image; no external DB credentials |
-| Model secret | Existing `NVIDIA_API_KEY` supplied through Render environment variables |
-| Readiness | `/guide/ready` returns 200 after file/schema/count/vector-identity validation; provider availability needs a real question |
-| Browser connection | Rebuild with `NEXT_PUBLIC_GUIDE_BASE_URL`; the browser sends SSE requests directly to the API |
+| Offline / CI | 592 backend tests passed, 43 integration/real-provider checks deselected; four CI jobs passed. |
+| 512 MiB acceptance | Native amd64, zero swap, 50 repeated ordinary questions plus synthetic SDK parent/child: kernel peak 203.19 MiB, no OOM. Fake provider and separate data fixture; not Render memory or concurrency measurement. |
+| Original real-provider set, 60 questions | 37 answered, 12 declined, 11 failed; strict expected-source / warning-free success **37/60**. Includes 10 expected unsupported declines. Only 10 date comparisons selected SDK research. |
+| Separate date rerun after citation fix | **10/10** answered with both expected dated sources and no warnings; slowest 54.971 s. Does not replace the original 60-question result. |
+| Public API after deployment | **3/3**: two places (20.912 s), two dates (14.503 s), ordinary forecast (8.508 s). Source IDs, citations, one terminal done and Ultra model checked. Individual observations, not latency benchmarks. |
+| Unchanged snapshot | 2026-11-23 export: 12,106 places / 43,087 links / 209 events / 229 regions; wiki `7fc19c0`, 18 documents / 83 chunks. |
 
-Deployment and a real browser answer were verified on 2026-11-24. Render deploys a specified feature-branch commit manually. Pages `--branch main` selects the production environment; it does not merge Git main.
+**The full quality gate has not passed.** Policy and related-place source coverage and provider failures remain in the original run. Most questions labelled `multi_place` there mention only one base place plus a region and took the legacy route. The separate date rerun and three public checks do not establish general quality improvement.
 
-[Current deployment guide](docs/deploy.md) · [512MiB profile and data updates](deployment/guide-free/README.md) · [Deployment evidence](bench/reports/runtime/sqlite-deployment.json) · [Previous deployment guide](docs/archive/guide-before-sqlite/deploy.md)
-
-<br/>
-
-## 📊 What has been measured
-
-Observed for the deployed profile on 2026-11-24.
-
-| Item | Evidence |
-| :-- | :-- |
-| Data | 2026-11-23 export: 12,106 places, 43,087 related links, 209 events, 229 regions |
-| Wiki | Pinned revision `7fc19c0`, 18 documents / 83 chunks |
-| Default tests | 525 backend passed, 43 integration/real-model checks deselected; 296 frontend passed |
-| 512MiB check | Final image: 297.7MiB sampled peak at 20ms, no swap or OOM, local amd64 emulation. This is not a native Render memory measurement |
-| Public browser | Gyeongbokgung forecast answer, original record citation and Ultra model visible; 7.6 seconds in one observed question |
-| Live probes | Public forecast/policy source checks passed. Alternatives reached the correct API but model generation failed, so the complete smoke remains `passed=false` |
-
-**The full 60-question quality evaluation has not been run for SQLite.** Previous Neo4j/E5 and other-model scores are not reused as this profile's results. The old score table and its limitations remain in the [previous README](docs/archive/guide-before-sqlite/README.md).
-
-[Final memory/live probe](bench/reports/runtime/sqlite-512mb-source-guard-amd64.json) · [Public SSE evidence](bench/reports/runtime/sqlite-public-sse-postguard.json) · [Browser capture](bench/reports/runtime/sqlite-public-forecast.jpg)
-
-<br/>
+[Release / verification](docs/features/deep-agents/reviews/2026-12-12-release.md) · [60 questions](docs/features/deep-agents/reviews/2026-12-12-provider-60-before-colon.json) · [Date rerun](docs/features/deep-agents/reviews/2026-12-12-provider-dates-final.json) · [Public API](docs/features/deep-agents/reviews/2026-12-12-production.json) · [Memory](docs/features/deep-agents/reviews/2026-12-12-ci-memory.json)
 
 ## 🛠 Tech stack
 
-| Area | What is used |
+| Area | Current configuration |
 | :-- | :-- |
-| Agent | Python 3.13, FastAPI, LangGraph, LangChain |
-| Deployed data/search | Read-only SQLite, `sqlite-vec` exact cosine search, fixed SQL |
-| Answer model | NVIDIA `nvidia/nemotron-3-ultra-550b-a55b`, structured JSON |
-| Query embedding | NVIDIA `nvidia/nemotron-3.5-embed-1b`, 1024 dimensions, HTTP |
-| Visit state | LangGraph SQLite checkpoints in `/tmp`, in-memory visits and limits |
-| Screens | Next.js 16, React 19, Tailwind 4, vinext |
-| Deployment | Cloudflare Pages Free + Render Free, `bench/Dockerfile.api` |
-| Separate tools/experiments | Neo4j adapter, MCP CLI, operator-only evaluation and RAGAS; not run in the public API process |
-| Tracing | Langfuse, enabled only when keys are configured |
+| Agent | Python 3.13, FastAPI, outer LangGraph + LangChain, **Deep Agents 0.7.46** |
+| Data/search | Read-only SQLite, sqlite-vec exact cosine search, fixed SQL; live Hanjeok API |
+| Model | NVIDIA `nvidia/nemotron-3-ultra-550b-a55b`: native tools for research, structured JSON for final answers and legacy path |
+| Embedding | NVIDIA `nvidia/nemotron-3.5-embed-1b`, 1024 dimensions, HTTP |
+| Screens / hosting | Next.js 16, React 19, Tailwind 4, vinext; Cloudflare Pages Free + Render Free |
+| Other tools | Neo4j adapter and MCP CLI retained; operator evaluation/RAGAS outside public API; optional Langfuse |
 
 <br/>
 
@@ -246,6 +227,7 @@ Observed for the deployed profile on 2026-11-24.
 - [`scope.py`](bench/src/guide/scope.py) — what is decided about a question before any model is asked
 - [`lookups.py`](bench/src/guide/lookups.py) — the seven lookups and what each refuses
 - [`agent.py`](bench/src/guide/agent.py) — the LangGraph loop, the pause, the budgets
+- [`deep_research.py`](bench/src/guide/deep_research.py), [`research_budget.py`](bench/src/guide/research_budget.py), [`research_claims.py`](bench/src/guide/research_claims.py) — bounded research parent/child; shared budgets; evidence claim checks
 - [`citations.py`](bench/src/guide/citations.py) — the gate
 - [`export.py`](bench/src/guide/export.py) — refusing an export that is not what its manifest says
 - [`forbidden.py`](bench/src/guide/forbidden.py) — eight behaviours counted by rule
@@ -288,23 +270,20 @@ Then point the screens at it: `NEXT_PUBLIC_GUIDE_BASE_URL=http://localhost:8090 
 
 <br/>
 
-## ⚠️ Known limits
+## ⚠️ Known limits and illustration credits
 
-- **Free instances can sleep while idle.** Cold-start time has not been remeasured for the SQLite profile.
-- **Live model failures remain.** Alternative retrieval can succeed while answer generation fails; not every live probe passed.
-- **The model key is shared with other projects.** A rate limit slows a question or fails it.
-- **Two-character place names are matched conservatively.** "지도" (also an island) in "show me on the map" still reads as the island.
-- **Visits and usage limits live in memory.** The service runs as one instance for that reason.
-- **The guide character's images** were generated with Codex image generation. Trademark and AI-copyright review was not performed; the author released them on 2026-10-14. See [`provenance.json`](design/guide-character/v1/provenance.json). The home illustration and the two leaf pictures that move through the architecture diagram were made the same way and have not been reviewed either; records are in [`design/home-intro/v1/`](design/home-intro/v1/) and [`design/agent-flow/v1/`](design/agent-flow/v1/).
-- **The technology logos in the diagram** are trademarks of their owners. They are the official marks from [simple-icons](https://simple-icons.org) (CC0), used unaltered to show what runs where.
+- Free instances may sleep; cold-start latency was not remeasured. Provider errors and shared-key rate limits can still fail a request.
+- Two-character place names are matched conservatively. Ambiguous evidence or prose can cause an answer to be withheld.
+- Visits and limits reset with the process; this is not durable personal memory. The service currently uses one instance.
+- The new comparison is AI-generated from the existing leaf scout and logo references. The separate SVG legend preserves the source marks. [Prompt, sources and provenance](design/readme-deep-agents/v1/provenance.json). LangChain marks: [brand assets](https://www.langchain.com/brand-assets); other icons: [Simple Icons](https://simpleicons.org) (CC0).
+- Earlier character/illustration records: [character](design/guide-character/v1/provenance.json), [home](design/home-intro/v1/), [flow](design/agent-flow/v1/).
 
-<br/>
+## 📚 README history
 
-## 📚 The earlier component: course explainer
-
-Before the guide agent, this repository explained one thing: a travel course the Hanjeok backend had already built, on the screen where it is shown. The Kotlin/Spring AI code and its deployment history remain; the current free migration covers the Python guide API and its write-up, with the harness that counts eight forbidden behaviours and the model comparison that picked `gpt-4o`, is kept in full:
-
-**[Course explainer README →](docs/explainer/README.md)** · [한국어](docs/explainer/README.ko.md)
+- [Before Deep Agents: SQLite / NVIDIA lookup loop](docs/archive/guide-before-deep-agents/README.md) — preserved from `de4621d`, with an [immutable Git version](https://github.com/hyunolike/hanjeok-agent/blob/de4621df17029a7aa1d171f712ca3b968108673f/README.md).
+- [Earlier Cloud Run / Neo4j architecture](docs/archive/guide-before-sqlite/README.md).
+- [Original Kotlin / Spring AI course explainer](docs/explainer/README.md).
+- [All README commits](https://github.com/hyunolike/hanjeok-agent/commits/main/README.md).
 
 <br/>
 

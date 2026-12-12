@@ -15,6 +15,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Deep Agents](https://img.shields.io/badge/Deep_Agents-0.7.46-161F34)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
@@ -32,6 +33,26 @@
 <sub>이전 배포에서 촬영한 20초 데모입니다. 현재 구조와 검증 결과는 아래 문서를 참고하세요.</sub>
 
 </div>
+
+<br/>
+
+## 🆕 v1.1.0에서 달라진 점
+
+**LangGraph가 전체 흐름을 맡고, 비교 질문의 조사에 Deep Agents를 사용합니다.** 식별된 서로 다른 장소가 2개 이상이거나 날짜가 2개 이상이면 새 조사 경로로 들어갑니다. 그 외 질문은 기존 조회 루프를 사용합니다.
+
+<p align="center"><img src="docs/images/guide/deep-agents-evolution.png" alt="귀여운 3D 잎새 캐릭터로 비교한 도입 전후. 기존 LangGraph 조회 루프에 Deep Agents 조사 부모와 선택적 자식이 추가됐고, SQLite와 NVIDIA, 근거 검증과 SSE는 공통으로 유지된다." width="1000"></p>
+
+<p align="center"><img src="docs/images/guide/tech-logos.svg" alt="Deep Agents, LangGraph, FastAPI, NVIDIA, SQLite, Python, Next.js" width="1000"></p>
+
+| 구분 | 이전 | 현재 |
+| :-- | :-- | :-- |
+| 조사 | 하나의 조회 루프 | 비교 질문에 Deep Agents 부모, 선택적 계획과 자식 최대 1회 위임 |
+| 일반 질문 | 기존 조회 루프 | 같은 경로 유지 |
+| 근거와 답변 | 검증된 조회, 인용/날짜/순위 검사, 수정 1회, SSE | 외부 LangGraph 검증 유지. 자식의 요약문은 인용 근거로 사용하지 않음 |
+| 데이터와 모델 | SQLite + NVIDIA + 한적 실시간 API | 같은 서비스 유지 |
+| 제한 | 60초, 조회 3회, 수정 1회 | 부모와 자식이 공유. 에이전트가 늘어도 예산은 늘지 않음 |
+
+[변경 전 README](docs/archive/guide-before-deep-agents/README.ko.md) · [도입 설계](docs/features/deep-agents/design.md) · [v1.1.0 릴리즈](https://github.com/hyunolike/hanjeok-agent/releases/tag/v1.1.0)
 
 <br/>
 
@@ -111,124 +132,80 @@
 
 ```mermaid
 flowchart LR
-    Q["Question + place/date"] --> S["Scope rules"]
-    S --> A["LangGraph agent"]
-    S --> D["Decline / ask which place"]
-    A --> T["Validated fixed lookups"]
-    T --> DB[("Read-only SQLite")]
-    T --> H["Live Hanjeok API"]
-    T --> A
-    A --> G["Citation + order + source checks"]
-    G -->|"One repair"| A
-    G -->|"Pass"| R["Answer + citations + path via SSE"]
+    Q["Question"] --> S["LangGraph: scope + resolve places/dates"]
+    S --> D["Decline / clarify"]
+    S --> R{"2+ distinct resolved places<br/>OR 2+ distinct dates?"}
+    R -->|No| L["Existing lookup loop"]
+    R -->|Yes| P["Deep Agents research parent"]
+    P <-->|"At most one delegation"| C["Optional evidence-researcher"]
+    L --> E["Shared validated lookups + evidence ledger"]
+    P --> E
+    C --> E
+    E --> A["LangGraph: answer + citation/date/rank gate"]
+    A -->|"At most one repair"| A
+    A -->|Pass| SSE["Answer + citations + path via SSE"]
 ```
 
-그림의 어느 길로 가든 다섯 가지 규칙이 지켜집니다.
+모델은 입력을 검증하는 고정 조회 7종에서 선택합니다. 쿼리를 만들거나 서비스 순위를 바꾸거나 식별되지 않은 장소 ID를 추측할 수 없습니다. 이번 질문에서 실제로 가져온 자료만 답의 근거가 됩니다. 답변은 인용 검사를 통과한 뒤 한 번에 보내며, 고쳐 쓰기는 1회만 허용합니다.
 
-1. **모델은 쿼리를 쓰지 않습니다.** 조회 일곱 가지 중 하나를 고르고, 코드가 입력을 검증해 정해진 조회를 실행합니다.
-2. **모델은 순위를 정하지 않습니다.** 목록은 한적의 순서대로 번호가 붙어 오고, 그 순서 그대로 전달됩니다.
-3. **id를 짐작해서 장소에 닿을 수 없습니다.** 조회는 이번 질문에서 이미 찾은 장소만 받습니다.
-4. **검증하지 않은 글은 화면에 나오지 않습니다.** 답은 한 글자씩 흘려보내지 않고, 인용 검사를 통과한 뒤 통째로 보냅니다.
-5. **예산이 정해져 있습니다.** 조회 3번, 답 1번, 고쳐 쓰기 1번, 60초입니다.
+**조사와 자식, 최종 답변/수정이 공유하는 예산:** 60초, 실패와 거절을 포함한 조회 시도 3회, 도구 호출 8회, 논리 모델 호출 6회(최종 답변과 수정용 2회 예약), 임베딩을 포함한 실제 제공자 요청 12회, 자식 위임 1회입니다. 조사 상태는 할 일 16 KiB와 전체 보존 상태 128 KiB로 제한합니다. 호스트 파일과 셸, 임의 URL, 자식의 재위임은 사용할 수 없습니다.
 
-<br/>
+HTTP 기본값은 `GUIDE_RESEARCH_RUNTIME=deepagents`입니다. `langgraph`로 바꾸면 이후 요청을 기존 실행기로 처리할 수 있습니다. 실패한 질문을 다른 실행기로 자동 재시도하지 않습니다. 직접 Agent를 생성하거나 평가 러너를 호출할 때는 명시적으로 선택하지 않으면 기존 경로가 기본입니다.
 
-장소와 날짜가 하나로 확정된 대안 요청은 날짜별 대안 API를 사용하고 그 레코드를 인용해야 합니다. 장소 유사도 검색을 서비스의 대안 순위로 설명할 수 없습니다.
-
-## 🏗 시스템 구조
+## 🏗 시스템과 배포 구조
 
 ```mermaid
 flowchart LR
-    subgraph Guide["Python guide service"]
-        API["FastAPI /guide/*"] --> Agent["LangGraph agent"]
-        Agent --> Lookups["Validated lookups"]
-        Lookups --> Data[("SQLite snapshot<br/>places / links / events / wiki / vectors")]
-        Agent <--> State[("Visit checkpoints<br/>SQLite in /tmp")]
-        Agent --> Gate["Citation / rank / dated-source gate"]
-        Gate --> API
+    UI["Cloudflare Pages<br/>Next.js + vinext"] <-->|HTTPS / SSE| API["Render Free<br/>FastAPI /guide/*"]
+    subgraph LG["Outer LangGraph"]
+      Router["Scope + research routing"] --> Legacy["Existing lookup loop"]
+      Router --> Deep["Deep Agents parent + optional child"]
+      Legacy --> Gate["Answer + verification"]
+      Deep --> Gate
     end
-    Agent <-->|"Structured JSON"| LLM["NVIDIA Nemotron 3 Ultra"]
-    Lookups <-->|"Query embedding, 1024 dimensions"| Embed["NVIDIA Nemotron 3.5 Embed 1B"]
-    Lookups <-->|"Forecasts / alternatives"| Live["Hanjeok read-only API"]
+    API <--> Router
+    Gate --> API
+    Legacy & Deep --> Lookups["Validated fixed lookups"]
+    Lookups --> DB[("Read-only SQLite<br/>places / links / wiki / vectors")]
+    Lookups <-->|Forecasts / alternatives| Live["Hanjeok API"]
+    Deep <-->|Native tool calls| NIM["NVIDIA Nemotron 3 Ultra"]
+    Legacy & Gate <-->|Structured JSON| NIM
+    Lookups <-->|1024-dimension embeddings| Embed["NVIDIA Nemotron 3.5 Embed 1B"]
 ```
 
-**장소와 정책은 읽기 전용 SQLite, 날짜별 사실은 한적 API에서 가져옵니다.**
-답변 모델과 질의 임베딩은 NVIDIA HTTP API로 호출합니다. 현재 공개 API 컨테이너에는
-Neo4j 서버, 로컬 임베딩 모델과 모델 가중치가 없습니다.
+데이터 저장소와 모델 제공자, 공개 화면은 그대로입니다. 이미지에 검증한 읽기 전용 SQLite 스냅샷을 넣고, 날짜별 예보와 대안은 한적 읽기 전용 API에서 가져옵니다. LangGraph 체크포인트는 `/tmp`의 별도 SQLite 파일에 두며 방문과 한도는 메모리에 둡니다. 공개 프로세스는 워커 1개와 동시 질문 1개로 운영합니다.
 
-- **미리 준비하는 데이터:** 공개 컬럼만 내보낸 JSONL과 manifest를 검증하고, 장소 및 고정 위키의 검증된 벡터를 SQLite로 묶습니다. 해시를 확인한 압축 파일을 이미지 빌드에서 해제하며, 갱신은 새 파일을 준비해 재배포합니다.
-- **질문할 때 가져오는 데이터:** 혼잡 예보와 날짜별 대안은 한적의 읽기 전용 API에서 조회합니다. 조회수를 기록하는 장소 상세 API는 호출하지 않습니다. 에이전트에는 한적 운영 DB 접속 정보를 주지 않습니다.
-- **검색과 상태:** `sqlite-vec`의 정확 코사인 검색과 고정 SQL을 사용합니다. LangGraph가 단계 전달과 되묻기를 처리하며, 대화 체크포인트는 `/tmp`의 별도 SQLite에 둡니다. 재시작하면 방문 상태와 사용 한도가 초기화됩니다.
-- **호환 경로:** Neo4j 어댑터와 MCP CLI는 코드에 남아 있습니다. 현재 공개 프로필은 `GUIDE_STORE=sqlite`인 HTTP API이며, MCP 서버를 공개 포트로 띄우지는 않습니다.
+**2026-12-12 운영 배포:** API는 [hanjeok-guide.onrender.com](https://hanjeok-guide.onrender.com/guide/ready), Render Free(512 MiB), `v1.1.0` / `e4e358d`입니다. 릴리즈 워크플로가 `production`을 갱신했고, Render 자동 배포가 관찰되지 않아 기존 CLI로 검증한 SHA를 배포했습니다. 화면은 [Cloudflare Pages Free](https://agent.hanjeok.com/ko/ask)를 유지합니다. 공개 API/SSE와 CORS를 확인했으며 이번 릴리즈에서 브라우저 UI 검사를 다시 수행하지는 않았습니다.
 
-[구현](bench/src/guide/sqlite_store.py) · [데이터 준비](bench/deploy/prepare_sqlite.py) · [기존 Cloud Run·Neo4j 구조와 README](docs/archive/guide-before-sqlite/README.ko.md)
+[Deployment](docs/deploy.md) · [512 MiB / snapshot](deployment/guide-free/README.md) · [SQLite implementation](bench/src/guide/sqlite_store.py)
 
-<br/>
+## 📊 검증 결과와 남은 품질 문제
 
-## ☁️ 배포 구조
+2026-12-12 기준입니다. 아래 검사는 서로 다른 실행이며 점수를 합산하지 않습니다.
 
-```mermaid
-flowchart LR
-    Browser["Visitor browser"] <-->|"HTML / JS / CSS"| Pages["Cloudflare Pages Free<br/>Next.js + vinext"]
-    Browser <-->|"HTTPS /guide/* + SSE"| Render["Render Free<br/>FastAPI, one worker, SQLite snapshot"]
-    Render <-->|"Answer / query embedding"| NVIDIA["NVIDIA hosted APIs"]
-    Render <-->|"Date-bound facts"| Hanjeok["api.hanjeok.com"]
-    Operator["Operator: verify export + wiki + vectors"] --> Artifact["Immutable SQLite gzip + manifest"]
-    Artifact --> Build["Docker build: verify hashes + unpack"]
-    Build --> Render
-```
-
-| 구분 | 현재 구성 |
+| 검사 | 확인한 결과 |
 | :-- | :-- |
-| 공개 화면 | [agent.hanjeok.com](https://agent.hanjeok.com/ko/ask), Cloudflare Pages Free |
-| 안내 API | [hanjeok-guide.onrender.com](https://hanjeok-guide.onrender.com/guide/ready), Render Free |
-| 실행 단위 | Python 3.13, FastAPI, uvicorn 워커 1개, 동시 질문 1개 |
-| 데이터 | 이미지에 포함한 읽기 전용 SQLite, 외부 DB 인증 불필요 |
-| 모델 시크릿 | 기존 `NVIDIA_API_KEY`를 Render 환경 변수로 주입 |
-| 준비 확인 | `/guide/ready`는 파일 무결성·스키마·건수·벡터 식별자 검증 후 200; 제공자 가용성은 실제 질문으로 별도 확인 |
-| 프론트 연결 | `NEXT_PUBLIC_GUIDE_BASE_URL`을 새 API 주소로 지정하고 재빌드; 브라우저가 API에 직접 SSE 요청 |
+| 오프라인 / CI | 백엔드 592개 통과, 통합/실제 제공자 검사 43개 제외. CI 작업 4개 통과. |
+| 512 MiB 수용 검사 | 네이티브 amd64, 스왑 0에서 일반 질문 50회 반복과 합성 SDK 부모/자식 실행. 커널 최대 203.19 MiB, OOM 없음. 가짜 제공자와 별도 데이터 fixture를 썼으며 Render 메모리나 동시 부하 측정값은 아님. |
+| 실제 제공자 최초 60문항 | 답변 37, 거절 12, 실패 11. 기대 출처와 경고 유무를 엄격히 검사한 성공은 **37/60**. 예상된 범위 밖 거절 10개 포함. SDK 조사는 날짜 비교 10문항에서만 선택됨. |
+| 인용 검증 수정 후 별도 날짜 재실행 | **10/10**에서 기대 날짜 출처 2개를 모두 인용하고 경고 없이 답변. 최장 54.971초. 최초 60문항 결과를 대체하지 않음. |
+| 배포 후 공개 API | **3/3**: 두 장소 20.912초, 두 날짜 14.503초, 일반 예보 8.508초. 출처 ID와 인용, terminal done 1개, Ultra 모델 확인. 개별 관측값이며 지연 시간 벤치마크는 아님. |
+| 유지된 스냅샷 | 2026-11-23 export: 장소 12,106 / 관계 43,087 / 행사 209 / 지역 229. 위키 `7fc19c0`, 18문서 / 83청크. |
 
-2026-11-24 배포와 공개 화면의 실제 AI 답변을 확인했습니다. Render는 작업 브랜치의
-지정 커밋을 수동 배포합니다. Pages의 `--branch main`은 운영 배포 라벨이며 Git main 병합을 뜻하지 않습니다.
+**전체 품질 기준을 통과한 상태는 아닙니다.** 최초 실행에는 정책과 관련 장소 질문의 기대 출처 누락, 제공자 오류가 남아 있습니다. 당시 `multi_place`로 분류된 문항도 대부분 기준 장소 하나와 지역만 언급해 기존 경로를 탔습니다. 별도 날짜 재실행과 공개 3건만으로 전반적인 품질 향상을 주장하지 않습니다.
 
-[현재 배포 방법](docs/deploy.md) · [512MiB 설정과 데이터 갱신](deployment/guide-free/README.md) · [배포 검증 기록](bench/reports/runtime/sqlite-deployment.json) · [이전 배포 안내](docs/archive/guide-before-sqlite/deploy.md)
-
-<br/>
-
-## 📊 지금까지 잰 것
-
-2026-11-24에 확인한 현재 배포 기준입니다.
-
-| 항목 | 관측 결과 |
-| :-- | :-- |
-| 데이터 | 2026-11-23 export: 장소 12,106개, 연관 관계 43,087개, 행사 209개, 지역 229개 |
-| 위키 | 고정 revision `7fc19c0`, 18문서 / 83청크 |
-| 기본 테스트 | 백엔드 525개 통과, 통합·실제 모델 검사 43개 제외; 프론트 296개 통과 |
-| 512MiB 검사 | 최종 이미지의 로컬 amd64 에뮬레이션에서 최대 297.7MiB(20ms 표본), 스왑 0, OOM 0. Render 자체 메모리 측정값은 아님 |
-| 실제 공개 화면 | 경복궁 예보 질문의 AI 답변과 원본 인용, Ultra 모델 표시를 확인. 한 번 관측한 응답 시간은 7.6초 |
-| 실응답 검사 | 공개 예보·정책은 원본 조회/인용 검사 통과. 대안은 올바른 API 조회 후 모델 호출 실패가 남아 전체 smoke는 `passed=false` |
-
-**현재 SQLite 구성의 전체 60문항 품질 평가는 아직 실행하지 않았습니다.**
-기존 Neo4j/E5 및 다른 모델의 점수는 현재 구성의 성능으로 재사용하지 않습니다.
-과거 평가 표와 당시 한계는 [이전 README](docs/archive/guide-before-sqlite/README.ko.md)에 보존했습니다.
-
-[최종 메모리/실응답 기록](bench/reports/runtime/sqlite-512mb-source-guard-amd64.json) · [공개 SSE 기록](bench/reports/runtime/sqlite-public-sse-postguard.json) · [실제 화면](bench/reports/runtime/sqlite-public-forecast.jpg)
-
-<br/>
+[Release / verification](docs/features/deep-agents/reviews/2026-12-12-release.md) · [60 questions](docs/features/deep-agents/reviews/2026-12-12-provider-60-before-colon.json) · [Date rerun](docs/features/deep-agents/reviews/2026-12-12-provider-dates-final.json) · [Public API](docs/features/deep-agents/reviews/2026-12-12-production.json) · [Memory](docs/features/deep-agents/reviews/2026-12-12-ci-memory.json)
 
 ## 🛠 기술 스택
 
-| 영역 | 사용한 것 |
+| 영역 | 현재 구성 |
 | :-- | :-- |
-| 에이전트 | Python 3.13, FastAPI, LangGraph, LangChain |
-| 현재 데이터와 검색 | 읽기 전용 SQLite, `sqlite-vec` 정확 코사인 검색, 고정 SQL |
-| 답변 모델 | NVIDIA `nvidia/nemotron-3-ultra-550b-a55b`, 구조화 JSON 출력 |
-| 질의 임베딩 | NVIDIA `nvidia/nemotron-3.5-embed-1b`, 1024차원, HTTP |
-| 대화 상태 | LangGraph SQLite 체크포인트(`/tmp`), 메모리 방문/사용 한도 |
-| 화면 | Next.js 16, React 19, Tailwind 4, vinext |
-| 현재 배포 | Cloudflare Pages Free + Render Free, `bench/Dockerfile.api` |
-| 별도 실험/연결 | Neo4j 어댑터, MCP CLI, 운영자 전용 평가와 RAGAS; 공개 API 프로세스에서 실행하지 않음 |
-| 추적 | Langfuse, 키를 설정했을 때만 활성화 |
+| 에이전트 | Python 3.13, FastAPI, 외부 LangGraph + LangChain, **Deep Agents 0.7.46** |
+| 데이터/검색 | 읽기 전용 SQLite, sqlite-vec 정확 코사인 검색, 고정 SQL, 한적 실시간 API |
+| 모델 | NVIDIA `nvidia/nemotron-3-ultra-550b-a55b`: 조사에 native tool call, 최종 답변과 기존 경로에 구조화 JSON |
+| 임베딩 | NVIDIA `nvidia/nemotron-3.5-embed-1b`, 1024차원, HTTP |
+| 화면/배포 | Next.js 16, React 19, Tailwind 4, vinext. Cloudflare Pages Free + Render Free |
+| 별도 도구 | Neo4j 어댑터와 MCP CLI 유지. 운영자 평가/RAGAS는 공개 API 밖에서 실행. Langfuse 선택 사용 |
 
 <br/>
 
@@ -250,6 +227,7 @@ flowchart LR
 - [`scope.py`](bench/src/guide/scope.py): 모델을 부르기 전에 질문에 대해 정하는 것
 - [`lookups.py`](bench/src/guide/lookups.py): 조회 일곱 가지와 각각이 거절하는 것
 - [`agent.py`](bench/src/guide/agent.py): LangGraph 루프, 멈췄다 이어 가기, 예산
+- [`deep_research.py`](bench/src/guide/deep_research.py), [`research_budget.py`](bench/src/guide/research_budget.py), [`research_claims.py`](bench/src/guide/research_claims.py) — 조사 부모/자식, 공유 예산, 근거 주장 검사
 - [`citations.py`](bench/src/guide/citations.py): 인용 검증
 - [`export.py`](bench/src/guide/export.py): 목록 파일과 다른 내보내기 파일을 거절하기
 - [`forbidden.py`](bench/src/guide/forbidden.py): 규칙으로 세는 금지 행동 여덟 가지
@@ -292,23 +270,20 @@ uv run guide mcp                 # 같은 에이전트를 MCP로 (stdio)
 
 <br/>
 
-## ⚠️ 알려진 한계
+## ⚠️ 알려진 한계와 그림 출처
 
-- **무료 서버는 유휴 상태에서 절전할 수 있습니다.** SQLite 전환 후 콜드 스타트 시간은 별도로 재측정하지 않았습니다.
-- **실제 모델 호출 실패가 남아 있습니다.** 대안 조회가 성공해도 답변 생성이 실패할 수 있으며, 모든 실응답 검사를 통과한 상태는 아닙니다.
-- **모델 키를 다른 프로젝트와 같이 씁니다.** 요청 한도에 걸리면 질문이 느려지거나 실패합니다.
-- **두 글자 장소 이름은 보수적으로 읽습니다.** 그래도 "지도에서 가까운 곳"의 "지도"는 섬 지도로 읽힙니다.
-- **방문 기록과 사용 한도는 메모리에 있습니다.** 그래서 서비스를 인스턴스 하나로 돌립니다.
-- **안내 캐릭터 이미지**는 Codex 이미지 생성으로 만들었습니다. 상표 검토와 AI 생성 이미지 저작권 검토를 하지 않았고, 작성자가 2026-10-14에 공개를 결정했습니다. 기록은 [`provenance.json`](design/guide-character/v1/provenance.json)에 있습니다. 홈의 소개 그림과 구조도에서 움직이는 잎새 그림 두 장도 같은 방법으로 만들었고 역시 검토하지 않았습니다. 기록은 [`design/home-intro/v1/`](design/home-intro/v1/)와 [`design/agent-flow/v1/`](design/agent-flow/v1/)에 있습니다.
-- **구조도의 기술 로고**는 각 회사의 상표입니다. 어디서 무엇이 도는지 보여 주려고 [simple-icons](https://simple-icons.org)(CC0)의 공식 마크를 바꾸지 않고 썼습니다.
+- 무료 인스턴스는 유휴 상태에서 잠들 수 있습니다. 콜드 스타트는 다시 측정하지 않았으며 제공자 오류와 공유 키의 호출 한도 때문에 질문이 실패할 수 있습니다.
+- 두 글자 지명은 보수적으로 매칭합니다. 근거나 문장이 모호하면 답변을 보류할 수 있습니다.
+- 방문과 한도는 프로세스 재시작 시 초기화됩니다. 장기 개인 기억이 아니며 현재 인스턴스는 하나입니다.
+- 새 비교 그림은 기존 잎새 캐릭터와 로고를 참고해 AI로 생성했습니다. 별도 SVG 범례에는 원본 마크를 유지했습니다. [프롬프트와 출처 기록](design/readme-deep-agents/v1/provenance.json). LangChain 로고는 [공식 브랜드 자료](https://www.langchain.com/brand-assets), 나머지 아이콘은 [Simple Icons](https://simpleicons.org)(CC0)를 사용했습니다.
+- 기존 그림 기록: [캐릭터](design/guide-character/v1/provenance.json), [홈](design/home-intro/v1/), [흐름도](design/agent-flow/v1/).
 
-<br/>
+## 📚 README 이전 이력
 
-## 📚 앞서 만든 것: 코스 설명기
-
-안내 에이전트 이전에 이 저장소는 한 가지만 설명했습니다. 한적 백엔드가 이미 만든 여행 코스를, 그 코스가 보이는 화면에서 설명하는 일입니다. Kotlin/Spring AI 코드와 당시 배포 기록은 보존하며, 이번 무료 이전 범위는 Python 안내 API입니다. 금지 행동 여덟 가지를 세는 하네스와 `gpt-4o`를 고른 모델 비교까지 담은 설명은 그대로 남겨 두었습니다.
-
-**[코스 설명기 README →](docs/explainer/README.ko.md)** · [English](docs/explainer/README.md)
+- [Deep Agents 도입 전: SQLite / NVIDIA 조회 루프](docs/archive/guide-before-deep-agents/README.ko.md) — `de4621d` 기준 보관본과 [해당 커밋의 원문](https://github.com/hyunolike/hanjeok-agent/blob/de4621df17029a7aa1d171f712ca3b968108673f/README.ko.md).
+- [더 이전 Cloud Run / Neo4j 구조](docs/archive/guide-before-sqlite/README.ko.md).
+- [최초 Kotlin / Spring AI 코스 설명기](docs/explainer/README.ko.md).
+- [README 전체 커밋 이력](https://github.com/hyunolike/hanjeok-agent/commits/main/README.ko.md).
 
 <br/>
 
