@@ -54,6 +54,61 @@ def client(runtime) -> TestClient:
     return TestClient(create_app(runtime, origins=["https://agent.example"]))
 
 
+@pytest.mark.parametrize("configured", [None, "deepagents"])
+@pytest.mark.parametrize("delegated", [False, True])
+def test_research_uses_the_existing_http_sse_contract(monkeypatch, configured, delegated):
+    from langchain_core.messages import AIMessage
+    from tests.unit.test_guide_deep_research import NativeScript, call
+
+    if configured is None:
+        monkeypatch.delenv('GUIDE_RESEARCH_RUNTIME', raising=False)
+    else:
+        monkeypatch.setenv('GUIDE_RESEARCH_RUNTIME', configured)
+    native = [call('congestion', place_id=101, date='2026-10-17'),
+              AIMessage(content='private draft')]
+    if delegated:
+        native = [call('task', subagent_type='evidence-researcher', description='101 예보 조회'),
+                  *native, AIMessage(content='parent private draft')]
+    model = NativeScript(*native,
+                         final=(answer('가람궁은 매우혼잡 예보입니다.', CONGESTION),))
+    response = ask(client(TestRuntime(model=model)),
+                   question='2026-10-17 가람궁과 솔내 한옥마을 예보를 비교해줘')
+    events = frames(response)
+    assert response.status_code == 200
+    assert [name for name, _ in events][-3:] == ['answer', 'path', 'done']
+    assert sum(name in ('done', 'stopped') for name, _ in events) == 1
+    lookup_steps = [data for name, data in events
+                    if name == 'step' and data['kind'] == 'congestion']
+    assert [step['status'] for step in lookup_steps] == ['running', 'ok']
+    assert CONGESTION in lookup_steps[-1]['produced']
+    assert 'private draft' not in response.text
+
+
+def test_research_provider_error_is_one_normalized_terminal_outcome(monkeypatch):
+    from tests.unit.test_guide_deep_research import NativeScript
+
+    from guide.model import ModelFailure
+
+    monkeypatch.setenv('GUIDE_RESEARCH_RUNTIME', 'deepagents')
+    response = ask(client(TestRuntime(model=NativeScript(ModelFailure('authentication')))),
+                   question='가람궁과 솔내 한옥마을을 알려줘')
+    events = frames(response)
+    assert sum(name in ('done', 'stopped') for name, _ in events) == 1
+    assert events[-1][1]['cause'] == 'model_failed'
+    assert all(name != 'answer' for name, _ in events)
+
+
+def test_explicit_legacy_configuration_keeps_complex_questions_on_structured_model(monkeypatch):
+    monkeypatch.setenv("GUIDE_RESEARCH_RUNTIME", "langgraph")
+    response = ask(
+        client(TestRuntime(answer("가람궁을 안내합니다.", "hanjeok:place/101"))),
+        question="가람궁과 솔내 한옥마을을 알려줘",
+    )
+    events = frames(response)
+    assert events[-1][0] == "done" and events[-1][1]["outcome"] == "answered"
+    assert any(name == "answer" for name, _ in events)
+
+
 @pytest.mark.parametrize("ready,status", [(True, 200), (False, 503)])
 def test_readiness_probe_returns_non_success_when_data_is_unavailable(ready, status):
     response = client(TestRuntime(ready=ready)).get("/guide/ready")

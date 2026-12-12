@@ -82,3 +82,88 @@ def test_a_rate_limit_and_an_unusable_reply_can_both_be_recovered_in_one_call():
 
     assert subject.decide("s", "u", {}, timeout=60) == {"action": "answer"}
     assert len(waits) == 1
+
+
+def test_native_calls_use_existing_pacer_and_report_usage(monkeypatch):
+    from langchain_core.messages import AIMessage, HumanMessage
+
+    from guide.research_budget import ResearchBudget
+
+    subject, _ = model()
+    observed = []
+
+    class Client:
+        def bind_tools(self, tools, **kwargs):
+            observed.append(('tools', tools))
+            assert kwargs['parallel_tool_calls'] is False
+            return self
+
+        def invoke(self, messages, **kwargs):
+            assert observed[-1][0] == 'paced'
+            return AIMessage(content='', tool_calls=[{'id': 'a', 'name': 'policy', 'args': {'query': '등급'}}],
+                             usage_metadata={'input_tokens': 5, 'output_tokens': 3, 'total_tokens': 8})
+
+    class Pacer:
+        def wait(self, **kwargs):
+            observed.append(('paced', kwargs))
+
+    subject._chat = Client()
+    monkeypatch.setattr('guide.model.request_pacer', lambda: Pacer())
+    b = ResearchBudget(clock=lambda: 0, deadline=60)
+    result = subject.native([HumanMessage('q')], [{'name': 'policy'}], budget=b)
+    assert result.tool_calls[0]['id'] == 'a'
+    assert b.provider_attempts == 1
+    assert subject.usage['prompt_tokens'] == 5
+
+
+def test_structured_final_retries_share_the_physical_budget(monkeypatch):
+    from guide.research_budget import ResearchBudget
+
+    subject, _ = model()
+    b = ResearchBudget(clock=lambda: 0, deadline=60)
+    observed = []
+
+    def once(*args, budget=None, **kwargs):
+        budget.attempt()
+        observed.append(budget)
+        if len(observed) == 1:
+            raise ModelFailure('malformed')
+        return {'action': 'answer'}
+
+    subject._decide_once = once
+    assert subject.decide('s', 'u', {}, timeout=60, budget=b) == {'action': 'answer'}
+    assert observed == [b, b] and b.provider_attempts == 2
+
+
+@pytest.mark.parametrize('finish,arguments,kind,expected_calls', [
+    ('length', None, 'output_limit', 2),
+    ('content_filter', None, 'refusal', 1),
+    ('stop', None, 'malformed', 2),
+    ('tool_calls', '[1]', 'malformed', 2),
+])
+def test_native_http_failures_are_normalized_before_tool_execution(monkeypatch, finish, arguments, kind, expected_calls):
+    import httpx
+    from langchain_core.messages import HumanMessage
+    from langchain_openai import ChatOpenAI
+
+    from guide.research_budget import ResearchBudget
+
+    calls = []
+
+    def respond(request):
+        calls.append(request)
+        message = {'role': 'assistant', 'content': ''}
+        if arguments is not None:
+            message['tool_calls'] = [{'id': 'x', 'type': 'function', 'function':
+                                     {'name': 'policy', 'arguments': arguments}}]
+        return httpx.Response(200, json={'id': 'x', 'created': 0, 'model': 'x', 'object': 'chat.completion',
+                                       'choices': [{'index': 0, 'finish_reason': finish, 'message': message}]})
+
+    subject, _ = model()
+    subject._chat = ChatOpenAI(model='x', api_key='fixture', max_retries=0,
+                              http_client=httpx.Client(transport=httpx.MockTransport(respond)))
+    monkeypatch.setattr('guide.model.request_pacer', lambda: type('P', (), {'wait': lambda *a, **k: None})())
+    b = ResearchBudget(clock=lambda: 0, deadline=60)
+    with pytest.raises(ModelFailure, match=kind):
+        subject.native([HumanMessage('q')], [], budget=b)
+    assert len(calls) == expected_calls and b.provider_attempts == expected_calls

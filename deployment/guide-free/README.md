@@ -296,3 +296,64 @@ q37/벡터는 데이터 출처 질문에 장소 소개를 검색해 잘못 답�
 이전 Super의 공백 오탐과는 다른 사례이며 원시 경고를 보존했다. 답변 본문의 내부 인용 ID 노출도 남아 있다.
 판정 모델은 실행하지 않았고, 로컬 외부 Neo4j와 11월 23일 export/실제 NVIDIA·한적 API를
 사용했다. 이 결과는 모든 답변의 정확성이나 Aura/Render 공개 배포 완료를 뜻하지 않는다.
+## Deep Agents research (2026-12-12)
+
+`GUIDE_RESEARCH_RUNTIME=deepagents` (the application default) selects a bounded SDK research stage for
+questions resolved to multiple distinct places or dates. Single-place/date
+questions retain the existing executor. `langgraph` explicitly selects the
+existing route for every question. Invalid values fail application creation.
+Direct `Agent` construction and the existing offline evaluation runner retain
+their legacy default; the HTTP application passes the selected runtime explicitly.
+
+Both routes keep the existing SSE contract, source ledger, ranking and citation
+checks. Research parent and child share 60 seconds, three evidence lookups,
+eight tools, six logical model calls and twelve physical provider attempts;
+two logical calls are reserved for the outer answer and its one repair.
+Only one evidence child is available. The harness cannot use host files, shell,
+arbitrary URLs or automatic summarization. Runtime errors do not rerun the same
+question on the legacy executor. The region-brief API keeps its single-attempt
+model contract.
+
+`bench/runtime/requirements.in` and its hashed export contain the pinned SDK and
+compatible LangChain dependencies. Build and run the isolated acceptance check:
+
+```bash
+docker build --platform linux/amd64 -f bench/Dockerfile.api -t hanjeok-guide:deepagents-check bench
+python3 bench/deploy/verify-api-memory.py --image hanjeok-guide:deepagents-check \
+  --repetitions 5 --output /tmp/hanjeok-deepagents-memory.json
+```
+
+The check includes real SDK parent/child execution against a fake HTTP model
+inside the limited container. It establishes runtime compatibility and memory
+behavior, not real NVIDIA answer quality. See
+[`docs/features/deep-agents/tasks.md`](../../docs/features/deep-agents/tasks.md)
+for the actual acceptance/default status before enabling it in production.
+
+Regenerate runtime pins from the committed lock (run from `bench/`; the
+temporary export is only a compile input and is not needed to install):
+
+```bash
+uv export --locked --no-dev --no-emit-project --no-hashes --format requirements-txt \
+  --output-file /private/tmp/hanjeok-deep-full.txt
+uv pip compile runtime/requirements.in --constraint /private/tmp/hanjeok-deep-full.txt \
+  --generate-hashes --output-file runtime/requirements.txt
+```
+
+The real Ultra native-tool adapter was checked on 2026-12-12 using the existing
+NVIDIA account. A real date comparison exposed a forecast-topic/grade false
+positive; the regression is fixed and that actual comparison now answers with
+both dated sources. Raw failed runs are preserved in docs/features/deep-agents/reviews.
+Run a bounded real-provider check from `bench/` with an operator-only env file:
+
+```bash
+PYTHONPATH=src:. python deploy/verify-research-provider.py \
+  --env-file /path/outside-repository/guide.env \
+  --database /path/to/unpacked-snapshot.sqlite --output /tmp/research-provider.json
+```
+
+`--questions questions/hanjeok-prod-20261123.yaml --runtimes deepagents` runs
+the existing 60-question set. Each question retains the production 60-second
+budget. Both selected runtimes share cached actual Hanjeok responses. No model
+judge is called. Rule warnings and failures remain in the report; a valid place
+description can trigger INVENTED_PLACE when a cited overview mentions a secondary
+landmark whose separate place record was not fetched.

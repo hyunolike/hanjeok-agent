@@ -1,0 +1,230 @@
+{
+  "checked_at": "2026-12-12T12:38:46.732641+00:00",
+  "actual_nvidia": true,
+  "backend": "sqlite",
+  "model": {
+    "name": "nvidia/nemotron-3-ultra-550b-a55b",
+    "provider": "nvidia",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "enable_thinking": false,
+    "temperature": 0,
+    "max_tokens": 800,
+    "minimum_request_interval_seconds": 3.0
+  },
+  "public_deployment": false,
+  "runs": [
+    {
+      "kind": "multi_date",
+      "question": "경복궁의 2026-12-14와 2026-12-17 혼잡 예보를 각각 조회해서 비교해줘.",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-14",
+        "hanjeok:congestion/10000028@2026-12-17"
+      ],
+      "outcome": "answered",
+      "cause": null,
+      "answer": "경복궁 2026-12-14 혼잡 예보는 매우혼잡입니다. 경복궁 2026-12-17 혼잡 예보는 매우혼잡입니다.",
+      "citations": [
+        "hanjeok:congestion/10000028@2026-12-14",
+        "hanjeok:congestion/10000028@2026-12-17"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14, 2026-12-17(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028"
+          ],
+          "summary": "경복궁 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:38:46.734278Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-17",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 17일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:38:47.006678Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "경복궁 2026-12-14 혼잡 예보는 매우혼잡입니다[hanjeok:congestion/10000028@2026-12-14]. 경복궁 2026-12-17 혼잡 예보는 매우혼잡입니다[hanjeok:congestion/10000028@2026-12-17].",
+        "citations": [
+          "hanjeok:congestion/10000028@2026-12-14",
+          "hanjeok:congestion/10000028@2026-12-17"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 18.556,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 18362,
+        "completion_tokens": 629
+      }
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "Five selected questions, one sample each per runtime; not a 60-question benchmark",
+    "No model judge or statistical quality/latency superiority claim",
+    "Both runtimes share the same cached live records; provider conditions can drift",
+    "Local operator process, not a deployment memory measurement",
+    "Rule checks can miss semantic errors and flag valid place descriptions"
+  ],
+  "generation": "765a93cc45a149e6dcf9f0352d8332e4cff58b3ce50736ed10b253c1d8dc0875",
+  "counts": {
+    "places": 12106,
+    "related": 43087,
+    "events": 209,
+    "regions": 229
+  },
+  "prefetched_live_records": [
+    {
+      "place_id": 10000028,
+      "date": "2026-12-14",
+      "name": "경복궁",
+      "fetched_at": "2026-12-12T12:38:46.734278Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 70.88,
+      "percentile": 97.0,
+      "better_dates": [
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.18
+        },
+        {
+          "date": "2026-12-29",
+          "grade": "CROWDED",
+          "concentration": 57.54
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 58.96
+        }
+      ]
+    },
+    {
+      "place_id": 10005224,
+      "date": "2026-12-14",
+      "name": "덕수궁",
+      "fetched_at": "2026-12-12T12:38:46.876372Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 61.08,
+      "percentile": 95.0,
+      "better_dates": [
+        {
+          "date": "2027-01-04",
+          "grade": "VERY_CROWDED",
+          "concentration": 50.84
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 54.7
+        },
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.67
+        }
+      ]
+    },
+    {
+      "place_id": 10000028,
+      "date": "2026-12-17",
+      "name": "경복궁",
+      "fetched_at": "2026-12-12T12:38:47.006678Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 76.38,
+      "percentile": 97.0,
+      "better_dates": [
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.18
+        },
+        {
+          "date": "2026-12-29",
+          "grade": "CROWDED",
+          "concentration": 57.54
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 58.96
+        }
+      ]
+    }
+  ]
+}

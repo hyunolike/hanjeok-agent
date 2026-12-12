@@ -21,6 +21,24 @@ def vector(first=1.0):
     return [first, *([0.0] * 1023)]
 
 
+def test_research_embedding_wait_uses_same_deadline_and_never_dispatches_late():
+    from guide.research_budget import BudgetExceeded, ResearchBudget, lookup_budget
+
+    now, sent = [59.0], []
+    subject = NvidiaEmbedder(api_key='fixture', client=client(lambda request: sent.append(request)))
+
+    class Pacer:
+        def wait(self, *, timeout):
+            assert timeout <= 1
+            now[0] = 61
+
+    subject._pacer = Pacer()
+    b = ResearchBudget(clock=lambda: now[0], deadline=60)
+    with lookup_budget(b), pytest.raises(BudgetExceeded, match='deadline'):
+        subject.embed_query('q')
+    assert sent == [] and b.provider_attempts == 0
+
+
 def test_query_and_passages_use_distinct_input_types_and_keep_input_order():
     sent = []
 

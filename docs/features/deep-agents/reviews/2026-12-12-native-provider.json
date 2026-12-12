@@ -1,0 +1,24 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "actual_provider": true,
+  "passed": true,
+  "tool_calls": [
+    {
+      "name": "congestion",
+      "args": {
+        "place_id": 10000028,
+        "date": "2026-12-14"
+      },
+      "id": "call-21b4ce31-3f5b-447d-aa37-312a4784caaa",
+      "type": "tool_call"
+    }
+  ],
+  "finish_reason": "tool_calls",
+  "elapsed_s": 2.56,
+  "attempts": 1,
+  "usage": {
+    "model_calls": 1,
+    "prompt_tokens": 369,
+    "completion_tokens": 52
+  }
+}

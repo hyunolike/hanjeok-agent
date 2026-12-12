@@ -139,15 +139,66 @@ def serve():
     from guide.api import EnvRuntime, create_app
 
     calls = [0]
+    native_calls = [0]
 
     def chat_response(request):
         payload = json.loads(request.content)
+        if payload.get("tools"):
+            native_calls[0] += 1
+            offered = {t["function"]["name"] for t in payload["tools"]}
+            last = payload["messages"][-1]
+            message = {"role": "assistant", "content": "조사 완료"}
+            if last["role"] == "user":
+                name, args = (
+                    (
+                        "task",
+                        {
+                            "subagent_type": "evidence-researcher",
+                            "description": "가람궁의 2026-10-17 혼잡 예보를 조회하세요.",
+                        },
+                    )
+                    if "task" in offered
+                    else ("congestion", {"place_id": 101, "date": "2026-10-17"})
+                )
+                message.update(
+                    content=None,
+                    tool_calls=[
+                        {
+                            "id": f"native-{native_calls[0]}",
+                            "type": "function",
+                            "function": {"name": name, "arguments": json.dumps(args)},
+                        }
+                    ],
+                )
+            return httpx.Response(
+                200,
+                json={
+                    "id": "fixture-native",
+                    "object": "chat.completion",
+                    "created": 0,
+                    "model": "fixture",
+                    "choices": [
+                        {
+                            "index": 0,
+                            "finish_reason": "tool_calls" if message.get("tool_calls") else "stop",
+                            "message": message,
+                        }
+                    ],
+                    "usage": {"prompt_tokens": 20, "completion_tokens": 10, "total_tokens": 30},
+                },
+            )
         user = payload["messages"][-1]["content"]
         reply = dict.fromkeys(("place_id", "date", "query", "region_code", "limit", "answer"))
         reply["citations"] = []
         if "인용오류" in user:
             reply.update(action="answer", answer="가람궁을 안내합니다.", citations=["invented"])
             calls[0] = 0
+        elif "가람궁과 솔내 한옥마을" in user:
+            reply.update(
+                action="answer",
+                answer="가람궁은 매우혼잡 예보입니다.",
+                citations=["hanjeok:congestion/101@2026-10-17"],
+            )
         else:
             phase = calls[0] % 3
             calls[0] += 1

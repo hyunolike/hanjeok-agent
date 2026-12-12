@@ -58,13 +58,23 @@ class NvidiaEmbedder:
         return self._request([text], "query")[0]
 
     def _request(self, texts: list[str], kind: str) -> list[list[float]]:
+        from guide.research_budget import current_lookup_budget
+
+        budget = current_lookup_budget()
         started = time.monotonic()
+
+        def remaining():
+            left = 10 - (time.monotonic() - started)
+            return min(left, budget.remaining()) if budget is not None else left
+
         try:
             if self._pacer is not None:
-                self._pacer.wait(timeout=10)
-            left = 10 - (time.monotonic() - started)
+                self._pacer.wait(timeout=remaining())
+            left = remaining()
             if left <= 0:
                 raise EmbeddingFailure("unavailable")
+            if budget is not None:
+                budget.attempt()
             with self._client.stream(
                 "POST",
                 URL,
@@ -83,13 +93,13 @@ class NvidiaEmbedder:
                     raise EmbeddingFailure("unavailable")
                 body = bytearray()
                 for chunk in response.iter_bytes():
-                    if time.monotonic() - started >= 10:
+                    if remaining() <= 0:
                         raise EmbeddingFailure("unavailable")
                     body.extend(chunk)
                     if len(body) > MAX_RESPONSE_BYTES:
                         raise EmbeddingFailure("invalid_response")
                 payload = json.loads(body)
-            if time.monotonic() - started >= 10:
+            if remaining() <= 0:
                 raise EmbeddingFailure("unavailable")
             data = payload["data"]
             if not isinstance(data, list) or len(data) != len(texts):
@@ -115,6 +125,8 @@ class NvidiaEmbedder:
                 vectors[index] = [v / norm for v in vector]
             return vectors
         except (httpx.HTTPError, PacingDeadline):
+            if budget is not None:
+                budget.remaining()
             raise EmbeddingFailure("unavailable") from None
         except (ValueError, KeyError, TypeError, OverflowError):
             raise EmbeddingFailure("invalid_response") from None

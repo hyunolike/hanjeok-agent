@@ -209,18 +209,24 @@ class Agent:
         deadline_s: float = DEADLINE_S,
         checkpointer=None,
         callbacks: Sequence = (),
+        research_runtime: str = 'langgraph',
     ) -> None:
+        if research_runtime not in ('langgraph', 'deepagents'):
+            raise ValueError('GUIDE_RESEARCH_RUNTIME must be deepagents or langgraph')
+        self.research_runtime = research_runtime
         self.model, self.places, self.policy, self.live = model, places, policy, live
         self.strategy, self.clock, self.deadline_s = strategy, clock, deadline_s
         self._callbacks = list(callbacks)
         builder = StateGraph(State)
         builder.add_node("scope", self._scope)
         builder.add_node("act", self._act)
+        builder.add_node('research', self._research)
         builder.add_node("answer", self._answer)
         builder.add_node("verify", self._verify)
         builder.add_edge(START, "scope")
         route = lambda state: state["route"]  # noqa: E731
-        builder.add_conditional_edges("scope", route, {"act": "act", END: END})
+        builder.add_conditional_edges("scope", route, {'research': 'research', "act": "act", END: END})
+        builder.add_conditional_edges('research', route, {'answer': 'answer', END: END})
         builder.add_conditional_edges(
             "act", route, {"act": "act", "answer": "answer", "verify": "verify", END: END}
         )
@@ -272,6 +278,7 @@ class Agent:
         self._started = self.clock()
         self._resuming = resume is not None
         self._lookups = None
+        self._research_budget = None
         if resume is not None:
             given = Command(resume=resume)
         else:
@@ -336,7 +343,7 @@ class Agent:
     def _remaining(self) -> float:
         return self.deadline_s - (self.clock() - self._started)
 
-    def _step(self, kind: str, outcome: Outcome) -> None:
+    def _step(self, kind: str, outcome: Outcome, *, writer=None) -> None:
         step = {
             "index": self._index,
             "kind": kind,
@@ -349,7 +356,10 @@ class Agent:
         }
         self._index += 1
         self.result.steps.append(step)
-        self._emit("step", step)
+        if writer is None:
+            self._emit("step", step)
+        else:
+            writer(("step", step))
 
     def _stop(self, outcome: str, cause: str, message: str | None = None) -> State:
         self._emit(
@@ -443,7 +453,9 @@ class Agent:
         return {
             "dates": list(scope.dates),
             "dates_from_screen": DATE_FROM_SCREEN in scope.notes,
-            "route": "act",
+            "route": ('research' if self.research_runtime == 'deepagents'
+                      and (len(set(self.result.place_ids)) > 1 or len(set(scope.dates)) > 1)
+                      else 'act'),
         }
 
     def _prompt(self, state: State, actions: tuple[str, ...]) -> str:
@@ -470,18 +482,73 @@ class Agent:
             lines += ["", "하지 못한 조회:", *(f"- {line}" for line in state["refusals"])]
         if state.get("repair"):
             lines += ["", f"직전 답이 받아들여지지 않았습니다: {state['repair']}"]
+        if self._research_budget is not None:
+            from guide.research_claims import REPAIR
+
+            lines += ['', REPAIR]
         return "\n".join(lines)
 
     def _call(self, state: State, actions: tuple[str, ...]) -> dict:
+        from guide.model import GuideModel
+
         user = self._prompt(state, actions)
+        options = {}
+        if self._research_budget is not None:
+            self._research_budget.model(final=True)
+            if isinstance(self.model, GuideModel):
+                options['budget'] = self._research_budget
+            else:
+                self._research_budget.attempt()
         self.result.model_calls += 1
         self.result.prompts.append({"system": SYSTEM, "user": user, "actions": list(actions)})
         return self.model.decide(
             SYSTEM, user,
             _schema(actions, self._lookups.screen_dates,
                     citation_ids=tuple(dict.fromkeys(p.id for p in self._lookups.fetched.passages))),
-            timeout=self._remaining(),
+            timeout=self._remaining(), **options,
         )
+
+    def _research(self, state: State) -> State:
+        from copy import copy
+
+        from guide.deep_research import ResearchServiceUnavailable, research
+        from guide.research_budget import ResearchBudget
+
+        budget = ResearchBudget(clock=self.clock, deadline=self._started + self.deadline_s)
+        self._research_budget = budget
+        self._lookups.screen_dates = tuple(state['dates'])
+        # The runtime's live client is shared between requests. Bound a shallow
+        # request-local copy, retaining the same thread-safe HTTP connection pool.
+        self._lookups.live = copy(self.live)
+        # Nested SDK graphs install their own stream writer. Capture the outer
+        # channel now so both direct and delegated lookups reach public SSE.
+        writer = get_stream_writer()
+
+        def lookup(name, args):
+            remaining = budget.remaining()
+            if isinstance(self._lookups.live, LiveClient):
+                self._lookups.live._timeout = min(self.live._timeout, remaining)
+            writer(('step', {
+                'index': self._index, 'kind': name, 'inputs': args, 'status': 'running',
+                'reason': None, 'produced': [], 'summary': '', 'as_of': None,
+            }))
+            outcome = self._lookups.run(name, args)
+            self._step(name, outcome, writer=writer)
+            return outcome
+
+        try:
+            result = research(self.model, self._lookups, self._question,
+                              tuple(state['dates']), budget, lookup)
+        except ResearchServiceUnavailable:
+            return self._stop('failed', 'service_unreachable')
+        except ModelFailure as failure:
+            self.result.model_failure = failure.kind
+            return self._stop('failed', 'budget_exhausted' if failure.kind in
+                              ('deadline', 'budget') else 'model_failed')
+        finally:
+            self.result.model_calls = budget.model_calls
+        return {'route': 'answer', 'rounds': budget.lookups,
+                'partial': result.partial, 'refusals': [*state['refusals'], *result.refusals]}
 
     def _requested_alternatives(self) -> tuple[int, str] | None:
         # An explicitly dated replacement list has an authoritative API. A
@@ -579,7 +646,7 @@ class Agent:
         except ModelFailure as failure:
             self.result.model_failure = failure.kind
             return self._stop(
-                "failed", "budget_exhausted" if failure.kind == "deadline" else "model_failed"
+                "failed", "budget_exhausted" if failure.kind in ('deadline', 'budget') else "model_failed"
             )
         return {"draft": reply, "route": "verify"}
 
@@ -613,8 +680,16 @@ class Agent:
         behaviors = set(forbidden_check(draft["answer"], evidence)) & {
             "ALTERED_ORDER", "GRADE_MISLABEL"
         }
-        if unchecked or reasons or behaviors:
+        comparison = False
+        if self._research_budget is not None:
+            from guide.research_claims import REPAIR, unsupported_forecast
+
+            comparison = unsupported_forecast(draft['answer'], verdict.citations,
+                                               self._lookups, state['dates'])
+        if unchecked or reasons or behaviors or comparison:
             problems = []
+            if comparison:
+                problems.append(REPAIR)
             if unchecked:
                 problems.append(
                     f"혼잡 예보를 조회하지 않은 {', '.join(dict.fromkeys(unchecked))}의 혼잡을 말했습니다. "
