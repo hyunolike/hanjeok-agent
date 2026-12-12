@@ -47,9 +47,8 @@ and passes the isolated synthetic research check with 13,403 fixture places,
 The HTTP application's default is now deepagents for resolved multi-place/date
 questions; explicit GUIDE_RESEARCH_RUNTIME=langgraph restores the legacy route.
 Direct Agent construction and the existing evaluation runner retain their legacy
-default. Actual NVIDIA native-tool compatibility, quality and latency comparisons
-are not measured. No commit, push, PR or production deployment has run. The next
-optional work is a real-provider evaluation, then a separately authorized release.
+default. At that initial local completion, actual NVIDIA checks, commits and
+deployment had not run. The subsequently authorized operational work is below.
 
 ## Follow-up approved 2026-12-12
 
@@ -68,8 +67,11 @@ commit and deployment. This supersedes the previous local-only execution scope.
 - [x] Feature commits aabe9db/7e1b99d, PR #37 merged as 55e7b8f; all four CI
   jobs passed for the feature and merged main. Native amd64 CI memory check
   passed 50 repetitions, 512MiB/zero swap, kernel max 203.19MiB.
-- [ ] Publish generated 1.1.0 release and promote through the existing production path.
-- [ ] Verify the deployed revision, ready/status and public SSE responses.
+- [x] Publish generated 1.1.0 release and promote through the existing production path.
+  Release PR #38 merged as e4e358d, build 48978213619 and release 48978602944 passed.
+- [x] Render dep-dcekinavcj2c73cidpig live on e4e358d; ready/status200 and three
+  public actual NVIDIA questions passed source/SSE/CORS checks. See
+  [production evidence](reviews/2026-12-12-production.json).
 
 Initial five-case comparison and before/after date diagnostics are preserved.
 The initial comparison's strict warning-free score is 3/5 in each runtime;
@@ -78,3 +80,8 @@ description source warnings were not erased or silently rescored. The existing
 [actual release evidence](reviews/2026-12-12-release.md). The release workflow's
 PR-creation permission failure is handled with an operator-created PR from its
 generated branch, without broadening repository permissions.
+
+Completed: v1.1.0 is live. Automatic Render deployment was not observed after the
+production ref moved, so the same checked commit was explicitly deployed through
+the existing CLI. Source coverage weaknesses and provider failures in the original
+60-case run remain; this adoption does not claim complete answer quality.

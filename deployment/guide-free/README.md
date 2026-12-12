@@ -298,6 +298,14 @@ q37/벡터는 데이터 출처 질문에 장소 소개를 검색해 잘못 답�
 사용했다. 이 결과는 모든 답변의 정확성이나 Aura/Render 공개 배포 완료를 뜻하지 않는다.
 ## Deep Agents research (2026-12-12)
 
+2026-12-12 [v1.1.0](https://github.com/hyunolike/hanjeok-agent/releases/tag/v1.1.0)를
+기존 Render 서비스에 배포했다. 공개 API의 두 장소 비교, 두 날짜 비교와 일반 예보가
+실제 NVIDIA 응답과 필요한 인용으로 완료됐고 ready/status200과 CORS를 확인했다.
+[배포와 공개 SSE 기록](../../docs/features/deep-agents/reviews/2026-12-12-production.json).
+전체 품질 통과를 뜻하지는 않는다. 최초 60문항은 답변37/거절12/실패11이었고,
+등급 검증의 표기 오탐 수정 후 날짜 비교 10문항을 별도로 재검증해 모두 통과했다.
+최초 실패를 수정 후 점수로 덮어쓰지 않았다.
+
 `GUIDE_RESEARCH_RUNTIME=deepagents` (the application default) selects a bounded SDK research stage for
 questions resolved to multiple distinct places or dates. Single-place/date
 questions retain the existing executor. `langgraph` explicitly selects the
