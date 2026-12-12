@@ -60,6 +60,8 @@ commit and deployment. This supersedes the previous local-only execution scope.
 - [ ] Run bounded real-data smoke/quality checks, preserving failures and limits.
 - [x] Provider-discovered forecast-topic false positive: four regressions,
   full offline suite 584 passed / 43 deselected; real date comparison now passes.
+- [x] Full-set topic delimiter follow-up: twelve topic/grade cases cover ordinary
+  and full-width colons; full suite 592 passed / 43 deselected, lint/whitespace pass.
 - [ ] Commit, run repository CI and use the existing release/production path.
 - [ ] Verify the deployed revision, ready/status and public SSE responses.
 

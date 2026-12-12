@@ -16,7 +16,7 @@ from guide.scope import find_names
 REPAIR = (
     "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. "
     "조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. "
-    "확인하지 못한 날짜는 알 수 없다고만 쓰세요."
+    "확인하지 못한 날짜는 알 수 없다고만 쓰세요. "
     "각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 "
     "별도 요약 문장은 덧붙이지 마세요."
 )
@@ -39,7 +39,7 @@ def unsupported_forecast(answer: str, citations: tuple[str, ...], lookups, dates
     for sentence in re.split(r"[.!?。\n]", answer):
         # '혼잡 예보는 매우혼잡' states one grade. The topic's word 혼잡
         # must not be mistaken for a contradictory second grade.
-        grade_text = re.sub(r"혼잡\s*(?:예보|등급)(?:은|는)\s*", "", sentence)
+        grade_text = re.sub(r"혼잡\s*(?:예보|등급)\s*(?:은|는|[:：])\s*", "", sentence)
         grades = set(_GRADES.findall(grade_text.replace(" ", "")))
         if not grades and not _QUALITATIVE.search(sentence):
             continue

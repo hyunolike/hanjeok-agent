@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "image": "sha256:1713964b9e8cbe8be28000cdc3092c0b94ecc61ab38e779dcd75ffbfd9ad2695",
+  "architecture": "amd64",
+  "memory_limit_bytes": 536870912,
+  "swap_limit_bytes": 0,
+  "kernel_peak_bytes": null,
+  "sampled_peak_bytes": 326430720,
+  "sample_interval_ms": 20,
+  "repeated_questions": 5,
+  "fixture_places": 13403,
+  "scenarios": [
+    "ready",
+    "vector_search",
+    "graph_lookup",
+    "verified_sse",
+    "deepagents_parent_and_child_native_research",
+    "invalid_citations",
+    "same_visit_busy",
+    "visit_capacity"
+  ],
+  "external_inference": "mocked",
+  "database": "local Neo4j 5.26 in separate container",
+  "limitations": [
+    "No real NVIDIA/Aura call or 60-question quality evaluation",
+    "Synthetic names at production count; only 41 embedded fixture places",
+    "Sampled peak includes test instrumentation; not a concurrency benchmark"
+  ]
+}
