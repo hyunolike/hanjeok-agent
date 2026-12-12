@@ -120,6 +120,9 @@ def create_app(
     reports: ReportStore | None = None,
     max_concurrent: int | None = None,
 ) -> FastAPI:
+    research_runtime = os.environ.get('GUIDE_RESEARCH_RUNTIME', 'deepagents')
+    if research_runtime not in ('deepagents', 'langgraph'):
+        raise ValueError('GUIDE_RESEARCH_RUNTIME must be deepagents or langgraph')
     state: dict[str, Any] = {"runtime": runtime}
     reports = reports or ReportStore()
     admission = Admission(
@@ -257,6 +260,7 @@ def create_app(
                     strategy=strategy,
                     checkpointer=current.checkpointer,
                     callbacks=current.callbacks,
+                    research_runtime=research_runtime,
                 )
 
             if choice is not None:

@@ -5,8 +5,8 @@ Same provider, same pacing and same settings as the bench's answer model
 guide's numbers and the bench's incomparable. The difference is the schema: the
 bench always asks for an answer, the guide asks for a next action.
 
-No native tool calls. The schema's `action` is an enum, so a lookup that is not
-offered cannot be expressed, let alone attempted.
+Standard answers use a strict action schema. Bounded research additionally uses
+native tool calls through the same client, request pacer and failure categories.
 """
 
 from __future__ import annotations
@@ -82,7 +82,7 @@ class GuideModel:
             )
         return self._chat
 
-    def decide(self, system, user, schema, *, timeout):
+    def decide(self, system, user, schema, *, timeout, budget=None):
         """One structured object, retried for a rate limit or one unusable reply.
 
         The bench never retries, because a retried call would blur what one
@@ -96,7 +96,10 @@ class GuideModel:
         again = True
         while True:
             try:
-                return self._decide_once(system, user, schema, timeout=left())
+                options = {"timeout": left()}
+                if budget is not None:
+                    options['budget'] = budget
+                return self._decide_once(system, user, schema, **options)
             except ModelFailure as failure:
                 if failure.kind == "rate_limit" and waits and left() > waits[0] + 5:
                     self._sleep(waits.pop(0))
@@ -108,7 +111,7 @@ class GuideModel:
                 else:
                     raise
 
-    def _decide_once(self, system, user, schema, *, timeout):
+    def _decide_once(self, system, user, schema, *, timeout, budget=None):
         from langchain_core.messages import HumanMessage, SystemMessage
         from openai import APIError, LengthFinishReasonError
 
@@ -117,8 +120,12 @@ class GuideModel:
         try:
             request_pacer().wait(timeout=timeout)
             remaining = timeout - (time.monotonic() - started)
+            if budget is not None:
+                remaining = min(remaining, budget.remaining())
             if remaining <= 0:
                 raise PacingDeadline("no time left after pacing")
+            if budget is not None:
+                budget.attempt()
             result = chat.with_structured_output(
                 schema, method="json_schema", strict=True, include_raw=True
             ).invoke([SystemMessage(system), HumanMessage(user)], timeout=remaining)
@@ -129,8 +136,12 @@ class GuideModel:
         except APIError as error:
             # Only the category is kept. Provider messages can carry request
             # contents, and nothing downstream needs them.
+            if budget is not None:
+                budget.remaining()
             raise ModelFailure(diagnostic(ProviderFailure(error))["kind"]) from None
         reported = getattr(result.get("raw"), "usage_metadata", None) or {}
+        if budget is not None:
+            budget.remaining()
         self.usage["model_calls"] += 1
         self.usage["prompt_tokens"] += reported.get("input_tokens", 0)
         self.usage["completion_tokens"] += reported.get("output_tokens", 0)
@@ -138,6 +149,56 @@ class GuideModel:
         if not isinstance(parsed, dict) or result.get("parsing_error") is not None:
             raise ModelFailure("malformed")
         return parsed
+
+    def native(self, messages, tools, *, budget):
+        """Native tools for the research graph; retries share the request budget."""
+        waits, again = list(self._waits), True
+        while True:
+            try:
+                return self._native_once(messages, tools, budget=budget)
+            except ModelFailure as failure:
+                if failure.kind == 'rate_limit' and waits and budget.remaining() > waits[0] + 5:
+                    self._sleep(waits.pop(0))
+                elif failure.kind in UNUSABLE_REPLIES and again and budget.remaining() > 5:
+                    again = False
+                else:
+                    raise
+
+    def _native_once(self, messages, tools, *, budget):
+        from langchain_core.messages import AIMessage
+        from openai import APIError, LengthFinishReasonError
+        from pydantic import ValidationError
+
+        chat = self._client()
+        bound = chat.bind_tools(tools, parallel_tool_calls=False) if tools else chat
+        try:
+            request_pacer().wait(timeout=budget.remaining())
+            budget.attempt()
+            result = bound.invoke(messages, timeout=budget.remaining())
+        except PacingDeadline:
+            raise ModelFailure('deadline') from None
+        except LengthFinishReasonError:
+            raise ModelFailure('output_limit') from None
+        except APIError as error:
+            budget.remaining()
+            raise ModelFailure(diagnostic(ProviderFailure(error))['kind']) from None
+        except (ValidationError, ValueError, TypeError):
+            raise ModelFailure('malformed') from None
+        if not isinstance(result, AIMessage) or result.invalid_tool_calls:
+            raise ModelFailure('malformed')
+        budget.remaining()
+        finish = result.response_metadata.get('finish_reason')
+        if finish == 'length':
+            raise ModelFailure('output_limit')
+        if finish == 'content_filter' or result.additional_kwargs.get('refusal'):
+            raise ModelFailure('refusal')
+        if not result.tool_calls and not result.content:
+            raise ModelFailure('malformed')
+        reported = result.usage_metadata or {}
+        self.usage['model_calls'] += 1
+        self.usage['prompt_tokens'] += reported.get('input_tokens', 0)
+        self.usage['completion_tokens'] += reported.get('output_tokens', 0)
+        return result
 
     def decide_region(self, system, user, schema, *, timeout):
         """A single paced attempt; the daily batch owns persisted retry allowance."""

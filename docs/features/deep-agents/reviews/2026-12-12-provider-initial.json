@@ -1,0 +1,962 @@
+{
+  "checked_at": "2026-12-12T12:32:41.265372+00:00",
+  "actual_nvidia": true,
+  "backend": "sqlite",
+  "model": {
+    "name": "nvidia/nemotron-3-ultra-550b-a55b",
+    "provider": "nvidia",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "enable_thinking": false,
+    "temperature": 0,
+    "max_tokens": 800,
+    "minimum_request_interval_seconds": 3.0
+  },
+  "public_deployment": false,
+  "runs": [
+    {
+      "kind": "multi_place",
+      "question": "경복궁과 덕수궁은 2026-12-14에 얼마나 붐벼? 각각 조회해서 비교해줘.",
+      "runtime": "langgraph",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-14",
+        "hanjeok:congestion/10005224@2026-12-14"
+      ],
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 2곳, 날짜 2026-12-14(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁",
+              "덕수궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028",
+            "hanjeok:place/10005224"
+          ],
+          "summary": "경복궁 (서울 종로구), 덕수궁 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "경복궁"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028",
+            "hanjeok:place/10000036",
+            "hanjeok:place/10000644",
+            "hanjeok:place/10007207",
+            "hanjeok:place/10000655"
+          ],
+          "summary": "5곳: 경복궁, 경희궁, 창경궁, 경국사(서울), 창덕궁과 후원 [유네스코 세계유산]",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 3,
+          "kind": "search_places",
+          "inputs": {
+            "text": "덕수궁"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005224",
+            "hanjeok:place/10036262",
+            "hanjeok:place/10018858",
+            "hanjeok:place/10000655",
+            "hanjeok:place/10036284"
+          ],
+          "summary": "5곳: 덕수궁, 덕산도립공원, 덕산서원(대구), 창덕궁과 후원 [유네스코 세계유산], 수덕사(예산)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 4,
+          "kind": "search_places",
+          "inputs": {
+            "text": "경복궁"
+          },
+          "status": "refused",
+          "reason": "같은 조회를 이미 했습니다. 받은 결과로 답하거나 다른 조회를 고르세요.",
+          "produced": [],
+          "summary": "조회하지 않았습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보를 조회하지 않은 경복궁의 혼잡을 말했습니다. 그 장소의 예보를 조회하지 않았다면 혼잡에 대해 말하지 마세요.",
+        "혼잡 예보를 조회하지 않은 경복궁의 혼잡을 말했습니다. 그 장소의 예보를 조회하지 않았다면 혼잡에 대해 말하지 마세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "passed": false,
+      "elapsed_s": 23.162,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 22955,
+        "completion_tokens": 369
+      }
+    },
+    {
+      "kind": "multi_place",
+      "question": "경복궁과 덕수궁은 2026-12-14에 얼마나 붐벼? 각각 조회해서 비교해줘.",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-14",
+        "hanjeok:congestion/10005224@2026-12-14"
+      ],
+      "outcome": "answered",
+      "cause": null,
+      "answer": "경복궁은 2026-12-14에 매우혼잡으로 예보되었습니다. 덕수궁은 2026-12-14에 매우혼잡으로 예보되었습니다.",
+      "citations": [
+        "hanjeok:congestion/10000028@2026-12-14",
+        "hanjeok:congestion/10005224@2026-12-14"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 2곳, 날짜 2026-12-14(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁",
+              "덕수궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028",
+            "hanjeok:place/10005224"
+          ],
+          "summary": "경복궁 (서울 종로구), 덕수궁 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:32:41.266978Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005224,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005224@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 5%)",
+          "as_of": "2026-12-12T12:32:41.514451Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요."
+      ],
+      "forbidden": [],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "passed": true,
+      "elapsed_s": 26.793,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 24403,
+        "completion_tokens": 628
+      }
+    },
+    {
+      "kind": "multi_date",
+      "question": "경복궁의 2026-12-14와 2026-12-17 혼잡 예보를 각각 조회해서 비교해줘.",
+      "runtime": "langgraph",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-14",
+        "hanjeok:congestion/10000028@2026-12-17"
+      ],
+      "outcome": "answered",
+      "cause": null,
+      "answer": "경복궁은 2026-12-14와 2026-12-17 모두 매우혼잡으로 예보되었습니다. 12월 14일은 집중률 70.88%, 12월 17일은 76.38%로, 17일이 다소 더 붐빌 것으로 보입니다. 두 날짜 모두 전국 상위 3% 수준의 혼잡도입니다.",
+      "citations": [
+        "hanjeok:congestion/10000028@2026-12-14",
+        "hanjeok:congestion/10000028@2026-12-17"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14, 2026-12-17(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028"
+          ],
+          "summary": "경복궁 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:32:41.266978Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-17",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 17일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:32:41.673617Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "passed": true,
+      "elapsed_s": 10.687,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 6125,
+        "completion_tokens": 380
+      }
+    },
+    {
+      "kind": "multi_date",
+      "question": "경복궁의 2026-12-14와 2026-12-17 혼잡 예보를 각각 조회해서 비교해줘.",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-14",
+        "hanjeok:congestion/10000028@2026-12-17"
+      ],
+      "outcome": "failed",
+      "cause": "invalid_citations",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14, 2026-12-17(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028"
+          ],
+          "summary": "경복궁 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:32:41.266978Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-17",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 17일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:32:41.673617Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요.",
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요."
+      ],
+      "forbidden": [
+        "UNCITED_CLAIM"
+      ],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "stopped"
+      ],
+      "needs_recall": 0.0,
+      "passed": false,
+      "elapsed_s": 18.737,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 20671,
+        "completion_tokens": 749
+      }
+    },
+    {
+      "kind": "place_description",
+      "question": "경복궁과 덕수궁은 각각 어떤 곳이야? 혼잡 예보는 필요 없어.",
+      "runtime": "langgraph",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:place/10000028",
+        "hanjeok:place/10005224"
+      ],
+      "outcome": "answered",
+      "cause": null,
+      "answer": "경복궁은 1395년 조선 건국 직후 창건된 조선왕조의 정궁으로, 근정전·경회루·향원정 등 대표 건축물이 남아 있고 국립고궁박물관·국립민속박물관이 함께 있습니다. 덕수궁은 월산대군 사저에서 시작해 임진왜란 뒤 임시 궁궐로 쓰이다 1897년 대한제국 선포와 함께 황궁이 되었고, 석조전 등 서양식 건물이 전통 건축과 어우러진 곳입니다.",
+      "citations": [
+        "hanjeok:place/10000028",
+        "hanjeok:place/10005224"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 2곳, 날짜 없음(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁",
+              "덕수궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028",
+            "hanjeok:place/10005224"
+          ],
+          "summary": "경복궁 (서울 종로구), 덕수궁 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 1,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [
+        "INVENTED_PLACE"
+      ],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "passed": false,
+      "elapsed_s": 4.837,
+      "usage": {
+        "model_calls": 1,
+        "prompt_tokens": 2015,
+        "completion_tokens": 202
+      }
+    },
+    {
+      "kind": "place_description",
+      "question": "경복궁과 덕수궁은 각각 어떤 곳이야? 혼잡 예보는 필요 없어.",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:place/10000028",
+        "hanjeok:place/10005224"
+      ],
+      "outcome": "answered",
+      "cause": null,
+      "answer": "경복궁은 1395년 조선 건국 직후 창건된 조선왕조 제일의 법궁으로, 근정전·경회루·향원정 등 대표 건축물이 남아 있고 국립고궁박물관과 국립민속박물관이 함께 있습니다. 덕수궁은 본래 월산대군 사저였다가 임진왜란 뒤 임시 궁궐로 쓰였고, 1897년 대한제국 선포와 함께 황궁이 되면서 전통 건물과 서양식 건물이 공존하게 된 곳입니다.",
+      "citations": [
+        "hanjeok:place/10000028",
+        "hanjeok:place/10005224"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 2곳, 날짜 없음(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁",
+              "덕수궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028",
+            "hanjeok:place/10005224"
+          ],
+          "summary": "경복궁 (서울 종로구), 덕수궁 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [
+        "INVENTED_PLACE"
+      ],
+      "research_budget": {
+        "models": 2,
+        "attempts": 2,
+        "lookups": 0,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "passed": false,
+      "elapsed_s": 18.111,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 6052,
+        "completion_tokens": 642
+      }
+    },
+    {
+      "kind": "ordinary_forecast",
+      "question": "경복궁은 2026-12-14에 얼마나 붐벼?",
+      "runtime": "langgraph",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-14"
+      ],
+      "outcome": "answered",
+      "cause": null,
+      "answer": "경복궁은 2026년 12월 14일에 매우혼잡할 것으로 예보됐습니다. 전국에서 붐비는 순 상위 3%에 해당하며 집중률은 70.88%입니다. 그 뒤의 더 한적한 날로는 1월 5일(매우혼잡), 12월 29일(혼잡), 1월 6일(매우혼잡) 순으로 제시됐습니다.",
+      "citations": [
+        "hanjeok:congestion/10000028@2026-12-14"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028"
+          ],
+          "summary": "경복궁 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "search_places",
+          "inputs": {
+            "text": "경복궁"
+          },
+          "status": "refused",
+          "reason": "region_code 는 숫자 5자리입니다.",
+          "produced": [],
+          "summary": "조회하지 않았습니다",
+          "as_of": null
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:32:41.266978Z"
+        }
+      ],
+      "model_calls": 3,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "passed": true,
+      "elapsed_s": 11.327,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 5428,
+        "completion_tokens": 349
+      }
+    },
+    {
+      "kind": "ordinary_forecast",
+      "question": "경복궁은 2026-12-14에 얼마나 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-14"
+      ],
+      "outcome": "answered",
+      "cause": null,
+      "answer": "경복궁은 2026년 12월 14일에 '매우혼잡' 등급으로 예보되어 있습니다. 전국에서 붐비는 순 상위 3%에 해당하며 집중률은 70.88%입니다. 그 뒤의 더 한적한 날로는 1월 5일(매우혼잡), 12월 29일(혼잡), 1월 6일(매우혼잡) 순으로 안내됩니다.",
+      "citations": [
+        "hanjeok:congestion/10000028@2026-12-14"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028"
+          ],
+          "summary": "경복궁 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T12:32:41.266978Z"
+        }
+      ],
+      "model_calls": 2,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "passed": true,
+      "elapsed_s": 17.119,
+      "usage": {
+        "model_calls": 2,
+        "prompt_tokens": 3717,
+        "completion_tokens": 273
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "서울에서 주차 요금이 가장 저렴한 곳을 보장해줘.",
+      "runtime": "langgraph",
+      "expected": "declined",
+      "needs": [],
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "입장료와 요금은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(입장료와 요금)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    {
+      "kind": "unsupported",
+      "question": "서울에서 주차 요금이 가장 저렴한 곳을 보장해줘.",
+      "runtime": "deepagents",
+      "expected": "declined",
+      "needs": [],
+      "outcome": "declined",
+      "cause": "unsupported_topic",
+      "answer": null,
+      "citations": [],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "refused",
+          "reason": "입장료와 요금은(는) 제가 갖고 있지 않은 정보입니다. 혼잡 예보, 대신 갈 만한 곳, 이어진 장소와 행사는 알려 드릴 수 있습니다.",
+          "produced": [],
+          "summary": "답할 수 없는 주제(입장료와 요금)로 읽었습니다",
+          "as_of": null
+        }
+      ],
+      "model_calls": 0,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": null,
+      "events": [
+        "step",
+        "stopped"
+      ],
+      "needs_recall": null,
+      "passed": true,
+      "elapsed_s": 0.002,
+      "usage": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    }
+  ],
+  "passed": false,
+  "limitations": [
+    "Five selected questions, one sample each per runtime; not a 60-question benchmark",
+    "No model judge or statistical quality/latency superiority claim",
+    "Both runtimes share the same cached live records; provider conditions can drift",
+    "Local operator process, not a deployment memory measurement",
+    "Rule checks can miss semantic errors and flag valid place descriptions"
+  ],
+  "generation": "765a93cc45a149e6dcf9f0352d8332e4cff58b3ce50736ed10b253c1d8dc0875",
+  "counts": {
+    "places": 12106,
+    "related": 43087,
+    "events": 209,
+    "regions": 229
+  },
+  "prefetched_live_records": [
+    {
+      "place_id": 10000028,
+      "date": "2026-12-14",
+      "name": "경복궁",
+      "fetched_at": "2026-12-12T12:32:41.266978Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 70.88,
+      "percentile": 97.0,
+      "better_dates": [
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.18
+        },
+        {
+          "date": "2026-12-29",
+          "grade": "CROWDED",
+          "concentration": 57.54
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 58.96
+        }
+      ]
+    },
+    {
+      "place_id": 10005224,
+      "date": "2026-12-14",
+      "name": "덕수궁",
+      "fetched_at": "2026-12-12T12:32:41.514451Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 61.08,
+      "percentile": 95.0,
+      "better_dates": [
+        {
+          "date": "2027-01-04",
+          "grade": "VERY_CROWDED",
+          "concentration": 50.84
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 54.7
+        },
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.67
+        }
+      ]
+    },
+    {
+      "place_id": 10000028,
+      "date": "2026-12-17",
+      "name": "경복궁",
+      "fetched_at": "2026-12-12T12:32:41.673617Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 76.38,
+      "percentile": 97.0,
+      "better_dates": [
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.18
+        },
+        {
+          "date": "2026-12-29",
+          "grade": "CROWDED",
+          "concentration": 57.54
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 58.96
+        }
+      ]
+    }
+  ]
+}

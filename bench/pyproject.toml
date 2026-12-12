@@ -4,8 +4,8 @@ version = "0.1.0"
 description = "Does retrieval beat prompting the whole corpus, and at what size?"
 requires-python = ">=3.13"
 
-# Lower bounds only. Exact versions live in uv.lock, which is committed — pinning
-# twice means the two disagree the first time one is bumped.
+# Exact versions live in uv.lock. The Deep Agents harness is additionally pinned
+# here because its middleware configuration is verified against that SDK release.
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.32",
@@ -34,6 +34,7 @@ dependencies = [
     "mcp>=1.2",
     "langfuse>=3",
     "langgraph-checkpoint-sqlite>=2",
+    "deepagents==0.7.46",
 ]
 
 [project.scripts]

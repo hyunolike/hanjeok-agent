@@ -19,7 +19,7 @@ from uuid import uuid4
 
 
 def docker(*args, check=True):
-    result = subprocess.run(["docker", *args], capture_output=True, text=True)
+    result = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=180)
     if check and result.returncode:
         raise RuntimeError(result.stderr[-3000:])
     return result.stdout.strip()
@@ -100,6 +100,26 @@ def exercise(base, repetitions):
     events = frames(body)
     assert status == 200 and all(name != "answer" for name, _ in events)
     assert events[-1][1]["cause"] == "invalid_citations"
+    status, body = request(
+        base,
+        "/guide/ask",
+        {
+            "question": "2026-10-17 가람궁과 솔내 한옥마을의 예보를 비교해줘",
+            "visit_id": visit,
+        },
+    )
+    research_events = frames(body)
+    assert status == 200 and research_events[-1][0] == "done", body
+    assert sum(name in ("done", "stopped") for name, _ in research_events) == 1
+    assert any(
+        name == "step" and data["kind"] == "congestion" and data["status"] == "ok"
+        for name, data in research_events
+    ), body
+    assert any(
+        name == "answer"
+        and any(c["id"] == "hanjeok:congestion/101@2026-10-17" for c in data["citations"])
+        for name, data in research_events
+    ), body
     # Headers arrive before the synchronous model finishes. A second
     # request for the same visit must not enter the checkpointer.
     req = urllib.request.Request(
@@ -150,6 +170,7 @@ def verify(image, repetitions):
         "GUIDE_LIMIT_PER_VISITOR=200",
         "GUIDE_LIMIT_PER_DAY=300",
         "GUIDE_MAX_VISITS=8",
+        "GUIDE_RESEARCH_RUNTIME=deepagents",
     ]
     options = ["--network", network]
     for item in env:
@@ -189,7 +210,13 @@ def verify(image, repetitions):
             "--network-alias",
             "neo4j",
             "--memory",
-            "1536m",
+            "2g",
+            "--tmpfs",
+            "/data:rw,size=768m",
+            "--tmpfs",
+            "/logs:rw,size=16m",
+            "--tmpfs",
+            "/tmp:rw,exec,size=256m",
             "-e",
             "NEO4J_AUTH=neo4j/memory-check-only",
             "-e",
@@ -198,6 +225,12 @@ def verify(image, repetitions):
             "NEO4J_server_memory_heap_max__size=512m",
             "-e",
             "NEO4J_server_memory_pagecache_size=128m",
+            "-e",
+            "NEO4J_db_tx__log_rotation_size=16M",
+            "-e",
+            "NEO4J_db_tx__log_preallocate=false",
+            "-e",
+            "NEO4J_server_http_enabled=false",
             "neo4j:5.26",
         )
         docker(
@@ -224,6 +257,8 @@ def verify(image, repetitions):
             "512m",
             "--cpus",
             "1",
+            "--tmpfs",
+            "/tmp:rw,size=96m",
             "--network-alias",
             "api",
             "--entrypoint",
@@ -262,16 +297,18 @@ def verify(image, repetitions):
         assert not {"torch", "sentence-transformers", "ragas"} & set(installed)
         sample = json.loads(docker("exec", api, "cat", "/tmp/fixture-memory.json"))
         limit = int(docker("exec", api, "cat", "/sys/fs/cgroup/memory.max"))
+        swap_limit = int(docker("exec", api, "cat", "/sys/fs/cgroup/memory.swap.max"))
         peak_raw = docker("exec", api, "cat", "/sys/fs/cgroup/memory.peak", check=False)
         peak = int(peak_raw) if peak_raw.isdigit() else None
         oom = docker("inspect", "--format", "{{.State.OOMKilled}}", api)
-        assert limit == 512 * 1024 * 1024 and oom == "false"
+        assert limit == 512 * 1024 * 1024 and swap_limit == 0 and oom == "false"
         assert sample["sampled_peak_bytes"] < limit
         return {
             "status": "passed",
             "image": docker("image", "inspect", "--format", "{{.Id}}", image),
             "architecture": docker("image", "inspect", "--format", "{{.Architecture}}", image),
             "memory_limit_bytes": limit,
+            "swap_limit_bytes": swap_limit,
             "kernel_peak_bytes": peak,
             **sample,
             "repeated_questions": repetitions,
@@ -281,6 +318,7 @@ def verify(image, repetitions):
                 "vector_search",
                 "graph_lookup",
                 "verified_sse",
+                "deepagents_parent_and_child_native_research",
                 "invalid_citations",
                 "same_visit_busy",
                 "visit_capacity",
@@ -294,6 +332,8 @@ def verify(image, repetitions):
             ],
         }
     except BaseException:
+        print(docker("logs", graph, check=False)[-3000:])
+        print(docker("inspect", "--format", "{{json .State}}", graph, check=False))
         print(docker("logs", api, check=False)[-3000:])
         raise
     finally:

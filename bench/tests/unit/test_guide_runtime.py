@@ -114,3 +114,11 @@ def test_bench_rejects_incompatible_vectors_before_retrieval(monkeypatch, operat
             runtime.ask("question", "wiki", "graph")
         else:
             runtime.corpus_context("wiki")
+def test_research_runtime_configuration_is_validated_at_app_creation(monkeypatch):
+    import pytest
+
+    from guide.api import create_app
+
+    monkeypatch.setenv('GUIDE_RESEARCH_RUNTIME', 'typo')
+    with pytest.raises(ValueError, match='GUIDE_RESEARCH_RUNTIME'):
+        create_app(origins=['http://localhost'])

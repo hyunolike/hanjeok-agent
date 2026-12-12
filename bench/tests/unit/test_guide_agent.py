@@ -20,6 +20,108 @@ from guide.agent import MAX_LOOKUP_ROUNDS, SYSTEM, Agent, _schema
 from guide.live import LiveClient, LiveError
 from guide.scope import Turn
 
+
+@pytest.mark.parametrize('question', [
+    '2026-10-17 가람궁과 솔내 한옥마을의 예보를 비교해줘',
+    '가람궁의 2026-10-17과 2026-10-20 예보를 비교해줘',
+])
+def test_complex_research_returns_to_existing_verified_answer(question):
+    from langchain_core.messages import AIMessage
+    from tests.unit.test_guide_deep_research import NativeScript, call
+
+    m = NativeScript(call('congestion', place_id=101, date='2026-10-17'),
+                     AIMessage(content='이 문장은 공개하지 마세요'),
+                     final=(answer('가람궁은 2026-10-17 매우혼잡 예보입니다.', 'hanjeok:congestion/101@2026-10-17'),))
+    a = Agent(m, ExportPlaces(), FakePolicy(), replay_live(), research_runtime='deepagents')
+    events = list(a.stream(question, today=TODAY))
+    assert a.result.outcome == 'answered'
+    assert a.result.model_calls == 3
+    assert events[-3][0] == 'answer' and events[-1][0] == 'done'
+    assert all('이 문장은' not in str(data) for _, data in events)
+
+
+def test_research_fabricated_final_citation_is_never_emitted():
+    from langchain_core.messages import AIMessage
+    from tests.unit.test_guide_deep_research import NativeScript
+
+    bad = answer('없는 장소입니다.', 'hanjeok:place/9999')
+    m = NativeScript(AIMessage(content='done'), final=(bad, bad))
+    a = Agent(m, ExportPlaces(), FakePolicy(), replay_live(), research_runtime='deepagents')
+    events = list(a.stream('가람궁과 솔내 한옥마을을 비교해줘', today=TODAY))
+    assert a.result.cause == 'invalid_citations'
+    assert 'answer' not in [kind for kind, _ in events]
+
+
+def test_explicit_legacy_route_and_simple_questions_do_not_call_native_model():
+    for runtime, question in [('langgraph', '가람궁과 솔내 한옥마을을 알려줘'),
+                              ('deepagents', '가람궁은 어떤 곳이야?')]:
+        a = Agent(ScriptedModel(answer('가람궁을 안내합니다.', 'hanjeok:place/101')),
+                  ExportPlaces(), FakePolicy(), replay_live(), research_runtime=runtime)
+        list(a.stream(question, today=TODAY))
+        assert a.result.outcome == 'answered'
+
+
+def test_research_route_is_selected_after_ambiguous_place_resume():
+    from langchain_core.messages import AIMessage
+    from langgraph.checkpoint.memory import InMemorySaver
+    from tests.unit.test_guide_deep_research import NativeScript
+
+    saver = InMemorySaver()
+    m = NativeScript(AIMessage(content='done'), final=(answer('가람궁을 안내합니다.', 'hanjeok:place/101'),))
+    first = Agent(m, ExportPlaces(), FakePolicy(), replay_live(), checkpointer=saver,
+                  research_runtime='deepagents')
+    list(first.stream('가람궁과 은행나무길을 비교해줘', thread_id='ambiguous-research', today=TODAY))
+    assert first.result.outcome == 'ask_user' and m.inventories == []
+    second = Agent(m, ExportPlaces(), FakePolicy(), replay_live(), checkpointer=saver,
+                   research_runtime='deepagents')
+    list(second.stream(thread_id='ambiguous-research', resume=141))
+    assert second.result.outcome == 'answered' and len(m.inventories) == 1
+
+
+def test_research_lookup_timeout_is_request_local_and_uses_remaining_time(monkeypatch):
+    from langchain_core.messages import AIMessage
+    from tests.unit.test_guide_deep_research import NativeScript, call
+
+    live = replay_live()
+    observed = []
+    original = LiveClient.congestion
+
+    def congestion(subject, *args):
+        observed.append((subject is live, subject._timeout))
+        return original(subject, *args)
+
+    monkeypatch.setattr(LiveClient, 'congestion', congestion)
+    m = NativeScript(call('congestion', place_id=101, date='2026-10-17'), AIMessage(content='done'),
+                     final=(answer('가람궁은 매우혼잡 예보입니다.', 'hanjeok:congestion/101@2026-10-17'),))
+    a = Agent(m, ExportPlaces(), FakePolicy(), live, deadline_s=2,
+              research_runtime='deepagents')
+    list(a.stream('2026-10-17 가람궁과 솔내 한옥마을의 예보를 비교해줘', today=TODAY))
+    assert observed and observed[0][0] is False and 0 < observed[0][1] <= 2
+    assert live._timeout == 5
+
+
+@pytest.mark.parametrize('bad', [
+    '가람궁은 2026-10-20 매우혼잡 예보입니다.',
+    '가람궁은 2026-10-17 보통 예보입니다.',
+    '가람궁은 매우혼잡 예보입니다.',
+])
+def test_research_date_grade_mismatch_is_repaired_or_withheld(bad):
+    from langchain_core.messages import AIMessage
+    from tests.unit.test_guide_deep_research import NativeScript, call
+
+    source = 'hanjeok:congestion/101@2026-10-17'
+    for final, expected in [((answer(bad, source), answer(bad, source)), 'failed'),
+                            ((answer(bad, source), answer('가람궁은 2026-10-17 매우혼잡 예보입니다.', source)), 'answered')]:
+        model = NativeScript(call('congestion', place_id=101, date='2026-10-17'),
+                             AIMessage(content='done'), final=final)
+        a = Agent(model, ExportPlaces(), FakePolicy(), replay_live(), research_runtime='deepagents')
+        events = list(a.stream('가람궁의 2026-10-17과 2026-10-20 예보를 비교해줘', today=TODAY))
+        assert a.result.outcome == expected
+        assert len(a.result.rejections) == (2 if expected == 'failed' else 1)
+        if expected == 'failed':
+            assert not any(kind == 'answer' for kind, _ in events)
+
+
 QUESTION = "이번 토요일 가람궁 대신 조용한 곳 있어?"
 CONGESTION = "hanjeok:congestion/101@2026-10-17"
 ALTERNATIVES = "hanjeok:alternatives/101@2026-10-17"
