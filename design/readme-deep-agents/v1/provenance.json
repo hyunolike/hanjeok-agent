@@ -1,0 +1,46 @@
+{
+  "created": "2026-12-12",
+  "tool": "OpenAI built-in image_gen.imagegen",
+  "prompt": "prompt.txt",
+  "original_generated_file": "/Users/hyuno/.codex/generated_images/01a20dc2-9871-7742-803c-e55502650cc5/exec-edd963df-a39c-4e47-a63b-f69b0387d1aa.png",
+  "asset": "docs/images/guide/deep-agents-evolution.png",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "sha256": "d0943097ec2007c527309da372d6c6260354a9630987d8d97476905e1f3e2187",
+  "inputs": [
+    "design/guide-character/v1/found.png",
+    "design/readme-deep-agents/v1/logo-reference.png"
+  ],
+  "review": "Visually inspected: one parent and one optional child; existing loop and LangGraph retained; shared evidence, verification, SSE, SQLite and NVIDIA; no performance claims. Labels are schematic, not an execution trace. Raster logos are generated approximations; the adjacent SVG legend uses original source geometry/colors.",
+  "logo_sources": {
+    "deepagents": {
+      "url": "https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/6a99426424dccd963982134c_Deep%20Agents_OSS%20Lockup_light%201.svg",
+      "terms": "https://www.langchain.com/brand-assets"
+    },
+    "langgraph": {
+      "url": "https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/6a994264a64b3afcdd880f6b_LangGraph_OSS%20Lockup_light%201.svg",
+      "terms": "https://www.langchain.com/brand-assets"
+    },
+    "fastapi,nvidia,python,nextjs": {
+      "source": "frontend/src/components/intro/tech-logos.ts",
+      "upstream": "simple-icons 16.35.0",
+      "license": "CC0"
+    },
+    "sqlite": {
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/16.35.0/icons/sqlite.svg",
+      "license": "CC0"
+    }
+  },
+  "exact_svg_legend": "docs/images/guide/tech-logos.svg",
+  "source_svg_hashes": {
+    "deepagents.svg": "ec4ff2c4836d51f2a178bfab908877cadc285105b616f55fe0d5f9e4ebdb23a6",
+    "fastapi.svg": "872d9870942ac89a968d507e933494bda03e8b904628321c79b59812330231c5",
+    "langgraph.svg": "b58edf515d14b545e2be74cfeca47c215b565719c74261a63029435576dfd272",
+    "nextjs.svg": "e86247f96b846da4319af21d6c3ef9b9f53ee4ff5c0957f09efc2a0cabe03a03",
+    "nvidia.svg": "bcc84cc76ca1ee5a905589b25f079c3c5054572721478bb71451f3a36c306909",
+    "python.svg": "1ff1c967d975ae2fdd978fb1c149498b84d49883937470e401f833a826086499",
+    "sqlite.svg": "71d4153bc9661dfe6b92dad70f737ec2b6c7c839311e502b4ca66fe664fe12b6"
+  }
+}

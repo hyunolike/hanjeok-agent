@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-12",
+  "scope": "README documentation and illustration only",
+  "local_links_checked": 412,
+  "broken_local_links": [],
+  "historical_hash_checks": [
+    {
+      "source": "README.md",
+      "original_and_archive_hashes_match": true
+    },
+    {
+      "source": "README.ko.md",
+      "original_and_archive_hashes_match": true
+    },
+    {
+      "source": "README.ja.md",
+      "original_and_archive_hashes_match": true
+    },
+    {
+      "source": "README.zh.md",
+      "original_and_archive_hashes_match": true
+    },
+    {
+      "source": "docs/deploy.md",
+      "original_and_archive_hashes_match": true
+    }
+  ],
+  "language_readmes": 4,
+  "shared_mermaid_diagrams": 2,
+  "mermaid_validation": "Rendered both shared diagrams with Mermaid CLI; see separate command output.",
+  "png_dimensions": [
+    1536,
+    1024
+  ],
+  "png_bytes": 1942397,
+  "svg_xml_and_provenance_hashes": "passed",
+  "visual_review": "Generated 3D image and exact SVG logo legend inspected",
+  "runtime_tests": "Not rerun for documentation-only changes; README labels prior runtime evidence by date and scope.",
+  "whitespace": "git diff --check passed"
+}
