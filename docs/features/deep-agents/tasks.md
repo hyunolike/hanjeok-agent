@@ -57,15 +57,24 @@ The user requested proceeding with the remaining real-provider verification,
 commit and deployment. This supersedes the previous local-only execution scope.
 
 - [x] Check real NVIDIA native-tool compatibility using the existing account.
-- [ ] Run bounded real-data smoke/quality checks, preserving failures and limits.
+- [x] Initial actual 60-case run: answered 37 / declined 12 / failed 11,
+  strict success 37/60; the original failed result is preserved. Only 10 cases
+  selected research. Final fixed date-only actual rerun passed 10/10; not blended
+  into the original score. Existing policy/related-source weaknesses remain.
 - [x] Provider-discovered forecast-topic false positive: four regressions,
   full offline suite 584 passed / 43 deselected; real date comparison now passes.
 - [x] Full-set topic delimiter follow-up: twelve topic/grade cases cover ordinary
   and full-width colons; full suite 592 passed / 43 deselected, lint/whitespace pass.
-- [ ] Commit, run repository CI and use the existing release/production path.
+- [x] Feature commits aabe9db/7e1b99d, PR #37 merged as 55e7b8f; all four CI
+  jobs passed for the feature and merged main. Native amd64 CI memory check
+  passed 50 repetitions, 512MiB/zero swap, kernel max 203.19MiB.
+- [ ] Publish generated 1.1.0 release and promote through the existing production path.
 - [ ] Verify the deployed revision, ready/status and public SSE responses.
 
 Initial five-case comparison and before/after date diagnostics are preserved.
 The initial comparison's strict warning-free score is 3/5 in each runtime;
 description source warnings were not erased or silently rescored. The existing
-60-question set is now running against actual NVIDIA, SQLite and Hanjeok data.
+60-question set and final date-only follow-up have completed. See
+[actual release evidence](reviews/2026-12-12-release.md). The release workflow's
+PR-creation permission failure is handled with an operator-created PR from its
+generated branch, without broadening repository permissions.

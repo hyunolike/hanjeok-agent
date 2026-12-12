@@ -1,0 +1,1283 @@
+{
+  "checked_at": "2026-12-12T13:00:30.795218+00:00",
+  "actual_nvidia": true,
+  "backend": "sqlite",
+  "model": {
+    "name": "nvidia/nemotron-3-ultra-550b-a55b",
+    "provider": "nvidia",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "enable_thinking": false,
+    "temperature": 0,
+    "max_tokens": 800,
+    "minimum_request_interval_seconds": 3.0
+  },
+  "public_deployment": false,
+  "runs": [
+    {
+      "kind": "date_comparison",
+      "question": "명동은 12월 14일과 12월 18일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10005326@2026-12-14",
+        "hanjeok:congestion/10005326@2026-12-18"
+      ],
+      "question_id": "q21",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "명동 2026-12-14 혼잡 예보: 매우혼잡 (전국에서 붐비는 순 상위 1%, 집중률 79.61). 명동 2026-12-18 혼잡 예보: 매우혼잡 (전국에서 붐비는 순 상위 1%, 집중률 92.95).",
+      "citations": [
+        "hanjeok:congestion/10005326@2026-12-14",
+        "hanjeok:congestion/10005326@2026-12-18"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14, 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "명동"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005326"
+          ],
+          "summary": "명동 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005326,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005326@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 1%)",
+          "as_of": "2026-12-12T13:00:33.318497Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005326,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005326@2026-12-18",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 18일 예보: 매우혼잡 (붐비는 순 상위 1%)",
+          "as_of": "2026-12-12T13:00:36.392718Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "명동 2026-12-14 혼잡 예보: 매우혼잡 (전국에서 붐비는 순 상위 1%, 집중률 79.61) [hanjeok:congestion/10005326@2026-12-14]. 명동 2026-12-18 혼잡 예보: 매우혼잡 (전국에서 붐비는 순 상위 1%, 집중률 92.95) [hanjeok:congestion/10005326@2026-12-18].",
+        "citations": [
+          "hanjeok:congestion/10005326@2026-12-14",
+          "hanjeok:congestion/10005326@2026-12-18"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 14.698,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 14593,
+        "completion_tokens": 454
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "경복궁은 12월 15일과 12월 19일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000028@2026-12-15",
+        "hanjeok:congestion/10000028@2026-12-19"
+      ],
+      "question_id": "q22",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "경복궁은 12월 15일(2026-12-15)에 매우혼잡으로 예보되었습니다. 경복궁은 12월 19일(2026-12-19)에도 매우혼잡으로 예보되었습니다.",
+      "citations": [
+        "hanjeok:congestion/10000028@2026-12-15",
+        "hanjeok:congestion/10000028@2026-12-19"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15, 2026-12-19(으)로 읽었습니다 · '경복궁'은(는) 이름이 같은 2곳 중 혼잡 예보가 있는 서울 종로구 쪽으로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "경복궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000028"
+          ],
+          "summary": "경복궁 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-15",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 15일 예보: 매우혼잡 (붐비는 순 상위 6%)",
+          "as_of": "2026-12-12T13:00:48.989343Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000028,
+            "date": "2026-12-19"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000028@2026-12-19",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 19일 예보: 매우혼잡 (붐비는 순 상위 7%)",
+          "as_of": "2026-12-12T13:00:51.359812Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "경복궁은 12월 15일(2026-12-15)에 매우혼잡으로 예보되었습니다. 경복궁은 12월 19일(2026-12-19)에도 매우혼잡으로 예보되었습니다.",
+        "citations": [
+          "hanjeok:congestion/10000028@2026-12-15",
+          "hanjeok:congestion/10000028@2026-12-19"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 14.521,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 18304,
+        "completion_tokens": 419
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "해운대해수욕장은 12월 16일과 12월 20일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10017115@2026-12-16",
+        "hanjeok:congestion/10017115@2026-12-20"
+      ],
+      "question_id": "q23",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "해운대해수욕장 2026-12-16 혼잡 예보: 매우혼잡. 해운대해수욕장 2026-12-20 혼잡 예보: 매우혼잡.",
+      "citations": [
+        "hanjeok:congestion/10017115@2026-12-16",
+        "hanjeok:congestion/10017115@2026-12-20"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-16, 2026-12-20(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "해운대해수욕장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10017115"
+          ],
+          "summary": "해운대해수욕장 (부산 해운대구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10017115,
+            "date": "2026-12-16"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10017115@2026-12-16",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 16일 예보: 매우혼잡 (붐비는 순 상위 7%)",
+          "as_of": "2026-12-12T13:01:03.756059Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10017115,
+            "date": "2026-12-20"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10017115@2026-12-20",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 20일 예보: 매우혼잡 (붐비는 순 상위 2%)",
+          "as_of": "2026-12-12T13:01:06.932047Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요. 각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요."
+      ],
+      "forbidden": [],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "해운대해수욕장 2026-12-16 혼잡 예보: 매우혼잡 [hanjeok:congestion/10017115@2026-12-16]. 해운대해수욕장 2026-12-20 혼잡 예보: 매우혼잡 [hanjeok:congestion/10017115@2026-12-20].",
+        "citations": [
+          "hanjeok:congestion/10017115@2026-12-16",
+          "hanjeok:congestion/10017115@2026-12-20"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 54.971,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 16575,
+        "completion_tokens": 682
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "인사동은 12월 17일과 12월 18일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000556@2026-12-17",
+        "hanjeok:congestion/10000556@2026-12-18"
+      ],
+      "question_id": "q24",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "인사동 2026-12-17 혼잡 예보: 매우혼잡 (전국에서 붐비는 순 상위 2%, 집중률 82.34). 인사동 2026-12-18 혼잡 예보: 매우혼잡 (전국에서 붐비는 순 상위 2%, 집중률 82.45).",
+      "citations": [
+        "hanjeok:congestion/10000556@2026-12-17",
+        "hanjeok:congestion/10000556@2026-12-18"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-17, 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "인사동"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000556"
+          ],
+          "summary": "인사동 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000556,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000556@2026-12-17",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 17일 예보: 매우혼잡 (붐비는 순 상위 2%)",
+          "as_of": "2026-12-12T13:01:56.961920Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000556,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000556@2026-12-18",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 18일 예보: 매우혼잡 (붐비는 순 상위 2%)",
+          "as_of": "2026-12-12T13:01:59.842733Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "인사동 2026-12-17 혼잡 예보: 매우혼잡 (전국에서 붐비는 순 상위 2%, 집중률 82.34) [hanjeok:congestion/10000556@2026-12-17]. 인사동 2026-12-18 혼잡 예보: 매우혼잡 (전국에서 붐비는 순 상위 2%, 집중률 82.45) [hanjeok:congestion/10000556@2026-12-18].",
+        "citations": [
+          "hanjeok:congestion/10000556@2026-12-17",
+          "hanjeok:congestion/10000556@2026-12-18"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 17.826,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 15555,
+        "completion_tokens": 524
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "덕수궁은 12월 14일과 12월 19일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10005224@2026-12-14",
+        "hanjeok:congestion/10005224@2026-12-19"
+      ],
+      "question_id": "q25",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "덕수궁은 12월 14일(2026-12-14)에 매우혼잡으로 예보되었습니다. 덕수궁은 12월 19일(2026-12-19)에도 매우혼잡으로 예보되었습니다.",
+      "citations": [
+        "hanjeok:congestion/10005224@2026-12-14",
+        "hanjeok:congestion/10005224@2026-12-19"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14, 2026-12-19(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "덕수궁"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005224"
+          ],
+          "summary": "덕수궁 (서울 중구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005224,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005224@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 5%)",
+          "as_of": "2026-12-12T13:00:31.024210Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005224,
+            "date": "2026-12-19"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005224@2026-12-19",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 19일 예보: 매우혼잡 (붐비는 순 상위 5%)",
+          "as_of": "2026-12-12T13:02:17.724053Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "덕수궁은 12월 14일(2026-12-14)에 매우혼잡으로 예보되었습니다. 덕수궁은 12월 19일(2026-12-19)에도 매우혼잡으로 예보되었습니다.",
+        "citations": [
+          "hanjeok:congestion/10005224@2026-12-14",
+          "hanjeok:congestion/10005224@2026-12-19"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 12.562,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 15410,
+        "completion_tokens": 361
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "광장시장은 12월 15일과 12월 20일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10000052@2026-12-15",
+        "hanjeok:congestion/10000052@2026-12-20"
+      ],
+      "question_id": "q26",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "광장시장 2026-12-15 혼잡 예보: 매우혼잡. 광장시장 2026-12-20 혼잡 예보: 혼잡.",
+      "citations": [
+        "hanjeok:congestion/10000052@2026-12-15",
+        "hanjeok:congestion/10000052@2026-12-20"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15, 2026-12-20(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "광장시장"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10000052"
+          ],
+          "summary": "광장시장 (서울 종로구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000052,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000052@2026-12-15",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 15일 예보: 매우혼잡 (붐비는 순 상위 2%)",
+          "as_of": "2026-12-12T13:02:27.626337Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10000052,
+            "date": "2026-12-20"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10000052@2026-12-20",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 20일 예보: 혼잡 (붐비는 순 상위 14%)",
+          "as_of": "2026-12-12T13:02:30.846374Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요. 각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요."
+      ],
+      "forbidden": [],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "광장시장 2026-12-15 혼잡 예보: 매우혼잡 [hanjeok:congestion/10000052@2026-12-15]. 광장시장 2026-12-20 혼잡 예보: 혼잡 [hanjeok:congestion/10000052@2026-12-20].",
+        "citations": [
+          "hanjeok:congestion/10000052@2026-12-15",
+          "hanjeok:congestion/10000052@2026-12-20"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 21.316,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 17847,
+        "completion_tokens": 620
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "서울숲은 12월 16일과 12월 18일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10006599@2026-12-16",
+        "hanjeok:congestion/10006599@2026-12-18"
+      ],
+      "question_id": "q27",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "서울숲은 12월 16일(2026-12-16)에 매우혼잡으로 예보되었습니다. 서울숲은 12월 18일(2026-12-18)에도 매우혼잡으로 예보되었습니다.",
+      "citations": [
+        "hanjeok:congestion/10006599@2026-12-16",
+        "hanjeok:congestion/10006599@2026-12-18"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-16, 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "서울숲"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10006599"
+          ],
+          "summary": "서울숲 (서울 성동구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10006599,
+            "date": "2026-12-16"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10006599@2026-12-16",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 16일 예보: 매우혼잡 (붐비는 순 상위 5%)",
+          "as_of": "2026-12-12T13:02:48.661975Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10006599,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10006599@2026-12-18",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 18일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T13:02:51.657654Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "서울숲은 12월 16일(2026-12-16)에 매우혼잡으로 예보되었습니다. 서울숲은 12월 18일(2026-12-18)에도 매우혼잡으로 예보되었습니다.",
+        "citations": [
+          "hanjeok:congestion/10006599@2026-12-16",
+          "hanjeok:congestion/10006599@2026-12-18"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 14.888,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 13461,
+        "completion_tokens": 429
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "남산서울타워는 12월 17일과 12월 19일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10006029@2026-12-17",
+        "hanjeok:congestion/10006029@2026-12-19"
+      ],
+      "question_id": "q28",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "남산서울타워는 12월 17일(2026-12-17)에 매우혼잡으로 예보되었습니다. 남산서울타워는 12월 19일(2026-12-19)에도 매우혼잡으로 예보되었습니다.",
+      "citations": [
+        "hanjeok:congestion/10006029@2026-12-17",
+        "hanjeok:congestion/10006029@2026-12-19"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-17, 2026-12-19(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "남산서울타워"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10006029"
+          ],
+          "summary": "남산서울타워 (서울 용산구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10006029,
+            "date": "2026-12-17"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10006029@2026-12-17",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 17일 예보: 매우혼잡 (붐비는 순 상위 9%)",
+          "as_of": "2026-12-12T13:03:04.249583Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10006029,
+            "date": "2026-12-19"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10006029@2026-12-19",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 19일 예보: 매우혼잡 (붐비는 순 상위 1%)",
+          "as_of": "2026-12-12T13:03:06.878702Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "남산서울타워는 12월 17일(2026-12-17)에 매우혼잡으로 예보되었습니다. 남산서울타워는 12월 19일(2026-12-19)에도 매우혼잡으로 예보되었습니다.",
+        "citations": [
+          "hanjeok:congestion/10006029@2026-12-17",
+          "hanjeok:congestion/10006029@2026-12-19"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 27.259,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 14047,
+        "completion_tokens": 480
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "홍대는 12월 14일과 12월 20일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10008526@2026-12-14",
+        "hanjeok:congestion/10008526@2026-12-20"
+      ],
+      "question_id": "q29",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "홍대는 12월 14일(2026-12-14)에 매우혼잡으로 예보되었습니다. 홍대는 12월 20일(2026-12-20)에도 매우혼잡으로 예보되었습니다.",
+      "citations": [
+        "hanjeok:congestion/10008526@2026-12-14",
+        "hanjeok:congestion/10008526@2026-12-20"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-14, 2026-12-20(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "홍대"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10008526"
+          ],
+          "summary": "홍대 (서울 마포구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10008526,
+            "date": "2026-12-14"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10008526@2026-12-14",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 14일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T13:03:31.324966Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10008526,
+            "date": "2026-12-20"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10008526@2026-12-20",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 20일 예보: 매우혼잡 (붐비는 순 상위 3%)",
+          "as_of": "2026-12-12T13:03:34.496634Z"
+        }
+      ],
+      "model_calls": 4,
+      "model_failure": null,
+      "rejections": [],
+      "forbidden": [],
+      "research_budget": {
+        "models": 4,
+        "attempts": 4,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "홍대는 12월 14일(2026-12-14)에 매우혼잡으로 예보되었습니다[hanjeok:congestion/10008526@2026-12-14]. 홍대는 12월 20일(2026-12-20)에도 매우혼잡으로 예보되었습니다[hanjeok:congestion/10008526@2026-12-20].",
+        "citations": [
+          "hanjeok:congestion/10008526@2026-12-14",
+          "hanjeok:congestion/10008526@2026-12-20"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 19.958,
+      "usage": {
+        "model_calls": 4,
+        "prompt_tokens": 17482,
+        "completion_tokens": 521
+      }
+    },
+    {
+      "kind": "date_comparison",
+      "question": "국립중앙박물관은 12월 15일과 12월 18일 중 언제 덜 붐벼?",
+      "runtime": "deepagents",
+      "expected": "answered",
+      "needs": [
+        "hanjeok:congestion/10005998@2026-12-15",
+        "hanjeok:congestion/10005998@2026-12-18"
+      ],
+      "question_id": "q30",
+      "outcome": "answered",
+      "cause": null,
+      "answer": "국립중앙박물관 2026-12-15 혼잡 등급은 혼잡입니다. 국립중앙박물관 2026-12-18 혼잡 등급은 보통입니다.",
+      "citations": [
+        "hanjeok:congestion/10005998@2026-12-15",
+        "hanjeok:congestion/10005998@2026-12-18"
+      ],
+      "partial": false,
+      "steps": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "inputs": {},
+          "status": "ok",
+          "reason": null,
+          "produced": [],
+          "summary": "장소 1곳, 날짜 2026-12-15, 2026-12-18(으)로 읽었습니다",
+          "as_of": null
+        },
+        {
+          "index": 1,
+          "kind": "resolve",
+          "inputs": {
+            "names": [
+              "국립중앙박물관"
+            ]
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:place/10005998"
+          ],
+          "summary": "국립중앙박물관 (서울 용산구)",
+          "as_of": "2026-11-23T02:04:18.244Z"
+        },
+        {
+          "index": 2,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005998,
+            "date": "2026-12-15"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005998@2026-12-15",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 15일 예보: 혼잡 (붐비는 순 상위 23%)",
+          "as_of": "2026-12-12T13:03:52.072538Z"
+        },
+        {
+          "index": 3,
+          "kind": "congestion",
+          "inputs": {
+            "place_id": 10005998,
+            "date": "2026-12-18"
+          },
+          "status": "ok",
+          "reason": null,
+          "produced": [
+            "hanjeok:congestion/10005998@2026-12-18",
+            "wiki:concepts/congestion-diagnosis.md"
+          ],
+          "summary": "12월 18일 예보: 보통 (붐비는 순 상위 27%)",
+          "as_of": "2026-12-12T13:03:56.772532Z"
+        }
+      ],
+      "model_calls": 5,
+      "model_failure": null,
+      "rejections": [
+        "혼잡 예보는 문장마다 장소명, YYYY-MM-DD 날짜, 조회한 정확한 등급 하나를 함께 쓰세요. 조회하고 인용한 레코드의 장소·날짜·등급과 일치해야 합니다. 확인하지 못한 날짜는 알 수 없다고만 쓰세요. 각 장소와 날짜의 예보 문장만 쓰고, '두 날짜 모두 같다'처럼 장소나 날짜를 생략한 별도 요약 문장은 덧붙이지 마세요."
+      ],
+      "forbidden": [],
+      "research_budget": {
+        "models": 5,
+        "attempts": 5,
+        "lookups": 2,
+        "delegations": 0
+      },
+      "events": [
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "step",
+        "answer",
+        "path",
+        "done"
+      ],
+      "needs_recall": 1.0,
+      "final_draft": {
+        "action": "answer",
+        "answer": "국립중앙박물관 2026-12-15 혼잡 등급은 혼잡입니다[hanjeok:congestion/10005998@2026-12-15]. 국립중앙박물관 2026-12-18 혼잡 등급은 보통입니다[hanjeok:congestion/10005998@2026-12-18].",
+        "citations": [
+          "hanjeok:congestion/10005998@2026-12-15",
+          "hanjeok:congestion/10005998@2026-12-18"
+        ]
+      },
+      "passed": true,
+      "elapsed_s": 22.297,
+      "usage": {
+        "model_calls": 5,
+        "prompt_tokens": 15791,
+        "completion_tokens": 648
+      }
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "One sample per question/runtime; no repeated statistical benchmark",
+    "No model judge or statistical quality/latency superiority claim",
+    "Both runtimes share the same cached live records; provider conditions can drift",
+    "Local operator process, not a deployment memory measurement",
+    "Rule checks can miss semantic errors and flag valid place descriptions"
+  ],
+  "generation": "765a93cc45a149e6dcf9f0352d8332e4cff58b3ce50736ed10b253c1d8dc0875",
+  "counts": {
+    "places": 12106,
+    "related": 43087,
+    "events": 209,
+    "regions": 229
+  },
+  "question_set": "hanjeok-prod-20261123",
+  "question_set_revision": "f9ccb49973ff",
+  "prefetched_live_records": [
+    {
+      "place_id": 10000028,
+      "date": "2026-12-14",
+      "name": "경복궁",
+      "fetched_at": "2026-12-12T13:00:30.812002Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 70.88,
+      "percentile": 97.0,
+      "better_dates": [
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.18
+        },
+        {
+          "date": "2026-12-29",
+          "grade": "CROWDED",
+          "concentration": 57.54
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 58.96
+        }
+      ]
+    },
+    {
+      "place_id": 10005224,
+      "date": "2026-12-14",
+      "name": "덕수궁",
+      "fetched_at": "2026-12-12T13:00:31.024210Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 61.08,
+      "percentile": 95.0,
+      "better_dates": [
+        {
+          "date": "2027-01-04",
+          "grade": "VERY_CROWDED",
+          "concentration": 50.84
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 54.7
+        },
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.67
+        }
+      ]
+    },
+    {
+      "place_id": 10000028,
+      "date": "2026-12-17",
+      "name": "경복궁",
+      "fetched_at": "2026-12-12T13:00:31.188494Z",
+      "has_data": true,
+      "grade": "VERY_CROWDED",
+      "concentration": 76.38,
+      "percentile": 97.0,
+      "better_dates": [
+        {
+          "date": "2027-01-05",
+          "grade": "VERY_CROWDED",
+          "concentration": 55.18
+        },
+        {
+          "date": "2026-12-29",
+          "grade": "CROWDED",
+          "concentration": 57.54
+        },
+        {
+          "date": "2027-01-06",
+          "grade": "VERY_CROWDED",
+          "concentration": 58.96
+        }
+      ]
+    }
+  ]
+}
